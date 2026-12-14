@@ -24,7 +24,7 @@ npm run build    # Typprüfung + Build nach dist/
 3. Edge Functions deployen: `jarvis`, `feeds` und `push` (`push` ohne JWT-Prüfung, sie wird per Cron-Schlüssel geschützt).
 4. Secret `ANTHROPIC_API_KEY` in Supabase → Edge Functions → Secrets setzen.
 5. Cron-Job (pg_cron + pg_net), der jede Minute `functions/v1/push` mit dem Header `x-cron-key` aufruft.
-6. GitHub → Settings → Pages → Source: **GitHub Actions**. Unter Actions → Variables `VITE_SUPABASE_URL` und `VITE_SUPABASE_ANON_KEY` eintragen (beide öffentlich, kein Geheimnis).
+6. GitHub → Settings → Pages → Source: **GitHub Actions**. Projekt-URL und anon-Key stehen in `.env.production` (beide öffentlich, kein Geheimnis).
 7. App öffnen, Konto anlegen (das erste Konto wird Besitzer), danach in Supabase die Registrierung abschalten.
 
 ## Tastenkürzel
