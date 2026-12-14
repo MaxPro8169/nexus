@@ -1,0 +1,33 @@
+// Datenmodell – gleich wie im alten Nexus ({id, k, ...}), damit der Umzug 1:1 klappt.
+export interface Base { id: string; k: string; upd?: number; del?: boolean; dirty?: 0 | 1 }
+export interface Task extends Base { k: 'task'; title: string; due?: string; area?: string; prio?: 'hoch' | 'normal' | 'niedrig'; done?: boolean; doneAt?: number; notes?: string }
+export interface Rem extends Base { k: 'rem'; t: string; date: string; time: string; at?: string; sent?: boolean }
+export interface Ev extends Base { k: 'event'; title: string; date: string; time?: string; end?: string; place?: string }
+export interface Bday extends Base { k: 'bday'; name: string; md: string; y?: number | null }
+export interface Note extends Base { k: 'note'; title: string; body: string; folder?: string; ts?: number; pinned?: boolean }
+export interface App extends Base { k: 'app'; company: string; role?: string; type?: string; stage?: string; deadline?: string; link?: string; notes?: string; src?: string }
+export interface Goal extends Base { k: 'goal'; title: string; area?: string; date?: string; why?: string; krs?: { t: string; d: boolean }[] }
+export interface Deadline extends Base { k: 'deadline'; d: string; t: string; c?: string }
+export interface Training extends Base { k: 'training'; wd: number; from: string; to: string; t: string; where?: string; team?: string; coach?: boolean }
+export interface Chat extends Base { k: 'chat'; title: string; msgs: unknown[]; ts: number }
+export interface TTCell { f: string; r?: string; l?: string }
+export interface Timetable { ab?: boolean; anchor?: string; anchorW?: 'A' | 'B'; times: { s: string; e: string }[]; cells: Record<string, TTCell>; cellsB?: Record<string, TTCell> }
+export interface Settings extends Base {
+  k: 'settings'; tabs?: string[]; tt?: Timetable | null; trainOff?: Record<string, boolean>; abi?: Record<string, boolean>; dplan?: string[]; check?: Record<string, boolean>;
+  links?: { t: string; u: string }[]; untisUrl?: string; schulmailUrl?: string; icalUrl?: string; profile?: Profile;
+  notifyTraining?: boolean; voiceOut?: boolean; jarvisEffort?: 'low' | 'medium' | 'high'; morningPush?: boolean; morningTime?: string; theme?: 'dark' | 'light' | 'auto'; dailyFolder?: string; templFolder?: string;
+}
+export interface Profile { name?: string; ort?: string; lat?: number; lon?: number; schule?: string; geb?: string }
+/** Persönliche Stammdaten (Abi, Studien, Jobs, Handball …) – liegen NICHT im Code, sondern als k:'ref'-Eintrag in deiner privaten Datenbank. */
+export interface Ref extends Base { k: 'ref'; key: string; val: unknown }
+export type Item = Task | Rem | Ev | Bday | Note | App | Goal | Deadline | Training | Chat | Settings | Ref | (Base & Record<string, unknown>);
+export interface Milestone extends Base { k: 'ms'; m: string; title: string; done?: boolean }
+export interface DrillPlan extends Base { k: 'plan'; date: string; items: string[] }
+export interface Drill { id: string; cat: string; n: string; min: number; mat: string; d: string; f: string }
+export interface Game { team: string; d: string; h: string; home: string; away: string; hall?: string }
+export interface Handball { at?: string; teams?: { id: string; n: string; l?: string; u?: string }[]; games?: Game[]; table?: { rows: string[][] }; results?: { d: string; home: string; away: string; r: string }[] }
+export interface AbiSubject { id: string; n: string; k: string; d: string; min?: number; src?: string; topics: [string, string][]; note?: string }
+export interface Study { id: string; t: string; o: string; ort: string; start: string; pay: string; dl?: string; dlt?: string; fit?: number; tags?: string[]; why: string; u?: string }
+export interface Job { id: string; t: string; o: string; ort: string; km: string; cat: string; note: string; u?: string }
+export interface NewsItem { t: string; u?: string; s?: string; sum?: string; c?: string; at?: string }
+export interface AgendaEntry { h: string; end?: string; t: string; p?: string; src: 'local' | 'ics' | 'train' | 'game' | 'dl' | 'bday' | 'rem' | 'school'; id?: string; coach?: boolean; d?: string }

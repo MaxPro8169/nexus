@@ -1,0 +1,20 @@
+// Kleine Helfer: Datum, IDs, Formatierung (deutsch)
+export const pad = (n: number) => String(n).padStart(2, '0');
+export const dkey = (d: Date) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+export const today = () => dkey(new Date());
+export const pD = (s: string) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+export const addDays = (s: string, n: number) => { const d = pD(s); d.setDate(d.getDate() + n); return dkey(d); };
+export const dUntil = (s: string) => Math.round((pD(s).getTime() - pD(today()).getTime()) / 864e5);
+export const WD = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+export const MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+export const fmtD = (s: string) => { const d = pD(s); return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); };
+export const fmtShort = (s: string) => { const d = pD(s); return WD[d.getDay()].slice(0, 2) + ', ' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.'; };
+export const rel = (n: number) => n === 0 ? 'heute' : n === 1 ? 'morgen' : n === -1 ? 'gestern' : n > 0 ? 'in ' + n + ' Tagen' : 'vor ' + -n + ' Tagen';
+export const nowHM = () => { const n = new Date(); return pad(n.getHours()) + ':' + pad(n.getMinutes()); };
+export const uid = (p = 'x') => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+export const safeUrl = (u?: string) => !!u && /^https:\/\//i.test(u);
+export const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+export const greet = () => { const h = new Date().getHours(); return h < 5 ? 'Gute Nacht' : h < 11 ? 'Guten Morgen' : h < 17 ? 'Hallo' : h < 22 ? 'Guten Abend' : 'Gute Nacht'; };
+export const isoWeek = (d: Date) => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t.getTime() - y0.getTime()) / 864e5 + 1) / 7); };
+export const debounce = <A extends unknown[]>(f: (...a: A) => void, ms: number) => { let t: ReturnType<typeof setTimeout>; return (...a: A) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
+export const cls = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(' ');
