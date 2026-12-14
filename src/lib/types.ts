@@ -15,7 +15,7 @@ export interface Timetable { ab?: boolean; anchor?: string; anchorW?: 'A' | 'B';
 export interface Settings extends Base {
   k: 'settings'; tabs?: string[]; tt?: Timetable | null; trainOff?: Record<string, boolean>; abi?: Record<string, boolean>; dplan?: string[]; check?: Record<string, boolean>;
   links?: { t: string; u: string }[]; untisUrl?: string; schulmailUrl?: string; icalUrl?: string; profile?: Profile;
-  notifyTraining?: boolean; voiceOut?: boolean; jarvisEffort?: 'low' | 'medium' | 'high'; morningPush?: boolean; morningTime?: string; theme?: 'dark' | 'light' | 'auto'; dailyFolder?: string; templFolder?: string;
+  notifyTraining?: boolean; voiceOut?: boolean; jarvisEffort?: 'low' | 'medium' | 'high'; jarvisMode?: 'lokal' | 'claude'; morningPush?: boolean; morningTime?: string; theme?: 'dark' | 'light' | 'auto'; dailyFolder?: string; templFolder?: string;
 }
 export interface Profile { name?: string; ort?: string; lat?: number; lon?: number; schule?: string; geb?: string }
 /** Persönliche Stammdaten (Abi, Studien, Jobs, Handball …) – liegen NICHT im Code, sondern als k:'ref'-Eintrag in deiner privaten Datenbank. */

@@ -5,6 +5,7 @@ import { put, del, patchSettings } from '../lib/db';
 import { useBus } from '../lib/nav';
 import { converse, listen, canListen, speak, stopSpeaking, type Live, type Msg } from '../lib/jarvis';
 import { TOOL_LABEL } from '../lib/jarvisTools';
+import { localAnswer } from '../lib/jarvisLocal';
 import { useSession } from '../lib/supa';
 import type { Chat } from '../lib/types';
 import { uid, cls } from '../lib/util';
@@ -12,23 +13,24 @@ import { Icon } from '../components/ui';
 import { render } from '../vault/markdown';
 
 const SUGGEST = ['Was steht heute an?', 'Erinnere mich morgen um 7 an meine Sportsachen', 'Was habe ich diese Woche noch zu erledigen?', 'Frag mich Abi-Fragen ab', 'Schreib eine Notiz mit meinen Ideen für die nächste Trainingseinheit', 'Was gibt es Neues in meiner Region?'];
+const SUGGEST_LOCAL = ['Was steht heute an?', 'Erinnere mich morgen um 7 an meine Sportsachen', 'Was muss ich noch machen?', 'Stundenplan morgen', 'Wann ist das nächste Spiel?', 'Frag mich ab', 'Hilfe'];
 
 /** Nur die sichtbaren Teile eines Verlaufs (Text von dir und Jarvis) */
 function visible(msgs: Msg[]) {
-  const out: { role: 'user' | 'assistant'; text: string; tools: string[] }[] = [];
-  for (const m of msgs) {
+  const out: { role: 'user' | 'assistant'; text: string; tools: string[]; at: number }[] = [];
+  for (const [at, m] of msgs.entries()) {
     if (m.role !== 'user' && m.role !== 'assistant') continue;
     if (!m.content) continue;
-    if (typeof m.content === 'string') { out.push({ role: m.role, text: m.content, tools: [] }); continue; }
+    if (typeof m.content === 'string') { out.push({ role: m.role, text: m.content, tools: [], at }); continue; }
     if (m.role === 'user') {
       const t = m.content.filter(b => b.type === 'text').map(b => (b as { text: string }).text).filter(x => !x.startsWith('<kontext>')).join('\n');
-      if (t) out.push({ role: 'user', text: t, tools: [] });
+      if (t) out.push({ role: 'user', text: t, tools: [], at });
     } else {
       const text = m.content.filter(b => b.type === 'text').map(b => (b as { text: string }).text).join('');
       const tools = m.content.filter(b => b.type === 'tool_use' || b.type === 'server_tool_use').map(b => (b as { name: string }).name);
       const last = out[out.length - 1];
       if (last?.role === 'assistant') { last.text += (last.text && text ? '\n\n' : '') + text; last.tools.push(...tools); }
-      else out.push({ role: 'assistant', text, tools });
+      else out.push({ role: 'assistant', text, tools, at });
     }
   }
   return out;
@@ -47,11 +49,13 @@ export default function Jarvis() {
   const [text, setText] = useState('');
   const [mic, setMic] = useState(false);
   const [showList, setShowList] = useState(false);
+  const [tools, setTools] = useState<Record<number, string[]>>({}); // Werkzeug-Hinweise im kostenlosen Modus (nur in dieser Sitzung)
   const stopMic = useRef<() => void>(() => {});
   const abort = useRef<AbortController | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const voiceOut = !!d.settings.voiceOut;
   const effort = d.settings.jarvisEffort || 'medium';
+  const mode = d.settings.jarvisMode || 'lokal';
   useEffect(() => { if (chatId) sessionStorage.setItem('nexus.chat', chatId); else sessionStorage.removeItem('nexus.chat'); }, [chatId]);
   useEffect(() => { if (!busy) setHist((chat?.msgs as Msg[]) || []); }, [chat?.id, chat?.upd]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { endRef.current?.scrollIntoView({ block: 'end' }); }, [hist.length, live?.text]);
@@ -66,6 +70,22 @@ export default function Jarvis() {
     const base: Chat = chat || { id, k: 'chat', title: q.slice(0, 60), msgs: [], ts: Date.now() };
     abort.current = new AbortController();
     let latest: Msg[] = hist;
+    if (mode === 'lokal') {
+      // Kostenloser Modus: direkt auf dem Gerät beantworten
+      latest = [...hist, { role: 'user', content: q }];
+      setHist(latest);
+      setLive({ text: '', tools: [], thinking: true });
+      try {
+        const a = await localAnswer(q);
+        latest = [...latest, { role: 'assistant', content: a.text }];
+        setTools(t => ({ ...t, [latest.length - 1]: a.tools }));
+        if (byVoice && voiceOut) speak(a.text);
+      } catch (e) { setErr((e as Error).message || 'Fehler'); }
+      await put({ ...base, id, msgs: latest, ts: Date.now() });
+      setHist(latest); setLive(null); setBusy(false);
+      return;
+    }
+    if (sess === null) { setErr('Der KI-Modus braucht ein Konto (Einstellungen → Konto & Sync) und einen API-Schlüssel. Stell Jarvis oben auf „Kostenlos“, um ohne beides weiterzumachen.'); setBusy(false); return; }
     try {
       latest = await converse(hist, q, effort, l => setLive(l), h => { latest = h; setHist(h); }, abort.current.signal);
       const lastText = visible(latest).filter(m => m.role === 'assistant').pop()?.text || '';
@@ -81,7 +101,7 @@ export default function Jarvis() {
       await put({ ...base, id, msgs: save, ts: Date.now() });
       setHist(save); setLive(null); setBusy(false);
     }
-  }, [busy, chat, chatId, hist, effort, voiceOut]);
+  }, [busy, chat, chatId, hist, effort, voiceOut, mode, sess]);
 
   useBus(useCallback(e => { if (e.type === 'ask') { if (e.send) { setChatId(null); setHist([]); setTimeout(() => send(e.q), 30); } else setText(e.q); } }, [send]));
 
@@ -99,9 +119,6 @@ export default function Jarvis() {
     if (a) { e.preventDefault(); import('../lib/nav').then(m => m.emit({ type: 'openNote', title: a.dataset.note || '' })); location.hash = '/vault'; }
   };
 
-  if (sess === null) return <div className="jarvis solo"><div className="j-empty"><div className="orb" /><h2>Jarvis ist noch nicht verbunden</h2>
-    <p className="mut">Jarvis läuft über dein eigenes Konto, damit dein API-Schlüssel nie in der App steckt. Melde dich einmal in den Einstellungen an – danach kann Jarvis deine Aufgaben, Termine und Notizen lesen und bearbeiten.</p>
-    <a className="btn pri" href="#/system"><Icon n="gear" s={16} /> Zu den Einstellungen</a></div></div>;
 
   return <div className={cls('jarvis', showList && 'list-open')}>
     <aside className="j-list">
@@ -112,20 +129,23 @@ export default function Jarvis() {
       <div className="j-bar">
         <button className="ib only-narrow" onClick={() => setShowList(s => !s)} aria-label="Chats"><Icon n="menu" /></button>
         <b className="ell fl1">{chat?.title || 'Neuer Chat'}</b>
-        <select value={effort} onChange={e => patchSettings({ jarvisEffort: e.target.value as 'low' | 'medium' | 'high' })} className="auto sm" aria-label="Gründlichkeit" title="Wie gründlich Jarvis nachdenkt">
-          <option value="low">Schnell</option><option value="medium">Normal</option><option value="high">Gründlich</option>
+        <select value={mode} onChange={e => patchSettings({ jarvisMode: e.target.value as 'lokal' | 'claude' })} className="auto sm" aria-label="Jarvis-Modus" title="Kostenlos: läuft auf dem Gerät, ohne KI. KI: Claude, braucht Konto und kostenpflichtigen API-Schlüssel.">
+          <option value="lokal">Kostenlos</option><option value="claude">KI (Claude)</option>
         </select>
+        {mode === 'claude' && <select value={effort} onChange={e => patchSettings({ jarvisEffort: e.target.value as 'low' | 'medium' | 'high' })} className="auto sm hide-narrow" aria-label="Gründlichkeit" title="Wie gründlich Jarvis nachdenkt">
+          <option value="low">Schnell</option><option value="medium">Normal</option><option value="high">Gründlich</option>
+        </select>}
         <button className={cls('ib', voiceOut && 'on')} onClick={() => { if (voiceOut) stopSpeaking(); patchSettings({ voiceOut: !voiceOut }); }} title={voiceOut ? 'Vorlesen ist an (nur bei Spracheingabe)' : 'Vorlesen ist aus'} aria-label="Vorlesen umschalten"><Icon n={voiceOut ? 'bell' : 'x'} s={17} /><span className="small">{voiceOut ? 'Vorlesen an' : 'Stumm'}</span></button>
       </div>
       <div className="j-msgs">
         {!vis.length && !live && <div className="j-empty">
           <div className="orb" aria-hidden="true" />
           <h2>Hallo! Wie kann ich helfen?</h2>
-          <p className="mut">Ich kenne deine Termine, Aufgaben, Notizen, den Stundenplan und kann im Web suchen.</p>
-          <div className="chips center">{SUGGEST.map(s => <button key={s} className="chip" onClick={() => send(s)}>{s}</button>)}</div>
+          <p className="mut">{mode === 'lokal' ? 'Kostenloser Modus: Ich laufe direkt auf deinem Gerät und kenne deine Termine, Aufgaben, Notizen, den Stundenplan und Handball. Tippe oder sprich kurze Sätze.' : 'Ich kenne deine Termine, Aufgaben, Notizen, den Stundenplan und kann im Web suchen.'}</p>
+          <div className="chips center">{(mode === 'lokal' ? SUGGEST_LOCAL : SUGGEST).map(s => <button key={s} className="chip" onClick={() => send(s)}>{s}</button>)}</div>
         </div>}
         {vis.map((m, i) => <div key={i} className={cls('msg', m.role)}>
-          {m.tools.length > 0 && <div className="tools">{[...new Set(m.tools)].map(t => <span key={t} className="pill xs">{TOOL_LABEL[t] || t}</span>)}</div>}
+          {(m.tools.length ? m.tools : tools[m.at] || []).length > 0 && <div className="tools">{[...new Set(m.tools.length ? m.tools : tools[m.at])].map(t => <span key={t} className="pill xs">{TOOL_LABEL[t] || t}</span>)}</div>}
           {m.role === 'assistant' ? <div className="md" onClick={onMdClick} dangerouslySetInnerHTML={{ __html: html(m.text) }} /> : <p>{m.text}</p>}
           {m.role === 'assistant' && m.text && <div className="msg-act"><button className="ib xs" onClick={() => { navigator.clipboard?.writeText(m.text); }} aria-label="Kopieren"><Icon n="copy" s={13} /></button><button className="ib xs" onClick={() => speak(m.text)} aria-label="Vorlesen"><Icon n="bell" s={13} /></button></div>}
         </div>)}
@@ -138,7 +158,7 @@ export default function Jarvis() {
       </div>
       <form className="j-input" onSubmit={e => { e.preventDefault(); send(text); }}>
         {canListen() && <button type="button" className={cls('ib mic', mic && 'on')} onClick={toggleMic} aria-label={mic ? 'Zuhören beenden' : 'Sprechen'} title="Gedrückt sprechen: tippen, sprechen, fertig"><Icon n="mic" /></button>}
-        <textarea value={text} onChange={e => setText(e.target.value)} rows={1} placeholder={mic ? 'Ich höre zu …' : 'Frag Jarvis …'} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(text); } }} aria-label="Nachricht an Jarvis" />
+        <textarea value={text} onChange={e => setText(e.target.value)} rows={1} placeholder={mic ? 'Ich höre zu …' : 'Schreib oder sprich mit Jarvis …'} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(text); } }} aria-label="Nachricht an Jarvis" />
         {busy ? <button type="button" className="ib send" onClick={() => abort.current?.abort()} aria-label="Stopp"><Icon n="stop" /></button> : <button className="ib send" disabled={!text.trim()} aria-label="Senden"><Icon n="send" /></button>}
       </form>
     </div>

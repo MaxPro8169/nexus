@@ -42,7 +42,8 @@ export default function System() {
       </Card>
 
       <Card title="Jarvis" className="mt16">
-        <Field label="Gründlichkeit"><select value={s.jarvisEffort || 'medium'} onChange={e => patchSettings({ jarvisEffort: e.target.value as 'low' })}><option value="low">Schnell (kurze Antworten, günstig)</option><option value="medium">Normal</option><option value="high">Gründlich (langsamer)</option></select></Field>
+        <Field label="Modus"><select value={s.jarvisMode || 'lokal'} onChange={e => patchSettings({ jarvisMode: e.target.value as 'lokal' })}><option value="lokal">Kostenlos – läuft auf dem Gerät, ohne KI</option><option value="claude">KI (Claude) – braucht Konto und kostenpflichtigen API-Schlüssel</option></select></Field>
+        {(s.jarvisMode || 'lokal') === 'claude' && <Field label="Gründlichkeit"><select value={s.jarvisEffort || 'medium'} onChange={e => patchSettings({ jarvisEffort: e.target.value as 'low' })}><option value="low">Schnell (kurze Antworten, günstig)</option><option value="medium">Normal</option><option value="high">Gründlich (langsamer)</option></select></Field>}
         <label className="row nowrap mt"><input type="checkbox" checked={!!s.voiceOut} onChange={e => patchSettings({ voiceOut: e.target.checked })} /> Antworten vorlesen – nur wenn ich per Mikrofon frage</label>
         <p className="small dim">Jarvis hört nie von selbst zu und startet nicht automatisch. Das Mikrofon geht nur an, wenn du auf den Knopf tippst.</p>
       </Card>
@@ -118,6 +119,6 @@ function Login() {
     <Field label="E-Mail"><input type="email" name="email" required autoComplete="email" /></Field>
     <Field label="Passwort"><input type="password" name="pw" required minLength={8} autoComplete={mode === 'in' ? 'current-password' : 'new-password'} /></Field>
     <div className="row"><button className="btn sm pri" disabled={busy}>{mode === 'in' ? 'Anmelden' : 'Konto erstellen'}</button><button type="button" className="btn sm" onClick={() => setMode(mode === 'in' ? 'up' : 'in')}>{mode === 'in' ? 'Noch kein Konto?' : 'Ich habe schon ein Konto'}</button></div>
-    <p className="small dim m0">Das erste Konto wird Besitzer der App. Nur der Besitzer kann Jarvis benutzen.</p>
+    <p className="small dim m0">Das erste Konto wird Besitzer der App. Nur der Besitzer kann den KI-Jarvis benutzen – der kostenlose Jarvis geht auch ohne Konto.</p>
   </form>;
 }
