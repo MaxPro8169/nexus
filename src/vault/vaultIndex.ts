@@ -1,7 +1,7 @@
 // Vault-Index: Links, Rückverweise, Tags, Überschriften, Volltextsuche
 import MiniSearch from 'minisearch';
 import type { Note } from '../lib/types';
-import { frontmatter, parseLink } from './markdown';
+import { frontmatter, parseLink } from './syntax';
 
 export interface NoteInfo {
   note: Note; key: string; path: string;

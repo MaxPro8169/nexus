@@ -3,6 +3,8 @@ import MarkdownIt from 'markdown-it';
 import type { StateInline, StateCore } from 'markdown-it';
 import katex from 'katex';
 import DOMPurify from 'dompurify';
+import { parseLink, frontmatter } from './syntax';
+export { parseLink, frontmatter };
 
 export interface RenderCtx {
   exists: (title: string) => boolean;
@@ -13,11 +15,6 @@ let ctx: RenderCtx = { exists: () => true };
 
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
 
-export function parseLink(raw: string) {
-  const [target0, alias] = raw.split('|');
-  const [title, sub] = target0.split('#');
-  return { title: title.trim(), sub: (sub || '').trim(), alias: (alias || '').trim() };
-}
 
 function wikilink(state: StateInline, silent: boolean) {
   const src = state.src, pos = state.pos;
@@ -190,25 +187,6 @@ const linkOpen = md.renderer.rules.link_open || ((t, i, o, _e, s) => s.renderTok
 md.renderer.rules.link_open = (t, i, o, e, s) => { t[i].attrSet('target', '_blank'); t[i].attrSet('rel', 'noopener'); return linkOpen(t, i, o, e, s); };
 
 /** Frontmatter (--- yaml ---) abtrennen: einfache key: value / Listen */
-export function frontmatter(src: string): { props: Record<string, string | string[]>; body: string; lines: number } {
-  const m = /^---\n([\s\S]*?)\n---\n?/.exec(src);
-  if (!m) return { props: {}, body: src, lines: 0 };
-  const props: Record<string, string | string[]> = {};
-  let key = '';
-  for (const line of m[1].split('\n')) {
-    const kv = /^([\w\-äöüÄÖÜß ]+):\s*(.*)$/.exec(line);
-    if (kv) {
-      key = kv[1].trim();
-      const v = kv[2].trim();
-      if (/^\[.*\]$/.test(v)) props[key] = v.slice(1, -1).split(',').map(x => x.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
-      else props[key] = v.replace(/^["']|["']$/g, '');
-    } else {
-      const li = /^\s*-\s+(.*)$/.exec(line);
-      if (li && key) { const cur = props[key]; props[key] = [...(Array.isArray(cur) ? cur : cur ? [cur] : []), li[1].trim().replace(/^["']|["']$/g, '')]; }
-    }
-  }
-  return { props, body: src.slice(m[0].length), lines: m[0].split('\n').length - 1 };
-}
 
 export function render(src: string, c: RenderCtx): string {
   const prev = ctx; ctx = c;
