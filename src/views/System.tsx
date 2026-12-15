@@ -112,12 +112,12 @@ function Login() {
     const c = supa()!;
     const r = mode === 'in' ? await c.auth.signInWithPassword({ email: v.email, password: v.pw }) : await c.auth.signUp({ email: v.email, password: v.pw });
     setBusy(false);
-    if (r.error) toast(r.error.message === 'Invalid login credentials' ? 'E-Mail oder Passwort falsch' : r.error.message);
+    if (r.error) { const m = r.error.message; toast(m === 'Invalid login credentials' ? 'E-Mail oder Passwort falsch' : /not confirmed/i.test(m) ? 'Bitte zuerst den Link in der Bestätigungs-Mail antippen' : /already registered/i.test(m) ? 'Für diese E-Mail gibt es schon ein Konto – melde dich an' : /rate limit/i.test(m) ? 'Zu viele Versuche – bitte in ein paar Minuten nochmal' : /at least/i.test(m) ? 'Das Passwort braucht mindestens 10 Zeichen' : /signups? not allowed|disabled/i.test(m) ? 'Neue Konten sind gesperrt' : m); }
     else if (mode === 'up' && !r.data.session) toast('Fast fertig: Bestätige die E-Mail, dann hier anmelden.');
     else toast('Angemeldet');
   }}>
     <Field label="E-Mail"><input type="email" name="email" required autoComplete="email" /></Field>
-    <Field label="Passwort"><input type="password" name="pw" required minLength={8} autoComplete={mode === 'in' ? 'current-password' : 'new-password'} /></Field>
+    <Field label="Passwort"><input type="password" name="pw" required minLength={10} placeholder="mindestens 10 Zeichen" autoComplete={mode === 'in' ? 'current-password' : 'new-password'} /></Field>
     <div className="row"><button className="btn sm pri" disabled={busy}>{mode === 'in' ? 'Anmelden' : 'Konto erstellen'}</button><button type="button" className="btn sm" onClick={() => setMode(mode === 'in' ? 'up' : 'in')}>{mode === 'in' ? 'Noch kein Konto?' : 'Ich habe schon ein Konto'}</button></div>
     <p className="small dim m0">Das erste Konto wird Besitzer der App. Nur der Besitzer kann den KI-Jarvis benutzen – der kostenlose Jarvis geht auch ohne Konto.</p>
   </form>;
