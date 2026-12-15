@@ -30,6 +30,7 @@ const P: Record<string, string> = {
   cloud: 'M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18z', rain: 'M7 15a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 8 3.5 3.5 0 0 1 18 15zM8 18l-1 3M12 18l-1 3M16 18l-1 3',
   dl: 'M12 4v12M6 11l6 6 6-6M4 20h16', up: 'M12 20V8M6 13l6-6 6 6M4 4h16', today: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 14h.01',
   bolt: 'M13 2L4 14h7l-1 8 9-12h-7z', chevron: 'M9 6l6 6-6 6', dice: 'M5 5h14v14H5zM9 9h.01M15 15h.01M15 9h.01M9 15h.01',
+  refresh: 'M20 11a8 8 0 0 0-14.9-3.5M4 4v4h4M4 13a8 8 0 0 0 14.9 3.5M20 20v-4h-4',
 };
 export function Icon({ n, s = 20, className }: { n: string; s?: number; className?: string }) {
   return <svg className={cls('ic', className)} width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={P[n] || P.more} /></svg>;

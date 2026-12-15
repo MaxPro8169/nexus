@@ -127,7 +127,7 @@ export async function runTool(name: string, x: In): Promise<unknown> {
     }
     case 'get_handball': {
       const hb = handball(d);
-      return { naechste_spiele: games(d).slice(0, 8), training: d.training.map(t => ({ tag: ['', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'][t.wd], von: t.from, bis: t.to, was: t.t, ort: t.where, trainer: !!t.coach })), teams: hb.teams, letzte_ergebnisse: (hb.results || []).slice(0, 5), uebungen_d_jugend: DRILLS.map(x => ({ name: x.n, kategorie: x.cat, minuten: x.min })) };
+      return { naechste_spiele: games(d).slice(0, 8), training: d.training.map(t => ({ tag: ['', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'][t.wd], von: t.from, bis: t.to, was: t.t, ort: t.where, trainer: !!t.coach })), teams: hb.teams, letzte_ergebnisse: (hb.results || []).slice(0, 5), tabellen: (hb.tables || (hb.table ? [hb.table] : [])).map(t => ({ team: t.team, zeilen: t.rows.map(r => r.join(' | ')) })), stand: hb.at, uebungen_d_jugend: DRILLS.map(x => ({ name: x.n, kategorie: x.cat, minuten: x.min })) };
     }
     case 'get_career': {
       const w = oneOf(x.what, ['bewerbungen', 'studium', 'jobs', 'ziele'] as const, 'what');

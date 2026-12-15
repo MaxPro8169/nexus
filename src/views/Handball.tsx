@@ -5,6 +5,8 @@ import { put, patchSettings } from '../lib/db';
 import { ask, openDialog } from '../lib/nav';
 import { today, fmtD, WD, pD, rel, dUntil, uid, cls } from '../lib/util';
 import { Card, Empty, Icon, Ext, toast } from '../components/ui';
+import { feeds } from '../lib/push';
+import { syncNow } from '../lib/supa';
 import { DRILLS, DRILL_CATS } from '../data/drills';
 import type { DrillPlan, Item } from '../lib/types';
 
@@ -16,22 +18,39 @@ export default function Handball() {
   const planMin = plan.reduce((n, id) => n + (DRILLS.find(x => x.id === id)?.min || 0), 0);
   const setPlan = (p: string[]) => patchSettings({ dplan: p });
   const plans = [...d.plan].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
-  const isHome = (home: string) => (hb.teams || []).some(t => home.includes(t.n));
+  const isHome = (home: string) => (hb.teams || []).some(t => home === t.n);
+  const short = (id?: string) => id && id.length <= 4 ? id.toUpperCase() : (hb.teams || []).find(t => t.id === id)?.n.split(' ').pop() || id || '';
+  const tbls = hb.tables || (hb.table ? [hb.table] : []);
+  const [tab, setTab] = useState(0);
+  const tbl = tbls[Math.min(tab, tbls.length - 1)];
+  const [busy, setBusy] = useState(false);
+  const reload = async () => {
+    setBusy(true);
+    try {
+      const r = await feeds<{ hb: { games?: unknown[]; err?: string[] } }>({ action: 'handball' });
+      await syncNow();
+      toast(r.hb.err?.length ? 'Teilweise aktualisiert: ' + r.hb.err.join(', ') : 'Handball aktualisiert');
+    } catch (e) { toast('Aktualisieren ging nicht: ' + (e as Error).message); }
+    setBusy(false);
+  };
 
   return <div>
     <div className="g12">
-      <Card title="Nächste Spiele" className="s7" extra={hb.at ? 'Stand ' + fmtD(hb.at) : ''}>
-        {g.slice(0, 8).map((x, i) => <div key={i} className="li"><span className="time">{x.h}</span><div className="t"><b className="fw6">{x.home} – {x.away}</b><small>{WD[pD(x.d).getDay()].slice(0, 2)}, {fmtD(x.d)} ({rel(dUntil(x.d))}) · {isHome(x.home) ? 'Heimspiel' : 'Auswärts'}{x.hall ? ' · ' + x.hall : ''}</small></div><span className="tag r">{(hb.teams || []).find(t => t.id === x.team)?.n.split(' ').pop() || x.team}</span></div>)}
+      <Card title="Nächste Spiele" className="s7" extra={<span className="row nowrap">{hb.at && <span className="small mut">Stand {fmtD(hb.at.slice(0, 10))}{hb.atH ? ', ' + hb.atH : ''}</span>}<button className="ib xs" disabled={busy} onClick={reload} aria-label="Jetzt aktualisieren" title="Jetzt von nuLiga laden"><Icon n="refresh" s={15} /></button></span>}>
+        {g.slice(0, 8).map((x, i) => <div key={i} className="li"><span className="time">{x.h}</span><div className="t"><b className="fw6">{x.home} – {x.away}</b><small>{WD[pD(x.d).getDay()].slice(0, 2)}, {fmtD(x.d)} ({rel(dUntil(x.d))}) · {isHome(x.home) ? 'Heimspiel' : 'Auswärts'}{x.hall ? ' · ' + x.hall : ''}{x.note ? ' · ' + x.note : ''}</small></div><span className="tag r">{short(x.team)}</span></div>)}
         {!g.length && <Empty>Keine Spiele eingetragen.</Empty>}
-        <button className="btn sm mt" onClick={() => ask('Such im Web nach den nächsten Spielen und dem aktuellen Tabellenstand meiner Handball-Teams und fass es kurz zusammen.')}><Icon n="spark" s={15} /> Jarvis: aktuelle Ergebnisse suchen</button>
+        <button className="btn sm mt" disabled={busy} onClick={reload}><Icon n="refresh" s={15} /> {busy ? 'Lädt …' : 'Spiele, Ergebnisse und Tabelle aktualisieren'}</button>
+        <p className="small mut m0 mt8">Aktualisiert sich automatisch jeden Morgen und Abend von nuLiga.</p>
       </Card>
       <Card title="Training" className="s5" extra={<button className="ib xs" onClick={() => openDialog('training')} aria-label="Training hinzufügen"><Icon n="plus" s={15} /></button>}>
         {[...d.training].sort((a, b) => a.wd - b.wd || a.from.localeCompare(b.from)).map(t => <div key={t.id} className={cls('li click', t.wd === wdOf(today()) && 'hl')} onClick={() => openDialog('training', t.id)}><span className="time">{['', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'][t.wd]}</span><div className="t">{t.t}<small>{t.from}–{t.to}{t.where ? ' · ' + t.where : ''}</small></div>{t.coach && <span className="tag y">Trainer</span>}</div>)}
         {!d.training.length && <Empty>Noch keine Trainingszeiten.</Empty>}
         <div className="row mt">{(hb.teams || []).map(t => <Ext key={t.id} u={t.u}>{t.n}</Ext>)}</div>
       </Card>
-      {hb.table?.rows && <Card title="Tabelle" className="s7"><div className="scroll"><table className="tbl"><thead><tr><th>#</th><th>Mannschaft</th><th>Sp.</th><th>Tore</th><th>Pkt.</th></tr></thead><tbody>{hb.table.rows.map((r, i) => <tr key={i} className={cls((hb.teams || []).some(t => r[1]?.includes(t.n)) && 'me')}>{r.slice(0, 5).map((c, j) => <td key={j} className={j > 1 ? 'num' : ''}>{c}</td>)}</tr>)}</tbody></table></div></Card>}
-      {(hb.results || []).length > 0 && <Card title="Letzte Ergebnisse" className="s5">{hb.results!.slice(0, 6).map((r, i) => <div key={i} className="li"><div className="t">{r.home} – {r.away}<small>{fmtD(r.d)}</small></div><b className="res">{r.r}</b></div>)}</Card>}
+      {tbl?.rows && <Card title="Tabelle" className="s7" extra={tbls.length > 1 ? <span className="chips">{tbls.map((t, i) => <button key={i} className={cls('chip', t === tbl && 'on')} onClick={() => setTab(i)}>{short(t.team)}</button>)}</span> : ''}>
+        {tbl.team && <div className="small mut mb">{(hb.teams || []).find(t => t.id === tbl.team)?.l}</div>}
+        <div className="scroll"><table className="tbl"><thead><tr><th>#</th><th>Mannschaft</th><th>Sp.</th><th>Tore</th><th>Pkt.</th></tr></thead><tbody>{tbl.rows.map((r, i) => <tr key={i} className={cls((hb.teams || []).some(t => r[1] === t.n) && 'me')}>{r.slice(0, 5).map((c, j) => <td key={j} className={j > 1 ? 'num' : ''}>{c}</td>)}</tr>)}</tbody></table></div></Card>}
+      {(hb.results || []).length > 0 && <Card title="Letzte Ergebnisse" className="s5">{hb.results!.slice(0, 8).map((r, i) => <div key={i} className="li"><div className="t">{r.home} – {r.away}<small>{fmtD(r.d)}{r.team ? ' · ' + short(r.team) : ''}</small></div><b className="res">{r.r}</b></div>)}</Card>}
     </div>
 
     <div className="row mt24 mb"><h3 className="h22 m0">D-Jugend: Übungen & Trainingsplan</h3></div>

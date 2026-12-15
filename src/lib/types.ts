@@ -24,8 +24,10 @@ export type Item = Task | Rem | Ev | Bday | Note | App | Goal | Deadline | Train
 export interface Milestone extends Base { k: 'ms'; m: string; title: string; done?: boolean }
 export interface DrillPlan extends Base { k: 'plan'; date: string; items: string[] }
 export interface Drill { id: string; cat: string; n: string; min: number; mat: string; d: string; f: string }
-export interface Game { team: string; d: string; h: string; home: string; away: string; hall?: string }
-export interface Handball { at?: string; teams?: { id: string; n: string; l?: string; u?: string }[]; games?: Game[]; table?: { rows: string[][] }; results?: { d: string; home: string; away: string; r: string }[] }
+export interface Game { team: string; d: string; h: string; home: string; away: string; hall?: string; note?: string }
+export type HbTable = { team?: string; rows: (string | number)[][] };
+/** at = Datum der letzten Aktualisierung, atH = Uhrzeit; g = Link zur nuLiga-Staffelseite (falls u z. B. nur die Vereinsseite ist) */
+export interface Handball { at?: string; atH?: string; teams?: { id: string; n: string; l?: string; u?: string; g?: string }[]; games?: Game[]; table?: HbTable; tables?: HbTable[]; results?: { team?: string; d: string; home: string; away: string; r: string }[]; err?: string[] }
 export interface AbiSubject { id: string; n: string; k: string; d: string; min?: number; src?: string; topics: [string, string][]; note?: string }
 export interface Study { id: string; t: string; o: string; ort: string; start: string; pay: string; dl?: string; dlt?: string; fit?: number; tags?: string[]; why: string; u?: string }
 export interface Job { id: string; t: string; o: string; ort: string; km: string; cat: string; note: string; u?: string }
