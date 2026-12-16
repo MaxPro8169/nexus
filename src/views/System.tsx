@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useData } from '../lib/data';
 import { db, patchSettings, putMany } from '../lib/db';
 import { supa, supaConfig, setSupaConfig, useSession, useSyncState, syncNow } from '../lib/supa';
-import { pushState, enablePush, disablePush, testPush, isIOS, isStandalone } from '../lib/push';
+import { pushState, enablePush, disablePush, testPush, isIOS, isStandalone, briefKey } from '../lib/push';
 import { VIEWS, TABS0 } from '../lib/nav';
 import type { Item } from '../lib/types';
 import { cls, today } from '../lib/util';
@@ -15,6 +15,7 @@ export default function System() {
   const sess = useSession();
   const sync = useSyncState();
   const [ps, setPs] = useState<string>('…');
+  const [bkey, setBkey] = useState('');
   useEffect(() => { pushState().then(setPs); }, []);
   const tabs = s.tabs?.length ? s.tabs : TABS0;
   const cfg = supaConfig();
@@ -38,7 +39,16 @@ export default function System() {
         <h4 className="sub">Was du bekommst</h4>
         <label className="row nowrap"><input type="checkbox" checked={s.morningPush !== false} onChange={e => patchSettings({ morningPush: e.target.checked })} /> Morgen-Überblick um <input type="time" className="auto" value={s.morningTime || '06:40'} onChange={e => patchSettings({ morningTime: e.target.value })} /> (Wochenende 09:00, wenn nichts eingestellt)</label>
         <label className="row nowrap"><input type="checkbox" checked={s.notifyTraining !== false} onChange={e => patchSettings({ notifyTraining: e.target.checked })} /> 1 Stunde vor dem Training</label>
-        <p className="small dim">Immer: deine Erinnerungen, 15 Min. vor eigenen Terminen, Geburtstage (8 Uhr), Fristen (9 Uhr).</p>
+        <p className="small dim">Immer: deine Erinnerungen, 15 Min. vor eigenen Terminen, Geburtstage (8 Uhr), Fristen (9 Uhr), dein Morgenbriefing.</p>
+      </Card>
+
+      <Card title="Morgenbriefing" className="mt16">
+        <p className="small mut m0">Claude erstellt jeden Morgen dein Briefing und schickt es hierher. Dafür braucht Claude einmal einen Schlüssel. Ein neuer Schlüssel macht den alten ungültig.</p>
+        {bkey ? <div className="stack mt">
+          <input readOnly value={bkey} onFocus={e => e.currentTarget.select()} aria-label="Briefing-Schlüssel" />
+          <div className="row"><button className="btn sm pri" onClick={() => { navigator.clipboard?.writeText(bkey); toast('Schlüssel kopiert'); }}>Kopieren</button><button className="btn sm" onClick={() => setBkey('')}>Ausblenden</button></div>
+          <p className="small dim m0">Nur einmal sichtbar. Nicht in einen Chat schicken, nur in das Formular von Claude einfügen.</p>
+        </div> : <button className="btn sm mt" disabled={!sess} onClick={async () => { if (!confirm('Neuen Schlüssel erzeugen? Der alte funktioniert dann nicht mehr.')) return; try { setBkey(await briefKey()); } catch (e) { toast((e as Error).message); } }}>Schlüssel erzeugen</button>}
       </Card>
 
       <Card title="Jarvis" className="mt16">

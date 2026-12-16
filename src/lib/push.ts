@@ -46,6 +46,16 @@ export async function testPush(): Promise<string> {
   return r.ok ? (j.sent ? 'Testmitteilung an ' + j.sent + ' Gerät(e) gesendet' : 'Kein Gerät angemeldet') : j.error || 'Fehler';
 }
 
+/** Neuen Schlüssel fürs Morgenbriefing erzeugen (der alte wird damit ungültig) */
+export async function briefKey(): Promise<string> {
+  const c = supa(); const { data } = await c!.auth.getSession();
+  if (!data.session) throw new Error('Nicht angemeldet');
+  const r = await fetch(fnUrl('push'), { method: 'POST', headers: { Authorization: 'Bearer ' + data.session.access_token, apikey: supaConfig()!.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'brief_key' }) });
+  const j = await r.json();
+  if (!r.ok || !j.key) throw new Error(j.error || 'Fehler ' + r.status);
+  return j.key as string;
+}
+
 /** Edge-Funktion "feeds" aufrufen (Nachrichten, iCal) */
 export async function feeds<T>(body: Record<string, unknown>): Promise<T> {
   const c = supa(); if (!c) throw new Error('Supabase fehlt');

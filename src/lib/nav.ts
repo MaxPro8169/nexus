@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 export interface ViewDef { id: string; t: string; s: string; icon: string }
 export const VIEWS: ViewDef[] = [
   { id: 'cockpit', t: 'Cockpit', s: 'Dein Tag auf einen Blick', icon: 'home' },
+  { id: 'briefing', t: 'Briefing', s: 'Dein Morgenbriefing', icon: 'sun' },
   { id: 'kalender', t: 'Kalender', s: 'Termine, Training, Spiele und Fristen', icon: 'cal' },
   { id: 'aufgaben', t: 'Aufgaben', s: 'Aufgaben und Erinnerungen', icon: 'task' },
   { id: 'vault', t: 'Vault', s: 'Verlinkte Notizen wie in Obsidian', icon: 'note' },

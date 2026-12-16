@@ -2,10 +2,12 @@
 // GET  ?vapid=1  → öffentlicher Schlüssel für das Push-Abo in der App
 // POST (Header x-cron-key) → fällige Erinnerungen, Training, Termine, Geburtstage, Morgen-Überblick senden
 // POST {test:true} mit Anmeldung → Testmitteilung an die eigenen Geräte
+// POST {action:'brief_key'} mit Anmeldung (nur Besitzer) → neuen Schlüssel fürs Morgenbriefing erzeugen (wird nur einmal angezeigt)
+// POST (Header x-briefing-key) {date, html, points} → Morgenbriefing speichern und an alle Geräte melden
 import * as webpush from 'npm:web-push@4.0.0';
 import { createClient } from 'npm:@supabase/supabase-js@2.120.0';
 
-const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-briefing-key', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 
@@ -119,6 +121,34 @@ async function run() {
   return { sent };
 }
 
+/* ---------- Morgenbriefing ---------- */
+async function sha256(t: string) { return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map(b => b.toString(16).padStart(2, '0')).join(''); }
+function same(a: string, b: string) { if (a.length !== b.length) return false; let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0; }
+const KEEP_DAYS = 14;
+
+async function briefing(req: Request, key: string) {
+  const hash = await cfg('brief_key_hash');
+  if (!hash || !same(await sha256(key), hash)) return json({ error: 'Kein Zugriff' }, 403);
+  const owner = await cfg('owner');
+  if (!owner) return json({ error: 'kein Besitzer' }, 400);
+  let b: { date?: string; html?: string; points?: unknown; title?: string; silent?: boolean };
+  try { b = await req.json(); } catch { return json({ error: 'Ungültige Anfrage' }, 400); }
+  const date = String(b.date || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return json({ error: 'date fehlt (YYYY-MM-DD)' }, 400);
+  if (typeof b.html !== 'string' || b.html.length < 200 || b.html.length > 3_000_000) return json({ error: 'html fehlt oder ist zu groß' }, 400);
+  const points = (Array.isArray(b.points) ? b.points : []).map(x => String(x).slice(0, 300)).slice(0, 12);
+  const id = 'brief_' + date;
+  const { error } = await admin.from('items').upsert({ user_id: owner, id, k: 'brief', data: { id, k: 'brief', date, html: b.html, points, title: String(b.title || '').slice(0, 200), at: Date.now() }, upd: Date.now(), del: false }, { onConflict: 'user_id,id' });
+  if (error) return json({ error: 'Speichern fehlgeschlagen' }, 500);
+  // alte Briefings aufräumen
+  const old = new Date(Date.now() - KEEP_DAYS * 86400_000).toISOString().slice(0, 10);
+  const { data: olds } = await admin.from('items').select('id').eq('user_id', owner).eq('k', 'brief').eq('del', false).lt('id', 'brief_' + old);
+  for (const o of olds || []) await admin.from('items').update({ del: true, data: { id: o.id, k: 'brief' }, upd: Date.now() }).eq('user_id', owner).eq('id', o.id);
+  if (b.silent) return json({ ok: true, id, sent: 0 });
+  const sent = await sendAll(owner, { title: 'Dein Morgenbriefing ☕', body: points.slice(0, 2).join('\n') || 'Dein Briefing für heute ist da.', tag: 'brief-' + date, url: '#/briefing' });
+  return json({ ok: true, id, sent });
+}
+
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   const url = new URL(req.url);
@@ -130,10 +160,19 @@ Deno.serve(async req => {
     if (cron !== (await cfg('cron_key'))) return json({ error: 'Kein Zugriff' }, 403);
     try { return json(await run()); } catch (e) { console.error(e); return json({ error: String(e) }, 500); }
   }
+  const bkey = req.headers.get('x-briefing-key');
+  if (bkey) return await briefing(req, bkey);
   // Testmitteilung für angemeldete Nutzer an die eigenen Geräte
   const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   const { data: u } = await admin.auth.getUser(token);
   if (!u?.user) return json({ error: 'Nicht angemeldet' }, 401);
+  const body = await req.json().catch(() => ({})) as { action?: string };
+  if (body.action === 'brief_key') {
+    if (u.user.id !== (await cfg('owner'))) return json({ error: 'Kein Zugriff' }, 403);
+    const key = 'nxb_' + Array.from(crypto.getRandomValues(new Uint8Array(32))).map(b => b.toString(16).padStart(2, '0')).join('');
+    await setCfg('brief_key_hash', await sha256(key));
+    return json({ key });
+  }
   const n = await sendAll(u.user.id, { title: 'Nexus', body: 'Mitteilungen funktionieren ✅', tag: 'test' });
   return json({ sent: n });
 });

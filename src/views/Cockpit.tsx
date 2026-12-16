@@ -8,7 +8,7 @@ import { Card, Empty, Icon, toast } from '../components/ui';
 import { AgendaLi, TaskLi } from '../components/items';
 import { createNote, dailyNote } from '../vault/ops';
 import { QUICK_LINKS } from '../data/drills';
-import type { Task } from '../lib/types';
+import type { Task, Brief } from '../lib/types';
 import { useWeather, wxText, WeatherCard } from './weather';
 
 function Clock() {
@@ -62,6 +62,9 @@ export default function Cockpit() {
     <TodaySchool />
 
     <div className="g12 mt16">
+      {(() => { const b = d.all.find(x => x.id === 'brief_' + today()) as unknown as Brief | undefined; return b ? <Card title="Morgenbriefing" className="s12" extra={<a href="#/briefing">ganz lesen</a>}>
+        {(b.points || []).length ? <ul className="brief-pts">{b.points!.slice(0, 8).map((p, i) => <li key={i}>{p}</li>)}</ul> : <p className="m0"><a href="#/briefing">Dein Briefing für heute ist da.</a></p>}
+      </Card> : null; })()}
       {evening && <Card title="Morgen" extra="Abendvorschau" className="s5">
         {sdT && !sdT.empty && <div className="li"><span className="time">{sdT.first.s}</span><div className="t"><b className="fw6">Schule bis {sdT.last.e}</b><small>{sdT.subjects.join(', ')}</small></div><span className="tag">{sdT.w ? sdT.w + '-Woche' : 'Schule'}</span></div>}
         {agT.map((a, i) => <AgendaLi key={i} a={a} />)}

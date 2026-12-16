@@ -369,3 +369,10 @@ details.callout > summary { cursor: pointer; list-style: none; } details.callout
   .next .nx:nth-child(n+5) { display: none; }
   .next .btn { width: 100%; justify-content: center; }
 }
+
+/* Morgenbriefing */
+.brief-frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fcfcfb; }
+.brief-frame iframe { display: block; width: 100%; border: 0; min-height: 400px; }
+.brief-top { justify-content: space-between; gap: 8px; }
+.brief-pts { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: var(--mut); }
+@media (max-width: 640px) { .brief-frame { margin: 0 -14px; border-radius: 0; border-left: 0; border-right: 0; } }

@@ -22,6 +22,8 @@ export interface Profile { name?: string; ort?: string; lat?: number; lon?: numb
 export interface Ref extends Base { k: 'ref'; key: string; val: unknown }
 export type Item = Task | Rem | Ev | Bday | Note | App | Goal | Deadline | Training | Chat | Settings | Ref | (Base & Record<string, unknown>);
 export interface Milestone extends Base { k: 'ms'; m: string; title: string; done?: boolean }
+/** Morgenbriefing (von der geplanten Claude-Aufgabe erstellt, kommt über die Edge Function "push") */
+export interface Brief extends Base { k: 'brief'; date: string; html: string; points?: string[]; title?: string; at?: number }
 export interface DrillPlan extends Base { k: 'plan'; date: string; items: string[] }
 export interface Drill { id: string; cat: string; n: string; min: number; mat: string; d: string; f: string }
 export interface Game { team: string; d: string; h: string; home: string; away: string; hall?: string; note?: string }

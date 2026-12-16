@@ -12,6 +12,7 @@ import Palette from './components/Palette';
 import Cockpit from './views/Cockpit';
 
 const Kalender = lazy(() => import('./views/Kalender'));
+const Briefing = lazy(() => import('./views/Briefing'));
 const Aufgaben = lazy(() => import('./views/Aufgaben'));
 const VaultView = lazy(() => import('./vault/VaultView'));
 const Jarvis = lazy(() => import('./views/Jarvis'));
@@ -42,6 +43,7 @@ export default function App() {
 
   const page = (() => {
     switch (view) {
+      case 'briefing': return <Briefing />;
       case 'kalender': return <Kalender />;
       case 'aufgaben': return <Aufgaben />;
       case 'vault': return <VaultView param={param} />;
