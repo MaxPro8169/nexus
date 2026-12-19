@@ -1,0 +1,165 @@
+{
+ "sections": [
+  {
+   "title": "Wie viele Sätze pro Woche?",
+   "points": [
+    "Zähle „harte Sätze“ pro Muskelgruppe und Woche – Sätze, die nah ans Muskelversagen gehen (Aufwärmsätze zählen nicht).",
+    "Für Muskelaufbau gelten etwa 10–20 harte Sätze pro Muskel und Woche als guter Bereich. Mehr Volumen bringt im Schnitt etwas mehr, aber mit abnehmendem Zusatznutzen.",
+    "Einsteiger wachsen schon mit ca. 6–10 Sätzen pro Muskel und Woche sehr gut. Lieber klein anfangen und steigern, wenn die Erholung passt.",
+    "Für reine Kraftzuwächse reichen schon wenige Sätze pro Woche – wichtiger sind schwere Gewichte und Übung der Technik.",
+    "Neben Handball: Beine und Rumpf bekommen schon viel Belastung im Vereinstraining – dort eher am unteren Ende bleiben."
+   ],
+   "src": [
+    "https://pubmed.ncbi.nlm.nih.gov/27433992/",
+    "https://sportrxiv.org/index.php/server/preprint/view/460",
+    "https://pubmed.ncbi.nlm.nih.gov/30153194/"
+   ]
+  },
+  {
+   "title": "Wie oft pro Woche pro Muskel?",
+   "points": [
+    "Jeden Muskel etwa 2× pro Woche zu trainieren ist ein bewährter Standard (z. B. Ganzkörper, Upper/Lower, Torso/Limbs).",
+    "Bei gleichem Wochenvolumen ist der Unterschied zwischen 1× und 2–3× pro Woche klein – die Frequenz ist vor allem ein Werkzeug, um das Volumen sinnvoll zu verteilen.",
+    "Pro Einheit nicht mehr als ca. 6–10 harte Sätze für denselben Muskel – danach sinkt die Qualität."
+   ],
+   "src": [
+    "https://pubmed.ncbi.nlm.nih.gov/27102172/",
+    "https://pubmed.ncbi.nlm.nih.gov/25932981/",
+    "https://pubmed.ncbi.nlm.nih.gov/32168178/"
+   ]
+  },
+  {
+   "title": "Welche Wiederholungszahl?",
+   "points": [
+    "Muskelaufbau: Etwa 6–30 Wiederholungen funktionieren ähnlich gut, solange der Satz nah am Versagen endet.",
+    "Praktisch: Grundübungen meist 5–10 Wiederholungen, Isolationsübungen 10–20.",
+    "Maximalkraft: Schwere Gewichte mit 1–6 Wiederholungen (über ca. 80 % vom Maximum) bringen am meisten.",
+    "Sehr leichte Sätze (über 20–30 Wdh.) sind sehr anstrengend und weniger zeiteffizient."
+   ],
+   "src": [
+    "https://pubmed.ncbi.nlm.nih.gov/28834797/",
+    "https://pubmed.ncbi.nlm.nih.gov/33433148/"
+   ]
+  },
+  {
+   "title": "Wie nah ans Muskelversagen? (RIR)",
+   "points": [
+    "RIR = „Reps in Reserve“: wie viele Wiederholungen du noch geschafft hättest. RIR 2 = noch 2 saubere Wiederholungen möglich.",
+    "Für Muskelaufbau die meisten Sätze mit RIR 0–3 beenden. Echtes Versagen bringt kaum Zusatznutzen, kostet aber mehr Erholung.",
+    "Schwere Grundübungen (Kniebeuge, Kreuzheben, Bankdrücken) eher mit RIR 1–3 – Technik geht immer vor.",
+    "Isolationsübungen (Curls, Seitheben, Beinstrecker) dürfen auch mal bis RIR 0 gehen.",
+    "In der Handball-Saison: RIR 2–3, damit Sprint, Sprung und Wurf frisch bleiben."
+   ],
+   "src": [
+    "https://pubmed.ncbi.nlm.nih.gov/36334240/",
+    "https://link.springer.com/article/10.1007/s40279-022-01784-y"
+   ]
+  },
+  {
+   "title": "Pausen zwischen den Sätzen",
+   "points": [
+    "Grundübungen schwer (3–6 Wdh.): 2–5 Minuten.",
+    "Grundübungen moderat (6–12 Wdh.): ca. 2–3 Minuten.",
+    "Isolationsübungen: ca. 1–2 Minuten.",
+    "Pausen über 60–90 Sekunden sind für Muskelaufbau leicht besser als sehr kurze Pausen, weil du dann mehr Wiederholungen schaffst.",
+    "Faustregel: Weiter, wenn du dich bereit fühlst, den nächsten Satz mit ähnlicher Leistung zu schaffen."
+   ],
+   "src": [
+    "https://pubmed.ncbi.nlm.nih.gov/39205815/",
+    "https://www.frontiersin.org/articles/10.3389/fspor.2024.1429789/full"
+   ]
+  },
+  {
+   "title": "Progression: Doppelte Progression",
+   "points": [
+    "Wähle einen Wiederholungsbereich, z. B. 8–12.",
+    "Starte mit einem Gewicht, das du sauber 8× schaffst. Steigere über die Wochen die Wiederholungen.",
+    "Schaffst du in allen Sätzen 12 saubere Wiederholungen, erhöhe das Gewicht (ca. 2,5 kg bei Langhantel, 1–2 kg pro Kurzhantel) und starte wieder bei 8.",
+    "Beispiel: Bizeps-Curl 16 kg 3×12 geschafft → nächste Einheit 18 kg 3×8.",
+    "Trage jeden Satz ein (Gewicht × Wiederholungen) – nur so siehst du deinen Fortschritt."
+   ],
+   "src": [
+    "https://liftvault.com/programs/bodybuilding/lyle-mcdonald-bulking-workout-routine-spreadsheet/",
+    "https://pubmed.ncbi.nlm.nih.gov/19620931/"
+   ]
+  },
+  {
+   "title": "Deload (Entlastungswoche)",
+   "points": [
+    "Ein Deload ist eine geplante Phase mit weniger Trainingsbelastung, um Ermüdung abzubauen.",
+    "Typisch: alle 4–8 Wochen eine Woche mit etwa halb so vielen Sätzen und/oder 10–20 % weniger Gewicht.",
+    "Spätestens deloaden, wenn Leistung mehrere Einheiten in Folge sinkt, Gelenke schmerzen oder du dauernd müde bist.",
+    "Für Handballer: Deload gern in Wochen mit Turnieren, Doppelspieltagen oder Klassenarbeiten legen."
+   ],
+   "src": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10511399/"
+   ]
+  },
+  {
+   "title": "Aufwärmen",
+   "points": [
+    "5–10 Minuten allgemein (Rad, Rudergerät, Seilspringen) plus dynamische Mobilisation (Beinpendel, Armkreisen, World's Greatest Stretch).",
+    "Für jede schwere Grundübung 2–4 Aufwärmsätze mit steigendem Gewicht, z. B. leere Stange ×10, 50 % ×5, 70 % ×3, 85 % ×1–2.",
+    "Langes statisches Dehnen direkt vor schweren oder explosiven Übungen eher kurz halten.",
+    "Präventionsübungen (Schulter-Außenrotation, Copenhagen, Nordic) passen gut ins Aufwärmen oder ans Ende."
+   ],
+   "src": [
+    "https://pubmed.ncbi.nlm.nih.gov/32457216/",
+    "https://bjsm.bmj.com/content/51/14/1073"
+   ]
+  },
+  {
+   "title": "1RM (Maximalkraft) schätzen",
+   "points": [
+    "1RM = das Gewicht, das du genau einmal sauber schaffst. Ein echter Maximalversuch ist für Jugendliche ohne Trainer nicht nötig – schätzen reicht.",
+    "Epley-Formel: 1RM = Gewicht × (1 + Wiederholungen / 30).",
+    "Brzycki-Formel: 1RM = Gewicht × 36 / (37 − Wiederholungen).",
+    "Beispiel: 80 kg × 5 Wdh. → Epley ≈ 93 kg, Brzycki ≈ 90 kg.",
+    "Am genauesten bei 2–10 Wiederholungen. Bei mehr als ca. 10 Wiederholungen werden die Schätzungen ungenau.",
+    "Bei 10 Wiederholungen liefern beide Formeln fast dasselbe Ergebnis; darunter schätzt Epley etwas höher."
+   ],
+   "src": [
+    "https://en.wikipedia.org/wiki/One-repetition_maximum",
+    "https://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf"
+   ]
+  },
+  {
+   "title": "Krafttraining mit 17",
+   "points": [
+    "Krafttraining ist für Jugendliche sicher und sinnvoll, wenn es gut geplant, mit sauberer Technik und unter Anleitung/Aufsicht durchgeführt wird. Das sagen u. a. NSCA, die amerikanische Kinderärztevereinigung (AAP) und ein internationaler Expertenkonsens.",
+    "Der Mythos „Krafttraining schadet den Wachstumsfugen“ ist nicht belegt – Verletzungen passieren vor allem durch schlechte Technik, zu schwere Gewichte und fehlende Aufsicht.",
+    "Vorteile: mehr Kraft und Schnellkraft, stärkere Knochen, bessere Körperzusammensetzung und weniger Sportverletzungen.",
+    "Technik zuerst: neue Übungen mit leichtem Gewicht lernen, Gewicht erst steigern, wenn die Bewegung sitzt.",
+    "Maximalversuche (1RM) nur mit erfahrener Aufsicht; im Alltag lieber mit RIR 1–3 trainieren.",
+    "Bei Vorerkrankungen (z. B. unkontrollierter Bluthochdruck) vorher ärztlich abklären.",
+    "Genug schlafen (8–10 h für Teenager) und genug essen – sonst leidet die Erholung."
+   ],
+   "src": [
+    "https://pubmed.ncbi.nlm.nih.gov/19620931/",
+    "https://pubmed.ncbi.nlm.nih.gov/32457216/",
+    "https://bjsm.bmj.com/content/48/7/498.long",
+    "https://www.healthychildren.org/English/news/Pages/Guidance-on-Resistance-Training-for-Children.aspx"
+   ]
+  },
+  {
+   "title": "Gym und Handball kombinieren",
+   "points": [
+    "In der Saison reichen 1–2 Krafteinheiten pro Woche, um Kraft, Sprint und Sprung zu halten bzw. zu steigern. In der Vorbereitung sind 2–3 Einheiten sinnvoll.",
+    "Schweres Beintraining (Kniebeuge, Kreuzheben, viele Sprünge) nicht in den letzten 48 Stunden vor einem Spiel. Am Tag vor dem Spiel höchstens leichtes Oberkörper- oder Präventionstraining.",
+    "Gute Tage für schweres Krafttraining: direkt am Tag nach dem Spiel ist meist zu früh – ideal 2–3 Tage nach dem Spiel (z. B. Spiel Samstag → Montag/Dienstag schwer, Donnerstag leicht).",
+    "Kraft und Handball am selben Tag: erst Handball/Technik, dann Gym – oder mindestens 6 Stunden Abstand.",
+    "Präventionsübungen regelmäßig machen: Nordic Hamstring Curl (halbiert in Studien etwa das Risiko für Oberschenkelzerrungen), Copenhagen-Übung (weniger Leistenprobleme), Schulterprogramm mit Außenrotation (weniger Schulterprobleme bei Handballern), Sprung-/Landetraining (weniger schwere Knieverletzungen bei jugendlichen Handballern).",
+    "Wurfschulter: Viel Drücken über Kopf und Bankdrücken mit genug Zugübungen (Rudern, Face Pulls, Außenrotation) ausgleichen – etwa gleich viele Zug- wie Drucksätze.",
+    "Trainingsplan mit dem Vereinstrainer absprechen."
+   ],
+   "src": [
+    "https://pubmed.ncbi.nlm.nih.gov/21873897/",
+    "https://bjsm.bmj.com/content/53/21/1362",
+    "https://bjsm.bmj.com/content/53/3/150",
+    "https://bjsm.bmj.com/content/51/14/1073",
+    "https://pubmed.ncbi.nlm.nih.gov/29058022/",
+    "https://cdn.vbg.de/media/386d7bf0ed92424cab04fe7c27afad8b/dld:attachment/Trainingsuebungen_fuer_ein_starkes_Handballteam.pdf"
+   ]
+  }
+ ]
+}

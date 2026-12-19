@@ -24,6 +24,23 @@ self.addEventListener('fetch', e => {
   }));
 });
 
+// Übungsbilder (free-exercise-db auf GitHub) nach dem ersten Laden offline verfügbar halten
+const IMG = 'nexus-ex-img-v1';
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.hostname !== 'raw.githubusercontent.com' || !u.pathname.startsWith('/yuhonas/free-exercise-db/')) return;
+  e.respondWith(caches.open(IMG).then(async c => {
+    const hit = await c.match(e.request);
+    if (hit) return hit;
+    const res = await fetch(e.request);
+    if (res.ok || res.type === 'opaque') {
+      c.put(e.request, res.clone());
+      c.keys().then(ks => { if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(k => c.delete(k)); });
+    }
+    return res;
+  }));
+});
+
 self.addEventListener('push', e => {
   let m: { title?: string; body?: string; tag?: string; url?: string } = {};
   try { m = e.data?.json() ?? {}; } catch { m = { body: e.data?.text() }; }

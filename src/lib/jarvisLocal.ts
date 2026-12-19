@@ -4,7 +4,9 @@ import { runTool } from './jarvisTools';
 import { db } from './db';
 import { group, bdays, deadlines, games, abi } from './data';
 import { today, addDays, pD, dkey, WD, fmtD, pad } from './util';
-import type { Task } from './types';
+import type { Task, Meal } from './types';
+import { put } from './db';
+import { uid, nowHM } from './util';
 
 export interface LocalAnswer { text: string; tools: string[] }
 
@@ -90,12 +92,14 @@ const HELP = `Ich bin der **kostenlose Jarvis** – ich laufe direkt auf deinem 
 - **Überblick:** „Was steht heute an?“, „Was ist morgen?“, „Was steht diese Woche an?“
 - **Schule:** „Stundenplan morgen“, „Wann sind die Abi-Prüfungen?“, „Frag mich ab“
 - **Handball:** „Wann ist das nächste Spiel?“, „Wann ist Training?“
+- **Essen:** „Ich habe 3 Eier mit Toast gegessen“ (rechnet Kalorien und Eiweiß aus und trägt es ein)
 - **Notizen:** „Notiz: Idee für Training …“ (landet in der Tagesnotiz), „Neue Notiz Kurvendiskussion“, „Suche Ableitung“
-- **Sonst:** „Geburtstage“, „Fristen“, „Öffne Kalender“
+- **Sonst:** „Geburtstage“, „Fristen“, „Öffne Kalender“, „Öffne Gym“, „Öffne Schlaf“
 
 Für freie Fragen und Websuche gibt es den KI-Modus (Claude) in den Einstellungen – der braucht aber einen kostenpflichtigen API-Schlüssel.`;
 
 const VIEW_WORDS: [RegExp, string][] = [
+  [/gym|fitness|krafttraining|trainingsplan/, 'gym'], [/ernährung|essen|kalorien/, 'ernaehrung'], [/schlaf/, 'schlaf'], [/briefing/, 'briefing'],
   [/cockpit|start|übersicht/, 'cockpit'], [/kalender/, 'kalender'], [/aufgaben|todo/, 'aufgaben'], [/vault|notizen/, 'vault'], [/schule|stundenplan|abi/, 'schule'],
   [/handball|training/, 'handball'], [/ziele|plan/, 'ziele'], [/bewerbung/, 'bewerbungen'], [/chancen|studium|jobs?/, 'chancen'], [/nachrichten|news/, 'news'], [/einstellung/, 'system'],
 ];
@@ -222,6 +226,20 @@ export async function localAnswer(q: string): Promise<LocalAnswer> {
       const r = await tool('search_notes', { query: term }) as { titel: string; ausschnitt?: string }[];
       if (!r.length) return { text: `Keine Notiz zu „${term}“ gefunden.`, tools };
       return { text: `🔎 **${r.length} Treffer** für „${term}“:\n\n` + r.slice(0, 8).map(h => `- [[${h.titel}]]${h.ausschnitt ? ' – ' + h.ausschnitt.replace(/\n/g, ' ') : ''}`).join('\n'), tools };
+    }
+
+    // Essen eintragen: „ich habe 3 Eier mit Toast gegessen“, „gegessen: Döner“
+    if ((m = s.match(/^(?:ich )?(?:hab(?:e)?|hatte) (?:gerade |eben |heute )?(.+?) (?:gegessen|getrunken|gefrühstückt)$/) || s.match(/^(?:gegessen|essen eintragen|trag (?:mein )?essen ein)[:\s]+(.+)$/))) {
+      const { loadFoods, parseMeal, sum, mealTypeAt } = await import('./food');
+      const fdb = await loadFoods();
+      const r = parseMeal(fdb, m[1]);
+      if (r.items.length) {
+        const t = nowHM();
+        const meal: Meal = { id: uid('meal'), k: 'meal', date: today(), time: t, type: mealTypeAt(t), text: m[1], items: r.items.map(({ q: _q, ...l }) => l) };
+        await put(meal); tools.push('add_meal');
+        const x = sum(meal.items);
+        return { text: `🍽️ Eingetragen: **${x.kcal} kcal**, ${Math.round(x.p)} g Eiweiß, ${Math.round(x.c)} g Kohlenhydrate, ${Math.round(x.f)} g Fett\n\n${meal.items.map(i => `- ${i.n}: ${i.g} g · ${i.kcal} kcal`).join('\n')}${r.unknown.length ? `\n\nNicht erkannt: ${r.unknown.join(', ')}` : ''}\n\nÄndern kannst du das unter Ernährung.`, tools };
+      }
     }
 
     // Öffnen

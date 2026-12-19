@@ -16,11 +16,24 @@ export interface Settings extends Base {
   k: 'settings'; tabs?: string[]; tt?: Timetable | null; trainOff?: Record<string, boolean>; abi?: Record<string, boolean>; dplan?: string[]; check?: Record<string, boolean>;
   links?: { t: string; u: string }[]; untisUrl?: string; schulmailUrl?: string; icalUrl?: string; profile?: Profile;
   notifyTraining?: boolean; voiceOut?: boolean; jarvisEffort?: 'low' | 'medium' | 'high'; jarvisMode?: 'lokal' | 'claude'; morningPush?: boolean; morningTime?: string; theme?: 'dark' | 'light' | 'auto'; dailyFolder?: string; templFolder?: string;
+  body?: Body; foodGoals?: FoodGoals; gym?: GymPlan;
 }
+/* ---------- Körper: Ernährung, Schlaf, Gym ---------- */
+export interface FoodLine { fid?: string; n: string; g: number; kcal: number; p: number; c: number; f: number; fib?: number; src?: string; unk?: boolean }
+export type MealType = 'frueh' | 'mittag' | 'abend' | 'snack';
+export interface Meal extends Base { k: 'meal'; date: string; time: string; type?: MealType; text: string; items: FoodLine[] }
+export interface Sleep extends Base { k: 'sleep'; date: string; bed: string; wake: string; min: number; q?: number; caf?: boolean; screen?: boolean; nap?: boolean; note?: string }
+export interface SetLog { kg?: number | null; reps?: number | null; done?: boolean }
+export interface WoEx { ex: string; n: string; sets: SetLog[]; target?: string; note?: string }
+export interface Workout extends Base { k: 'workout'; date: string; name: string; day?: number; ex: WoEx[]; done?: boolean; start?: number; end?: number; note?: string }
+export interface PlanEx { id: string; sets: number; reps: string; rest?: string; note?: string }
+export interface GymPlan { split?: string; days: { name: string; focus?: string[]; ex: PlanEx[] }[] }
+export interface Body { kg?: number; cm?: number; sex?: 'm' | 'w'; pal?: number; goal?: 'aufbau' | 'halten' | 'definition' }
+export interface FoodGoals { kcal?: number; p?: number; c?: number; f?: number }
 export interface Profile { name?: string; ort?: string; lat?: number; lon?: number; schule?: string; geb?: string }
 /** Persönliche Stammdaten (Abi, Studien, Jobs, Handball …) – liegen NICHT im Code, sondern als k:'ref'-Eintrag in deiner privaten Datenbank. */
 export interface Ref extends Base { k: 'ref'; key: string; val: unknown }
-export type Item = Task | Rem | Ev | Bday | Note | App | Goal | Deadline | Training | Chat | Settings | Ref | (Base & Record<string, unknown>);
+export type Item = Task | Rem | Ev | Bday | Note | App | Goal | Deadline | Training | Chat | Settings | Ref | Meal | Sleep | Workout | (Base & Record<string, unknown>);
 export interface Milestone extends Base { k: 'ms'; m: string; title: string; done?: boolean }
 /** Morgenbriefing (von der geplanten Claude-Aufgabe erstellt, kommt über die Edge Function "push") */
 export interface Brief extends Base { k: 'brief'; date: string; html: string; points?: string[]; title?: string; at?: number }

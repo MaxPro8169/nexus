@@ -1,0 +1,2410 @@
+[
+ {
+  "id": "ganzkoerper",
+  "name": "Ganzkörper (A/B)",
+  "tpw": "3",
+  "level": "Anfänger",
+  "goal": "Kraft & Muskelaufbau, Grundlagen",
+  "desc": "Jede Einheit trainiert den ganzen Körper mit wenigen Grundübungen. Zwei Einheiten (A und B) wechseln sich ab, so wird jeder Muskel etwa 3× pro Woche trainiert. Für Einsteiger der einfachste Weg, Technik und Kraft schnell aufzubauen.",
+  "pattern": "A – Ruhe – B – Ruhe – A – Ruhe – Ruhe (nächste Woche mit B starten)",
+  "pros": [
+   "Hohe Trainingsfrequenz pro Muskel (ca. 3×/Woche)",
+   "Wenige, gut lernbare Grundübungen",
+   "Verpasste Einheit ist kein Problem – einfach weiter rotieren",
+   "Lässt sich gut mit Vereinstraining kombinieren"
+  ],
+  "cons": [
+   "Einheiten können lang werden",
+   "Wenig Platz für viele Isolationsübungen",
+   "Beine werden 3× belastet – mit Handball ggf. auf 2× reduzieren"
+  ],
+  "forWhom": "Einsteiger in den ersten 6–12 Monaten und alle, die nur 2–3 Tage Zeit haben.",
+  "src": [
+   "https://pubmed.ncbi.nlm.nih.gov/27102172/",
+   "https://pubmed.ncbi.nlm.nih.gov/19620931/",
+   "https://bjsm.bmj.com/content/48/7/498.long"
+  ],
+  "days": [
+   {
+    "name": "Ganzkörper A",
+    "focus": [
+     "quadrizeps",
+     "brust",
+     "ruecken",
+     "beinbeuger",
+     "schultern",
+     "bauch"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Squat",
+      "sets": 3,
+      "reps": "5–8",
+      "rest": "2–3 min",
+      "note": "Alternative: Goblet Squat zum Technik lernen"
+     },
+     {
+      "id": "Barbell_Bench_Press_-_Medium_Grip",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Bent_Over_Barbell_Row",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Romanian_Deadlift",
+      "sets": 2,
+      "reps": "8–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Plank",
+      "sets": 2,
+      "reps": "30–45 s",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Ganzkörper B",
+    "focus": [
+     "po",
+     "beinbeuger",
+     "schultern",
+     "lat",
+     "brust",
+     "arme"
+    ],
+    "ex": [
+     {
+      "id": "Trap_Bar_Deadlift",
+      "sets": 3,
+      "reps": "5–6",
+      "rest": "2–3 min",
+      "note": "Alternative: Kreuzheben (Langhantel)"
+     },
+     {
+      "id": "Dumbbell_Shoulder_Press",
+      "sets": 3,
+      "reps": "8–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Wide-Grip_Lat_Pulldown",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min",
+      "note": "oder Klimmzüge, wenn schon möglich"
+     },
+     {
+      "id": "Split_Squat_with_Dumbbells",
+      "sets": 2,
+      "reps": "8–10 pro Bein",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Incline_Dumbbell_Press",
+      "sets": 2,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Dumbbell_Bicep_Curl",
+      "sets": 2,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Triceps_Pushdown_-_Rope_Attachment",
+      "sets": 2,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "upper_lower",
+  "name": "Oberkörper/Unterkörper (Upper/Lower)",
+  "tpw": "4",
+  "level": "Anfänger bis Fortgeschrittene",
+  "goal": "Muskelaufbau & Kraft",
+  "desc": "Abwechselnd ein Oberkörper- und ein Unterkörpertag, jeder Muskel wird 2× pro Woche trainiert. Aufbau angelehnt an Lyle McDonalds „Generic Bulking Routine“: schwere Grundübungen im Bereich 6–8 Wiederholungen, danach leichtere Ergänzungsübungen mit 10–15 Wiederholungen.",
+  "pattern": "Oberkörper – Unterkörper – Ruhe – Oberkörper – Unterkörper – Ruhe – Ruhe",
+  "pros": [
+   "Gut erforschte Frequenz von 2×/Woche pro Muskel",
+   "Klar strukturiert, leicht zu planen",
+   "Genug Erholung zwischen gleichen Einheiten"
+  ],
+  "cons": [
+   "Oberkörpertage werden lang",
+   "Arme kommen am Ende eines langen Tages zu kurz",
+   "4 Tage pro Woche nötig"
+  ],
+  "forWhom": "Wer 4× pro Woche trainieren kann und nach einer Ganzkörper-Phase mehr Volumen pro Einheit möchte.",
+  "src": [
+   "https://liftvault.com/programs/bodybuilding/lyle-mcdonald-bulking-workout-routine-spreadsheet/",
+   "https://legionathletics.com/lyle-mcdonald-generic-bulking-routine",
+   "https://pubmed.ncbi.nlm.nih.gov/27102172/"
+  ],
+  "days": [
+   {
+    "name": "Oberkörper",
+    "focus": [
+     "brust",
+     "ruecken",
+     "lat",
+     "schultern",
+     "bizeps",
+     "trizeps"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Bench_Press_-_Medium_Grip",
+      "sets": 4,
+      "reps": "6–8",
+      "rest": "3 min"
+     },
+     {
+      "id": "Bent_Over_Barbell_Row",
+      "sets": 4,
+      "reps": "6–8",
+      "rest": "3 min"
+     },
+     {
+      "id": "Incline_Dumbbell_Press",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "2 min",
+      "note": "oder Schulterdrücken"
+     },
+     {
+      "id": "Wide-Grip_Lat_Pulldown",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "2 min",
+      "note": "oder Klimmzüge"
+     },
+     {
+      "id": "Triceps_Pushdown",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "90 s"
+     },
+     {
+      "id": "Barbell_Curl",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "90 s"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "90 s",
+      "note": "optional"
+     }
+    ]
+   },
+   {
+    "name": "Unterkörper",
+    "focus": [
+     "quadrizeps",
+     "beinbeuger",
+     "po",
+     "waden",
+     "bauch"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Squat",
+      "sets": 4,
+      "reps": "6–8",
+      "rest": "3 min"
+     },
+     {
+      "id": "Romanian_Deadlift",
+      "sets": 4,
+      "reps": "6–8",
+      "rest": "3 min",
+      "note": "im Original: Kreuzheben mit gestreckten Beinen"
+     },
+     {
+      "id": "Leg_Press",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "2 min",
+      "note": "oder Ausfallschritte"
+     },
+     {
+      "id": "Lying_Leg_Curls",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "2 min"
+     },
+     {
+      "id": "Standing_Calf_Raises",
+      "sets": 4,
+      "reps": "6–8",
+      "rest": "90 s"
+     },
+     {
+      "id": "Seated_Calf_Raise",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "90 s"
+     },
+     {
+      "id": "Cable_Crunch",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60 s",
+      "note": "optional"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ppl",
+  "name": "Push/Pull/Beine (PPL)",
+  "tpw": "3 oder 6",
+  "level": "Anfänger bis Fortgeschrittene",
+  "goal": "Muskelaufbau",
+  "desc": "Drücken (Brust, Schultern, Trizeps), Ziehen (Rücken, Bizeps, hintere Schulter) und Beine bekommen je einen eigenen Tag. Bei 6 Tagen wird jeder Muskel 2× pro Woche trainiert, bei 3 Tagen 1×. Aufbau angelehnt an das bekannte r/Fitness-PPL von Metallicadpa (A- und B-Tage).",
+  "pattern": "6×: Push A – Pull A – Beine A – Push B – Pull B – Beine B – Ruhe · 3×: Push – Pull – Beine, A- und B-Tage wochenweise abwechseln",
+  "pros": [
+   "Logische Aufteilung, wenig Überschneidung",
+   "Viel Volumen pro Muskel möglich",
+   "Sehr flexibel (3–6 Tage)"
+  ],
+  "cons": [
+   "6 Tage sind zusammen mit Handball meist zu viel",
+   "Bei 3 Tagen nur 1× pro Woche pro Muskel",
+   "Beintag ist sehr ermüdend"
+  ],
+  "forWhom": "Wer viel Zeit fürs Gym hat (6×) oder 3× pro Woche klar getrennte Einheiten mag. Für Handballer in der Saison eher die 3×-Version.",
+  "src": [
+   "https://www.liftosaur.com/programs/metallicadpappl",
+   "https://pubmed.ncbi.nlm.nih.gov/27102172/",
+   "https://pubmed.ncbi.nlm.nih.gov/27433992/"
+  ],
+  "days": [
+   {
+    "name": "Push A",
+    "focus": [
+     "brust",
+     "schultern",
+     "trizeps"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Bench_Press_-_Medium_Grip",
+      "sets": 5,
+      "reps": "5 (letzter Satz so viele wie möglich mit Reserve)",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Dumbbell_Shoulder_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Incline_Dumbbell_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Triceps_Pushdown_-_Rope_Attachment",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 3,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Standing_Dumbbell_Triceps_Extension",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Pull A",
+    "focus": [
+     "ruecken",
+     "lat",
+     "bizeps",
+     "schultern"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Deadlift",
+      "sets": 1,
+      "reps": "5 (+ Aufwärmsätze)",
+      "rest": "3 min"
+     },
+     {
+      "id": "Wide-Grip_Lat_Pulldown",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min",
+      "note": "oder Klimmzüge"
+     },
+     {
+      "id": "Seated_Cable_Rows",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Face_Pull",
+      "sets": 5,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Hammer_Curls",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Dumbbell_Bicep_Curl",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Beine A",
+    "focus": [
+     "quadrizeps",
+     "beinbeuger",
+     "po",
+     "waden"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Squat",
+      "sets": 3,
+      "reps": "5",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Romanian_Deadlift",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Leg_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Lying_Leg_Curls",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Standing_Calf_Raises",
+      "sets": 5,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Push B",
+    "focus": [
+     "schultern",
+     "brust",
+     "trizeps"
+    ],
+    "ex": [
+     {
+      "id": "Standing_Military_Press",
+      "sets": 5,
+      "reps": "5 (letzter Satz so viele wie möglich mit Reserve)",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Barbell_Bench_Press_-_Medium_Grip",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Incline_Dumbbell_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Triceps_Pushdown_-_Rope_Attachment",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 3,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Standing_Dumbbell_Triceps_Extension",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Pull B",
+    "focus": [
+     "ruecken",
+     "lat",
+     "bizeps",
+     "schultern"
+    ],
+    "ex": [
+     {
+      "id": "Bent_Over_Barbell_Row",
+      "sets": 5,
+      "reps": "5 (letzter Satz so viele wie möglich mit Reserve)",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Pullups",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min",
+      "note": "oder Latzug"
+     },
+     {
+      "id": "One-Arm_Dumbbell_Row",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Face_Pull",
+      "sets": 5,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Hammer_Curls",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Incline_Dumbbell_Curl",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Beine B",
+    "focus": [
+     "quadrizeps",
+     "beinbeuger",
+     "po",
+     "waden"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Squat",
+      "sets": 3,
+      "reps": "5",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Romanian_Deadlift",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Split_Squat_with_Dumbbells",
+      "sets": 3,
+      "reps": "8–12 pro Bein",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Seated_Leg_Curl",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Seated_Calf_Raise",
+      "sets": 5,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arnold",
+  "name": "Arnold-Split",
+  "tpw": "6",
+  "level": "Fortgeschrittene",
+  "goal": "Muskelaufbau (Bodybuilding)",
+  "desc": "Der klassische Split aus Arnold Schwarzeneggers „Encyclopedia of Modern Bodybuilding“: Brust + Rücken, Schultern + Arme, Beine – jeweils 2× pro Woche. Brust und Rücken als Gegenspieler zusammen, Arme bekommen einen eigenen Tag. Die Satzzahlen hier sind auf ein realistisches Maß für Naturals reduziert.",
+  "pattern": "Brust/Rücken – Schultern/Arme – Beine – Brust/Rücken – Schultern/Arme – Beine – Ruhe",
+  "pros": [
+   "Jeder Muskel 2× pro Woche mit hohem Volumen",
+   "Antagonisten-Training (Brust/Rücken) spart Zeit und erlaubt Supersätze",
+   "Viel Fokus auf Schultern und Arme"
+  ],
+  "cons": [
+   "6 Trainingstage – mit Handball kaum sinnvoll",
+   "Sehr hohes Volumen, für Anfänger zu viel",
+   "Brust/Rücken-Tag ist lang und anstrengend"
+  ],
+  "forWhom": "Fortgeschrittene mit viel Zeit und guter Erholung, nicht für die Handball-Saison.",
+  "src": [
+   "https://barbend.com/arnold-schwarzenegger-workout-split/",
+   "https://liftvault.com/programs/bodybuilding/arnold-split/",
+   "https://www.jefit.com/blog/arnold-split"
+  ],
+  "days": [
+   {
+    "name": "Brust + Rücken",
+    "focus": [
+     "brust",
+     "ruecken",
+     "lat",
+     "bauch"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Bench_Press_-_Medium_Grip",
+      "sets": 4,
+      "reps": "6–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+      "sets": 3,
+      "reps": "8–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Dumbbell_Flyes",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Pullups",
+      "sets": 4,
+      "reps": "6–10",
+      "rest": "1,5–2 min",
+      "note": "Arnold: breite Klimmzüge; sonst Latzug"
+     },
+     {
+      "id": "Bent_Over_Barbell_Row",
+      "sets": 4,
+      "reps": "8–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "T-Bar_Row_with_Handle",
+      "sets": 3,
+      "reps": "8–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Straight-Arm_Dumbbell_Pullover",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Crunches",
+      "sets": 3,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Schultern + Arme",
+    "focus": [
+     "schultern",
+     "bizeps",
+     "trizeps",
+     "unterarme"
+    ],
+    "ex": [
+     {
+      "id": "Standing_Military_Press",
+      "sets": 4,
+      "reps": "6–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Arnold_Dumbbell_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 4,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Reverse_Flyes",
+      "sets": 3,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Barbell_Curl",
+      "sets": 4,
+      "reps": "8–10",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Incline_Dumbbell_Curl",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Close-Grip_Barbell_Bench_Press",
+      "sets": 3,
+      "reps": "8–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Triceps_Pushdown",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Standing_Dumbbell_Triceps_Extension",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench",
+      "sets": 3,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Beine + unterer Rücken",
+    "focus": [
+     "quadrizeps",
+     "beinbeuger",
+     "po",
+     "waden",
+     "unterer_ruecken"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Squat",
+      "sets": 4,
+      "reps": "6–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Hack_Squat",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "1,5–2 min",
+      "note": "oder Beinpresse"
+     },
+     {
+      "id": "Leg_Extensions",
+      "sets": 3,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Lying_Leg_Curls",
+      "sets": 4,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Stiff-Legged_Barbell_Deadlift",
+      "sets": 3,
+      "reps": "8–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Standing_Calf_Raises",
+      "sets": 4,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Seated_Calf_Raise",
+      "sets": 3,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Hyperextensions_Back_Extensions",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "torso_limbs",
+  "name": "Rumpf/Gliedmaßen (Torso/Limbs)",
+  "tpw": "4",
+  "level": "Anfänger bis Fortgeschrittene",
+  "goal": "Muskelaufbau mit Arm-Fokus",
+  "desc": "Variante von Oberkörper/Unterkörper: Am Rumpf-Tag (Torso) werden Brust, Rücken und Schultern trainiert, am Gliedmaßen-Tag (Limbs) Beine und Arme. Dadurch sind Bizeps und Trizeps frisch, statt am Ende eines langen Oberkörpertags zu kommen. A-Tage schwerer, B-Tage mehr Wiederholungen.",
+  "pattern": "Torso A – Limbs A – Ruhe – Torso B – Limbs B – Ruhe – Ruhe",
+  "pros": [
+   "Arme werden frisch trainiert",
+   "Jeder Muskel 2× pro Woche",
+   "Gute Supersatz-Paare (Bizeps/Trizeps, Beinstrecker/Beinbeuger)"
+  ],
+  "cons": [
+   "Ellbogen werden jeden Trainingstag belastet",
+   "Limbs-Tag mit Beinen und Armen ist lang",
+   "Weniger bekannt, wenige Vorlagen"
+  ],
+  "forWhom": "Wer 4× pro Woche trainiert und mehr Arme möchte.",
+  "src": [
+   "https://www.strengthlog.com/torso-limbs-split/",
+   "https://www.jefit.com/blog/torso-limbs-split",
+   "https://exrx.net/Workouts/Workout2TL.html"
+  ],
+  "days": [
+   {
+    "name": "Torso A (Kraft)",
+    "focus": [
+     "brust",
+     "ruecken",
+     "lat",
+     "schultern"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Bench_Press_-_Medium_Grip",
+      "sets": 4,
+      "reps": "5–8",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Bent_Over_Barbell_Row",
+      "sets": 4,
+      "reps": "6–8",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Standing_Military_Press",
+      "sets": 3,
+      "reps": "6–8",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Pullups",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "1,5–2 min",
+      "note": "oder Latzug"
+     },
+     {
+      "id": "Face_Pull",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Plank",
+      "sets": 2,
+      "reps": "30–60 s",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Limbs A (Kraft)",
+    "focus": [
+     "quadrizeps",
+     "beinbeuger",
+     "waden",
+     "bizeps",
+     "trizeps"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Squat",
+      "sets": 4,
+      "reps": "5–8",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Romanian_Deadlift",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Seated_Leg_Curl",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Standing_Calf_Raises",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "EZ-Bar_Curl",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Lying_Triceps_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Torso B (Volumen)",
+    "focus": [
+     "brust",
+     "ruecken",
+     "lat",
+     "schultern"
+    ],
+    "ex": [
+     {
+      "id": "Incline_Dumbbell_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Seated_Cable_Rows",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Wide-Grip_Lat_Pulldown",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Butterfly",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 3,
+      "reps": "12–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Reverse_Machine_Flyes",
+      "sets": 2,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Limbs B (Volumen)",
+    "focus": [
+     "quadrizeps",
+     "beinbeuger",
+     "po",
+     "bizeps",
+     "trizeps"
+    ],
+    "ex": [
+     {
+      "id": "Leg_Press",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Split_Squat_with_Dumbbells",
+      "sets": 3,
+      "reps": "8–12 pro Bein",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Leg_Extensions",
+      "sets": 3,
+      "reps": "12–15",
+      "rest": "60–90 s",
+      "note": "Supersatz mit Beinbeuger möglich"
+     },
+     {
+      "id": "Lying_Leg_Curls",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Hammer_Curls",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Triceps_Pushdown_-_Rope_Attachment",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Incline_Dumbbell_Curl",
+      "sets": 2,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Triceps_Overhead_Extension_with_Rope",
+      "sets": 2,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bro_split",
+  "name": "Bro-Split (5er-Split)",
+  "tpw": "5",
+  "level": "Fortgeschrittene",
+  "goal": "Muskelaufbau (Bodybuilding)",
+  "desc": "Klassischer Bodybuilding-Split: Jeder Muskelgruppe ein eigener Tag – Brust, Rücken, Schultern, Beine, Arme. Viel Volumen pro Einheit, aber jeder Muskel nur 1× pro Woche direkt. Studien zeigen bei gleichem Wochenvolumen ähnliche Ergebnisse wie höhere Frequenzen; viele profitieren aber von 2× pro Woche.",
+  "pattern": "Brust – Rücken – Schultern – Beine – Arme – Ruhe – Ruhe",
+  "pros": [
+   "Sehr viel Volumen und Pump pro Muskel",
+   "Einfach zu planen",
+   "Kurze Einheiten möglich"
+  ],
+  "cons": [
+   "Jeder Muskel nur 1× pro Woche",
+   "Verpasster Tag = Muskel fällt eine Woche aus",
+   "5 Tage – neben Handball schwer"
+  ],
+  "forWhom": "Fortgeschrittene, die gern viel Volumen pro Muskelgruppe machen und 5 Tage Zeit haben.",
+  "src": [
+   "https://pubmed.ncbi.nlm.nih.gov/27102172/",
+   "https://pubmed.ncbi.nlm.nih.gov/25932981/",
+   "https://pubmed.ncbi.nlm.nih.gov/32168178/"
+  ],
+  "days": [
+   {
+    "name": "Brust",
+    "focus": [
+     "brust",
+     "trizeps"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Bench_Press_-_Medium_Grip",
+      "sets": 4,
+      "reps": "6–8",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Incline_Dumbbell_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Machine_Bench_Press",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Cable_Crossover",
+      "sets": 3,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Dips_-_Chest_Version",
+      "sets": 2,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     }
+    ]
+   },
+   {
+    "name": "Rücken",
+    "focus": [
+     "lat",
+     "ruecken",
+     "unterer_ruecken",
+     "bizeps"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Deadlift",
+      "sets": 3,
+      "reps": "5",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Pullups",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "1,5–2 min",
+      "note": "oder Latzug"
+     },
+     {
+      "id": "Bent_Over_Barbell_Row",
+      "sets": 3,
+      "reps": "8–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Seated_Cable_Rows",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Straight-Arm_Pulldown",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Schultern",
+    "focus": [
+     "schultern",
+     "nacken"
+    ],
+    "ex": [
+     {
+      "id": "Dumbbell_Shoulder_Press",
+      "sets": 4,
+      "reps": "8–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 4,
+      "reps": "12–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Standing_Low-Pulley_Deltoid_Raise",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Reverse_Machine_Flyes",
+      "sets": 3,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Face_Pull",
+      "sets": 2,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Dumbbell_Shrug",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Beine",
+    "focus": [
+     "quadrizeps",
+     "beinbeuger",
+     "po",
+     "waden"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Squat",
+      "sets": 4,
+      "reps": "6–8",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Romanian_Deadlift",
+      "sets": 3,
+      "reps": "8–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Leg_Press",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Leg_Extensions",
+      "sets": 3,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Seated_Leg_Curl",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Standing_Calf_Raises",
+      "sets": 4,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Arme",
+    "focus": [
+     "bizeps",
+     "trizeps",
+     "unterarme"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Curl",
+      "sets": 3,
+      "reps": "8–10",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Close-Grip_Barbell_Bench_Press",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Incline_Dumbbell_Curl",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Lying_Triceps_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Hammer_Curls",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Triceps_Pushdown_-_Rope_Attachment",
+      "sets": 3,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench",
+      "sets": 2,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "phul",
+  "name": "PHUL (Power Hypertrophy Upper Lower)",
+  "tpw": "4",
+  "level": "Fortgeschrittene",
+  "goal": "Kraft & Muskelaufbau (Powerbuilding)",
+  "desc": "Von Brandon Campbell (veröffentlicht bei Muscle & Strength). Oberkörper/Unterkörper-Split mit zwei schweren Kraft-Tagen (3–5 Wiederholungen) und zwei Hypertrophie-Tagen (8–12 Wiederholungen). Kombiniert Kraftaufbau und Muskelwachstum.",
+  "pattern": "Oberkörper Kraft – Unterkörper Kraft – Ruhe – Oberkörper Hypertrophie – Unterkörper Hypertrophie – Ruhe – Ruhe",
+  "pros": [
+   "Kraft und Muskelaufbau in einem Plan",
+   "Jeder Muskel 2× pro Woche",
+   "Bewährtes, weit verbreitetes Programm"
+  ],
+  "cons": [
+   "Schwere Sätze brauchen saubere Technik",
+   "Kraft-Tage sind fordernd",
+   "Für reine Anfänger zu komplex"
+  ],
+  "forWhom": "Fortgeschrittene, die stärker werden und Muskeln aufbauen wollen.",
+  "src": [
+   "https://www.muscleandstrength.com/workouts/phul-workout",
+   "https://www.boostcamp.app/coaches/brandon-campbell/phul-4-day-split",
+   "https://liftvault.com/programs/strength/phul-spreadsheet/"
+  ],
+  "days": [
+   {
+    "name": "Oberkörper Kraft",
+    "focus": [
+     "brust",
+     "ruecken",
+     "lat",
+     "schultern",
+     "arme"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Bench_Press_-_Medium_Grip",
+      "sets": 4,
+      "reps": "3–5",
+      "rest": "3–5 min"
+     },
+     {
+      "id": "Incline_Dumbbell_Press",
+      "sets": 4,
+      "reps": "6–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Bent_Over_Barbell_Row",
+      "sets": 4,
+      "reps": "3–5",
+      "rest": "3–5 min"
+     },
+     {
+      "id": "Wide-Grip_Lat_Pulldown",
+      "sets": 4,
+      "reps": "6–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Standing_Military_Press",
+      "sets": 3,
+      "reps": "5–8",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Barbell_Curl",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "EZ-Bar_Skullcrusher",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "1,5–2 min"
+     }
+    ]
+   },
+   {
+    "name": "Unterkörper Kraft",
+    "focus": [
+     "quadrizeps",
+     "beinbeuger",
+     "po",
+     "waden"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Squat",
+      "sets": 4,
+      "reps": "3–5",
+      "rest": "3–5 min"
+     },
+     {
+      "id": "Barbell_Deadlift",
+      "sets": 4,
+      "reps": "3–5",
+      "rest": "3–5 min"
+     },
+     {
+      "id": "Leg_Press",
+      "sets": 4,
+      "reps": "10–15",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Lying_Leg_Curls",
+      "sets": 4,
+      "reps": "6–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Standing_Calf_Raises",
+      "sets": 4,
+      "reps": "6–10",
+      "rest": "1,5–2 min"
+     }
+    ]
+   },
+   {
+    "name": "Oberkörper Hypertrophie",
+    "focus": [
+     "brust",
+     "ruecken",
+     "lat",
+     "schultern",
+     "arme"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Incline_Bench_Press_-_Medium_Grip",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Dumbbell_Flyes",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Seated_Cable_Rows",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "One-Arm_Dumbbell_Row",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Incline_Dumbbell_Curl",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Triceps_Pushdown",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Unterkörper Hypertrophie",
+    "focus": [
+     "quadrizeps",
+     "beinbeuger",
+     "po",
+     "waden"
+    ],
+    "ex": [
+     {
+      "id": "Front_Barbell_Squat",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Barbell_Lunge",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Leg_Extensions",
+      "sets": 4,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Seated_Leg_Curl",
+      "sets": 4,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Seated_Calf_Raise",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Calf_Press_On_The_Leg_Press_Machine",
+      "sets": 4,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "phat",
+  "name": "PHAT (Power Hypertrophy Adaptive Training)",
+  "tpw": "5",
+  "level": "Fortgeschrittene",
+  "goal": "Kraft & Muskelaufbau (Powerbuilding)",
+  "desc": "Von Dr. Layne Norton. Zwei Kraft-Tage (Oberkörper, Unterkörper) mit schweren Grundübungen, nach einem Ruhetag drei Hypertrophie-Tage (Rücken/Schultern, Beine, Brust/Arme). Die Hypertrophie-Tage starten mit „Speed-Sätzen“ (6×3 mit 65–70 % des Maximums, explosiv).",
+  "pattern": "OK Kraft – UK Kraft – Ruhe – Rücken/Schultern – Beine – Brust/Arme – Ruhe",
+  "pros": [
+   "Sehr umfassend: Kraft, Schnellkraft, Muskelaufbau",
+   "Jeder Muskel 2× pro Woche",
+   "Speed-Sätze trainieren Explosivität"
+  ],
+  "cons": [
+   "Hohes Volumen, 5 Tage – für Teamsportler zu viel",
+   "Lange Einheiten",
+   "Nur für erfahrene Trainierende"
+  ],
+  "forWhom": "Erfahrene Trainierende ohne zusätzliche Mannschaftssport-Belastung.",
+  "src": [
+   "https://www.boostcamp.app/coaches/layne-norton/phat",
+   "https://www.strengthlog.com/phat-workout-routine/",
+   "https://liftvault.com/programs/bodybuilding/phat/"
+  ],
+  "days": [
+   {
+    "name": "Oberkörper Kraft",
+    "focus": [
+     "ruecken",
+     "lat",
+     "brust",
+     "schultern",
+     "arme"
+    ],
+    "ex": [
+     {
+      "id": "Bent_Over_Barbell_Row",
+      "sets": 3,
+      "reps": "3–5",
+      "rest": "3–5 min",
+      "note": "Original: Pendlay Rows"
+     },
+     {
+      "id": "Weighted_Pull_Ups",
+      "sets": 2,
+      "reps": "6–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Chin-Up",
+      "sets": 2,
+      "reps": "6–10",
+      "rest": "2–3 min",
+      "note": "Original: Rack Chins"
+     },
+     {
+      "id": "Dumbbell_Bench_Press",
+      "sets": 3,
+      "reps": "3–5",
+      "rest": "3–5 min"
+     },
+     {
+      "id": "Dips_-_Chest_Version",
+      "sets": 2,
+      "reps": "6–10",
+      "rest": "2–3 min",
+      "note": "mit Zusatzgewicht"
+     },
+     {
+      "id": "Seated_Dumbbell_Press",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "EZ-Bar_Curl",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "EZ-Bar_Skullcrusher",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "1,5–2 min"
+     }
+    ]
+   },
+   {
+    "name": "Unterkörper Kraft",
+    "focus": [
+     "quadrizeps",
+     "beinbeuger",
+     "po",
+     "waden"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Squat",
+      "sets": 3,
+      "reps": "3–5",
+      "rest": "3–5 min"
+     },
+     {
+      "id": "Hack_Squat",
+      "sets": 2,
+      "reps": "6–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Leg_Extensions",
+      "sets": 2,
+      "reps": "6–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Stiff-Legged_Barbell_Deadlift",
+      "sets": 3,
+      "reps": "5–8",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Lying_Leg_Curls",
+      "sets": 2,
+      "reps": "6–10",
+      "rest": "1,5–2 min",
+      "note": "oder Glute-Ham Raise"
+     },
+     {
+      "id": "Standing_Calf_Raises",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Seated_Calf_Raise",
+      "sets": 2,
+      "reps": "6–10",
+      "rest": "1,5–2 min"
+     }
+    ]
+   },
+   {
+    "name": "Rücken + Schultern Hypertrophie",
+    "focus": [
+     "ruecken",
+     "lat",
+     "schultern",
+     "nacken"
+    ],
+    "ex": [
+     {
+      "id": "Bent_Over_Barbell_Row",
+      "sets": 6,
+      "reps": "3 (Speed, 65–70 % 1RM)",
+      "rest": "60–90 s",
+      "note": "explosiv hochziehen"
+     },
+     {
+      "id": "Chin-Up",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Seated_Cable_Rows",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Dumbbell_Incline_Row",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s",
+      "note": "Brust auf der Schrägbank"
+     },
+     {
+      "id": "Close-Grip_Front_Lat_Pulldown",
+      "sets": 2,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Seated_Dumbbell_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Upright_Barbell_Row",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 3,
+      "reps": "12–20",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Beine Hypertrophie",
+    "focus": [
+     "quadrizeps",
+     "beinbeuger",
+     "po",
+     "waden"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Squat",
+      "sets": 6,
+      "reps": "3 (Speed, 65–70 % 1RM)",
+      "rest": "60–90 s",
+      "note": "explosiv hochdrücken"
+     },
+     {
+      "id": "Hack_Squat",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Leg_Press",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Leg_Extensions",
+      "sets": 3,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Romanian_Deadlift",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Lying_Leg_Curls",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Seated_Leg_Curl",
+      "sets": 2,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Donkey_Calf_Raises",
+      "sets": 4,
+      "reps": "10–15",
+      "rest": "60–90 s",
+      "note": "alternativ Wadenheben an der Beinpresse"
+     },
+     {
+      "id": "Seated_Calf_Raise",
+      "sets": 3,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Brust + Arme Hypertrophie",
+    "focus": [
+     "brust",
+     "bizeps",
+     "trizeps"
+    ],
+    "ex": [
+     {
+      "id": "Dumbbell_Bench_Press",
+      "sets": 6,
+      "reps": "3 (Speed, 65–70 % 1RM)",
+      "rest": "60–90 s",
+      "note": "explosiv drücken"
+     },
+     {
+      "id": "Incline_Dumbbell_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Leverage_Chest_Press",
+      "sets": 3,
+      "reps": "12–15",
+      "rest": "60–90 s",
+      "note": "Hammer-Strength-Brustpresse"
+     },
+     {
+      "id": "Incline_Cable_Flye",
+      "sets": 2,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Preacher_Curl",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Concentration_Curls",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Spider_Curl",
+      "sets": 2,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Seated_Triceps_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s",
+      "note": "Original mit SZ-Stange"
+     },
+     {
+      "id": "Triceps_Pushdown_-_Rope_Attachment",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "nx_cable_triceps_kickback",
+      "sets": 2,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "anterior_posterior",
+  "name": "Vorderseite/Rückseite (Anterior/Posterior)",
+  "tpw": "4",
+  "level": "Anfänger bis Fortgeschrittene",
+  "goal": "Muskelaufbau & Kraft",
+  "desc": "Aufteilung nach Körperseite statt nach Bewegung: Vorderseite (Quadrizeps, Brust, vordere/seitliche Schulter, Bizeps, Bauch) und Rückseite (Rücken, Beinbeuger, Po, hintere Schulter, Trizeps, Waden). Jeder Muskel 2× pro Woche, A-Tage schwer, B-Tage mehr Wiederholungen.",
+  "pattern": "Vorderseite A – Rückseite A – Ruhe – Vorderseite B – Rückseite B – Ruhe – Ruhe",
+  "pros": [
+   "Ausgewogen: Ober- und Unterkörper an jedem Tag",
+   "Viel Fokus auf die Rückseite (gut für Haltung und Sprint/Sprung)",
+   "Jeder Muskel 2× pro Woche"
+  ],
+  "cons": [
+   "Rückseiten-Tag mit Kreuzheben und Rudern ist sehr ermüdend für den unteren Rücken",
+   "Wenige wissenschaftliche Vorlagen, eher Praxis-Split",
+   "Arme ungewohnt verteilt (Bizeps vorne, Trizeps hinten)"
+  ],
+  "forWhom": "Wer 4× pro Woche trainiert und eine Alternative zu Upper/Lower sucht.",
+  "src": [
+   "https://www.jefit.com/blog/anterior-posterior-split-the-complete-guide-to-front-back-training",
+   "https://elitefts.com/blogs/training/the-optimal-bodybuilding-split",
+   "https://pubmed.ncbi.nlm.nih.gov/27102172/"
+  ],
+  "days": [
+   {
+    "name": "Vorderseite A (Kraft)",
+    "focus": [
+     "quadrizeps",
+     "brust",
+     "schultern",
+     "bizeps",
+     "bauch"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Squat",
+      "sets": 4,
+      "reps": "5–8",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Barbell_Bench_Press_-_Medium_Grip",
+      "sets": 4,
+      "reps": "5–8",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Standing_Military_Press",
+      "sets": 3,
+      "reps": "6–8",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Leg_Extensions",
+      "sets": 2,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "EZ-Bar_Curl",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Cable_Crunch",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Rückseite A (Kraft)",
+    "focus": [
+     "beinbeuger",
+     "po",
+     "ruecken",
+     "lat",
+     "trizeps",
+     "waden"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Deadlift",
+      "sets": 3,
+      "reps": "4–6",
+      "rest": "3 min"
+     },
+     {
+      "id": "Pullups",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "2–3 min",
+      "note": "oder Latzug"
+     },
+     {
+      "id": "Bent_Over_Barbell_Row",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Lying_Leg_Curls",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Face_Pull",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Lying_Triceps_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Standing_Calf_Raises",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Vorderseite B (Volumen)",
+    "focus": [
+     "quadrizeps",
+     "brust",
+     "schultern",
+     "bizeps",
+     "bauch"
+    ],
+    "ex": [
+     {
+      "id": "Leg_Press",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Split_Squat_with_Dumbbells",
+      "sets": 3,
+      "reps": "8–12 pro Bein",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Incline_Dumbbell_Press",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Cable_Crossover",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 3,
+      "reps": "12–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Hammer_Curls",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Hanging_Leg_Raise",
+      "sets": 3,
+      "reps": "8–15",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Rückseite B (Volumen)",
+    "focus": [
+     "beinbeuger",
+     "po",
+     "ruecken",
+     "lat",
+     "trizeps",
+     "waden"
+    ],
+    "ex": [
+     {
+      "id": "Romanian_Deadlift",
+      "sets": 3,
+      "reps": "8–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Barbell_Hip_Thrust",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Wide-Grip_Lat_Pulldown",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Seated_Cable_Rows",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Seated_Leg_Curl",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Reverse_Machine_Flyes",
+      "sets": 2,
+      "reps": "15–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Triceps_Pushdown_-_Rope_Attachment",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Seated_Calf_Raise",
+      "sets": 3,
+      "reps": "12–20",
+      "rest": "60–90 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "push_pull",
+  "name": "Push/Pull (2er-Split)",
+  "tpw": "4",
+  "level": "Anfänger bis Fortgeschrittene",
+  "goal": "Muskelaufbau & Kraft",
+  "desc": "Zwei Einheiten im Wechsel: Push trainiert alle Drückbewegungen (Brust, Schultern, Trizeps, Quadrizeps), Pull alle Zugbewegungen (Rücken, Bizeps, Beinbeuger, Po). Jeder Muskel wird 2× pro Woche trainiert.",
+  "pattern": "Push – Pull – Ruhe – Push – Pull – Ruhe – Ruhe",
+  "pros": [
+   "Einfache Logik, gelenkschonend durch Trennung von Drücken und Ziehen",
+   "Jeder Muskel 2× pro Woche",
+   "Auch 3× pro Woche rotierend möglich"
+  ],
+  "cons": [
+   "Beine werden auf zwei Tage verteilt – beide Tage etwas länger",
+   "Kniebeuge und Kreuzheben an aufeinanderfolgenden Tagen"
+  ],
+  "forWhom": "Wer 3–4× pro Woche trainiert und eine Alternative zu Upper/Lower möchte.",
+  "src": [
+   "https://pubmed.ncbi.nlm.nih.gov/27102172/",
+   "https://pubmed.ncbi.nlm.nih.gov/27433992/"
+  ],
+  "days": [
+   {
+    "name": "Push",
+    "focus": [
+     "brust",
+     "schultern",
+     "trizeps",
+     "quadrizeps"
+    ],
+    "ex": [
+     {
+      "id": "Barbell_Squat",
+      "sets": 3,
+      "reps": "5–8",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Barbell_Bench_Press_-_Medium_Grip",
+      "sets": 3,
+      "reps": "6–8",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Dumbbell_Shoulder_Press",
+      "sets": 3,
+      "reps": "8–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Leg_Extensions",
+      "sets": 2,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Incline_Dumbbell_Flyes",
+      "sets": 2,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Side_Lateral_Raise",
+      "sets": 3,
+      "reps": "12–20",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Triceps_Pushdown_-_Rope_Attachment",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Pull",
+    "focus": [
+     "ruecken",
+     "lat",
+     "bizeps",
+     "beinbeuger",
+     "po"
+    ],
+    "ex": [
+     {
+      "id": "Romanian_Deadlift",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "2–3 min"
+     },
+     {
+      "id": "Pullups",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "1,5–2 min",
+      "note": "oder Latzug"
+     },
+     {
+      "id": "Bent_Over_Barbell_Row",
+      "sets": 3,
+      "reps": "8–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Lying_Leg_Curls",
+      "sets": 3,
+      "reps": "10–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Face_Pull",
+      "sets": 2,
+      "reps": "12–15",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Barbell_Curl",
+      "sets": 3,
+      "reps": "8–12",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Standing_Calf_Raises",
+      "sets": 3,
+      "reps": "10–15",
+      "rest": "60–90 s"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "teamsport",
+  "name": "Ganzkörper für Teamsportler (Handball)",
+  "tpw": "2",
+  "level": "Anfänger bis Fortgeschrittene",
+  "goal": "Athletik, Verletzungsprävention, Kraft – neben dem Vereinstraining",
+  "desc": "Zwei kurze Ganzkörper-Einheiten pro Woche, gedacht für die Handball-Saison. Kombiniert Grundkraft (Beine, Rumpf, Oberkörper), Sprung- und Wurfkraft sowie Präventionsübungen mit guter Studienlage: Nordic Hamstring Curl (Oberschenkelrückseite), Copenhagen Plank (Leiste/Adduktoren), Außenrotation (Wurfschulter) und einbeinige Übungen (Knie). Schwere Sätze mit 2–3 Wiederholungen Reserve, nie bis zum Versagen.",
+  "pattern": "Einheit A – (2–3 Tage Abstand) – Einheit B; schwere Beinarbeit nicht in den 48 h vor einem Spiel",
+  "pros": [
+   "Passt neben 2–4 Vereinstrainings + Spiel",
+   "Präventionsübungen mit nachgewiesener Wirkung (Nordic, Copenhagen, Schulterprogramm)",
+   "Erhält bzw. steigert Kraft, Sprint und Sprung in der Saison",
+   "Kurz (45–60 min)"
+  ],
+  "cons": [
+   "Weniger Volumen für maximalen Muskelaufbau",
+   "Sprung- und Wurfübungen erfordern Konzentration und gute Technik",
+   "Muss mit dem Trainingsplan des Vereins abgestimmt werden"
+  ],
+  "forWhom": "Handballer und andere Teamsportler in der Saison (in der Vorbereitung auch 3×/Woche möglich). Ideal für Jugendliche ab ca. 14–15 Jahren mit Technikanleitung.",
+  "src": [
+   "https://pubmed.ncbi.nlm.nih.gov/29058022/",
+   "https://bjsm.bmj.com/content/51/14/1073",
+   "https://bjsm.bmj.com/content/53/3/150",
+   "https://bjsm.bmj.com/content/53/21/1362",
+   "https://pubmed.ncbi.nlm.nih.gov/21873897/",
+   "https://bjsm.bmj.com/content/48/7/498.long",
+   "https://cdn.vbg.de/media/386d7bf0ed92424cab04fe7c27afad8b/dld:attachment/Trainingsuebungen_fuer_ein_starkes_Handballteam.pdf"
+  ],
+  "days": [
+   {
+    "name": "Einheit A",
+    "focus": [
+     "quadrizeps",
+     "po",
+     "beinbeuger",
+     "brust",
+     "ruecken",
+     "schultern",
+     "adduktoren",
+     "bauch"
+    ],
+    "ex": [
+     {
+      "id": "Box_Jump_Multiple_Response",
+      "sets": 3,
+      "reps": "4 (einzeln, volle Erholung)",
+      "rest": "90 s",
+      "note": "am Anfang, wenn frisch; weich landen"
+     },
+     {
+      "id": "Trap_Bar_Deadlift",
+      "sets": 3,
+      "reps": "4–6 (RIR 2–3)",
+      "rest": "2–3 min",
+      "note": "alternativ Kniebeugen"
+     },
+     {
+      "id": "Split_Squat_with_Dumbbells",
+      "sets": 3,
+      "reps": "6–8 pro Bein",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Floor_Glute-Ham_Raise",
+      "sets": 3,
+      "reps": "4–6 (langsam absenken)",
+      "rest": "1,5–2 min",
+      "note": "Nordic Hamstring Curl – Kernübung gegen Oberschenkelzerrungen"
+     },
+     {
+      "id": "Dumbbell_Bench_Press",
+      "sets": 3,
+      "reps": "6–10",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Pullups",
+      "sets": 3,
+      "reps": "5–10",
+      "rest": "1,5–2 min",
+      "note": "oder Latzug"
+     },
+     {
+      "id": "nx_copenhagen_plank",
+      "sets": 3,
+      "reps": "15–30 s pro Seite",
+      "rest": "60–90 s",
+      "note": "Leistenprävention – mit kurzem Hebel (Knie) beginnen"
+     },
+     {
+      "id": "nx_band_er_90_90",
+      "sets": 2,
+      "reps": "12–15 pro Arm",
+      "rest": "60–90 s",
+      "note": "Wurfschulter"
+     },
+     {
+      "id": "Pallof_Press",
+      "sets": 2,
+      "reps": "10 pro Seite",
+      "rest": "60–90 s"
+     }
+    ]
+   },
+   {
+    "name": "Einheit B",
+    "focus": [
+     "po",
+     "beinbeuger",
+     "adduktoren",
+     "schultern",
+     "ruecken",
+     "bauch"
+    ],
+    "ex": [
+     {
+      "id": "Lateral_Bound",
+      "sets": 3,
+      "reps": "4–5 pro Seite",
+      "rest": "60–90 s",
+      "note": "Landung 2 s stabil halten – Kniekontrolle"
+     },
+     {
+      "id": "nx_med_ball_rotational_throw",
+      "sets": 3,
+      "reps": "5 pro Seite",
+      "rest": "60–90 s",
+      "note": "Wurfkraft aus Hüfte und Rumpf"
+     },
+     {
+      "id": "nx_single_leg_rdl_db",
+      "sets": 3,
+      "reps": "6–8 pro Bein",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "nx_lateral_lunge",
+      "sets": 3,
+      "reps": "6–8 pro Seite",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "nx_landmine_press",
+      "sets": 3,
+      "reps": "6–10 pro Arm",
+      "rest": "1,5–2 min",
+      "note": "schulterfreundliches Drücken für Werfer"
+     },
+     {
+      "id": "One-Arm_Dumbbell_Row",
+      "sets": 3,
+      "reps": "8–10 pro Arm",
+      "rest": "1,5–2 min"
+     },
+     {
+      "id": "Floor_Glute-Ham_Raise",
+      "sets": 2,
+      "reps": "4–6",
+      "rest": "1,5–2 min",
+      "note": "2. Nordic-Einheit der Woche"
+     },
+     {
+      "id": "nx_prone_ytw",
+      "sets": 2,
+      "reps": "8 pro Position",
+      "rest": "60–90 s",
+      "note": "Schulterblattmuskulatur"
+     },
+     {
+      "id": "Side_Bridge",
+      "sets": 2,
+      "reps": "20–40 s pro Seite",
+      "rest": "60–90 s"
+     },
+     {
+      "id": "Standing_Dumbbell_Calf_Raise",
+      "sets": 2,
+      "reps": "10–15 pro Bein",
+      "rest": "60–90 s"
+     }
+    ]
+   }
+  ]
+ }
+]

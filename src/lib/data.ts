@@ -1,6 +1,6 @@
 // Alle Daten an einem Ort + Tagesübersicht aus allen Quellen (wie im alten Nexus).
 import { createContext, useContext } from 'react';
-import type { Item, Task, Rem, Ev, Bday, Note, App, Goal, Deadline, Training, Settings, Ref, Milestone, DrillPlan, Handball, AgendaEntry, Timetable, TTCell, AbiSubject, Study, Job, NewsItem, Chat } from './types';
+import type { Item, Task, Rem, Ev, Bday, Note, App, Goal, Deadline, Training, Settings, Ref, Milestone, DrillPlan, Handball, AgendaEntry, Timetable, TTCell, AbiSubject, Study, Job, NewsItem, Chat, Meal, Sleep, Workout } from './types';
 import { addDays, dkey, dUntil, pD, today } from './util';
 
 export interface Data {
@@ -8,14 +8,15 @@ export interface Data {
   all: Item[];
   task: Task[]; rem: Rem[]; event: Ev[]; bday: Bday[]; note: Note[]; app: App[]; goal: Goal[]; deadline: Deadline[];
   training: (Training & { coach?: boolean })[]; ms: Milestone[]; plan: DrillPlan[]; chat: Chat[];
+  meal: Meal[]; sleep: Sleep[]; workout: Workout[];
   settings: Settings;
   ref: Record<string, unknown>;
   ics: { d: string; h?: string; t: string; p?: string }[];
 }
-export const EMPTY: Data = { ready: false, all: [], task: [], rem: [], event: [], bday: [], note: [], app: [], goal: [], deadline: [], training: [], ms: [], plan: [], chat: [], settings: { id: 'settings', k: 'settings' }, ref: {}, ics: [] };
+export const EMPTY: Data = { ready: false, all: [], task: [], rem: [], event: [], bday: [], note: [], app: [], goal: [], deadline: [], training: [], ms: [], plan: [], chat: [], meal: [], sleep: [], workout: [], settings: { id: 'settings', k: 'settings' }, ref: {}, ics: [] };
 
 export function group(items: Item[]): Data {
-  const d: Data = { ...EMPTY, ready: true, all: [], task: [], rem: [], event: [], bday: [], note: [], app: [], goal: [], deadline: [], training: [], ms: [], plan: [], chat: [], ref: {}, ics: [] };
+  const d: Data = { ...EMPTY, ready: true, all: [], task: [], rem: [], event: [], bday: [], note: [], app: [], goal: [], deadline: [], training: [], ms: [], plan: [], chat: [], meal: [], sleep: [], workout: [], ref: {}, ics: [] };
   for (const x of items) {
     if (x.del) continue;
     d.all.push(x);

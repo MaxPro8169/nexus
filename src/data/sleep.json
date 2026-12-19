@@ -1,0 +1,361 @@
+{
+ "version": 1,
+ "generated": "2026-12-19",
+ "notes": "Alle Schwellen beziehen sich auf die Altersziele in 'targets'. Bänder: untere Grenze inklusiv, obere exklusiv (Ausnahme: optimal inkl. max). Werte, die als 'heuristic' markiert sind, sind App-Heuristiken und keine Studienwerte.",
+ "targets": [
+  {
+   "ageFrom": 14,
+   "ageTo": 17,
+   "min": 8,
+   "max": 10,
+   "mayBeAppropriate": {
+    "low": 7,
+    "high": 11
+   },
+   "notRecommended": {
+    "below": 7,
+    "above": 11
+   },
+   "src": "Paruthi S, Brooks LJ, D'Ambrosio C, et al. (2016). Recommended Amount of Sleep for Pediatric Populations: A Consensus Statement of the American Academy of Sleep Medicine. J Clin Sleep Med 12(6):785–786. https://pubmed.ncbi.nlm.nih.gov/27250809/ | Hirshkowitz M, Whiton K, Albert SM, et al. (2015). National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health 1(1):40–43. https://doi.org/10.1016/j.sleh.2014.12.010"
+  },
+  {
+   "ageFrom": 18,
+   "ageTo": 25,
+   "min": 7,
+   "max": 9,
+   "mayBeAppropriate": {
+    "low": 6,
+    "high": 11
+   },
+   "notRecommended": {
+    "below": 6,
+    "above": 11
+   },
+   "note": "AASM/SRS: ≥7 h für Erwachsene; mehr als 9 h können für junge Erwachsene, bei Schlafschulden oder Krankheit passend sein.",
+   "src": "Watson NF, Badr MS, Belenky G, et al. (2015). Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement of the AASM and Sleep Research Society. Sleep 38(6):843–844 / J Clin Sleep Med 11(6):591–592. https://pubmed.ncbi.nlm.nih.gov/26039963/ | Hirshkowitz M, Whiton K, Albert SM, et al. (2015). National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health 1(1):40–43. https://doi.org/10.1016/j.sleh.2014.12.010"
+  }
+ ],
+ "bands": [
+  {
+   "id": "kaum",
+   "rule": "duration < min-4h",
+   "range": {
+    "from": null,
+    "to": {
+     "ref": "min",
+     "h": -4
+    }
+   },
+   "label": "Kaum geschlafen",
+   "tone": "bad",
+   "text": "Das ist fast eine durchgemachte Nacht: Reaktion und Aufmerksamkeit sind heute deutlich langsamer, vergleichbar mit leichtem Alkoholeinfluss. Auch Muskelaufbau und Laune leiden spürbar.",
+   "tips": [
+    "Heute kein hartes oder technisch riskantes Training, lieber locker oder Pause.",
+    "Nicht Auto oder Roller fahren, wenn du dich müde fühlst.",
+    "Ein Powernap von 10–20 Minuten am frühen Nachmittag hilft.",
+    "Heute Abend früh ins Bett, aber morgen zur normalen Zeit aufstehen."
+   ],
+   "src": "Williamson AM, Feyer AM (2000). Moderate sleep deprivation produces impairments in cognitive and motor performance equivalent to legally prescribed levels of alcohol intoxication. Occup Environ Med 57(10):649–655. https://pubmed.ncbi.nlm.nih.gov/10984335/ | Lamon S, Morabito A, Arentson-Lantz E, et al. (2021). The effect of acute sleep deprivation on skeletal muscle protein synthesis and the hormonal environment. Physiol Rep 9(1):e14660. https://pmc.ncbi.nlm.nih.gov/articles/PMC7785053/ | Brooks A, Lack L (2006). A brief afternoon nap following nocturnal sleep restriction: which nap duration is most recuperative? Sleep 29(6):831–840. https://pubmed.ncbi.nlm.nih.gov/16796222/"
+  },
+  {
+   "id": "sehr_wenig",
+   "rule": "min-4h <= duration < min-2h",
+   "range": {
+    "from": {
+     "ref": "min",
+     "h": -4
+    },
+    "to": {
+     "ref": "min",
+     "h": -2
+    }
+   },
+   "label": "Viel zu wenig",
+   "tone": "bad",
+   "text": "Deine Konzentration und Reaktion sind heute merklich schwächer, Fehler im Unterricht und im Spiel passieren leichter. Du bist wahrscheinlich gereizter und hast mehr Hunger auf Süßes und Fettiges.",
+   "tips": [
+    "Wichtiges Lernen auf den Vormittag legen und kurze Pausen machen.",
+    "Training eher technisch-locker statt Maximalkraft oder neue Bestwerte.",
+    "Koffein, wenn überhaupt, nur am Vormittag, damit die nächste Nacht nicht auch leidet.",
+    "Heute Abend 30–60 Minuten früher ins Bett."
+   ],
+   "src": "Lo JC, Ong JL, Leong RLF, Gooley JJ, Chee MWL (2016). Cognitive Performance, Sleepiness, and Mood in Partially Sleep Deprived Adolescents: The Need for Sleep Study. Sleep 39(3):687–698. https://pubmed.ncbi.nlm.nih.gov/26612392/ | Short MA, Louca M (2015). Sleep deprivation leads to mood deficits in healthy adolescents. Sleep Med 16(8):987–993. https://pubmed.ncbi.nlm.nih.gov/26141007/ | Spiegel K, Tasali E, Penev P, Van Cauter E (2004). Brief communication: Sleep curtailment in healthy young men is associated with decreased leptin levels, elevated ghrelin levels, and increased hunger and appetite. Ann Intern Med 141(11):846–850. https://pubmed.ncbi.nlm.nih.gov/15583226/ | Fullagar HHK, Skorski S, Duffield R, et al. (2015). Sleep and athletic performance: the effects of sleep loss on exercise performance, and physiological and cognitive responses to exercise. Sports Med 45(2):161–186. https://pubmed.ncbi.nlm.nih.gov/25315456/"
+  },
+  {
+   "id": "zu_wenig",
+   "rule": "min-2h <= duration < min-1h",
+   "range": {
+    "from": {
+     "ref": "min",
+     "h": -2
+    },
+    "to": {
+     "ref": "min",
+     "h": -1
+    }
+   },
+   "label": "Zu wenig",
+   "tone": "warn",
+   "text": "Eine Nacht wie diese steckst du meist weg, aber Aufmerksamkeit und Stimmung sind etwas gedämpft. Wenn das mehrere Nächte hintereinander passiert, summiert es sich und auch das Verletzungsrisiko im Sport steigt.",
+   "tips": [
+    "Heute Abend etwas früher ins Bett, damit keine Serie draus wird.",
+    "Viel Tageslicht am Morgen hilft gegen die Müdigkeit.",
+    "Bei Müdigkeit im Training lieber Umfang runter als Technik schlampig."
+   ],
+   "src": "Lo JC, Ong JL, Leong RLF, Gooley JJ, Chee MWL (2016). Cognitive Performance, Sleepiness, and Mood in Partially Sleep Deprived Adolescents: The Need for Sleep Study. Sleep 39(3):687–698. https://pubmed.ncbi.nlm.nih.gov/26612392/ | Van Dongen HPA, Maislin G, Mullington JM, Dinges DF (2003). The cumulative cost of additional wakefulness: dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restriction and total sleep deprivation. Sleep 26(2):117–126. https://pubmed.ncbi.nlm.nih.gov/12683469/ | Milewski MD, Skaggs DL, Bishop GA, et al. (2014). Chronic lack of sleep is associated with increased sports injuries in adolescent athletes. J Pediatr Orthop 34(2):129–133. https://pubmed.ncbi.nlm.nih.gov/25028798/"
+  },
+  {
+   "id": "etwas_wenig",
+   "rule": "min-1h <= duration < min",
+   "range": {
+    "from": {
+     "ref": "min",
+     "h": -1
+    },
+    "to": {
+     "ref": "min",
+     "h": 0
+    }
+   },
+   "label": "Knapp",
+   "tone": "ok",
+   "text": "Knapp unter deinem Ziel. Für eine Nacht kein Drama, als Dauerzustand würde dir aber auf Dauer etwas Erholung fehlen.",
+   "tips": [
+    "Versuch heute 20–30 Minuten früher ins Bett zu gehen.",
+    "Achte darauf, dass das nicht zur Regel wird, vor allem in Trainings- und Klausurwochen."
+   ],
+   "src": "Paruthi S, Brooks LJ, D'Ambrosio C, et al. (2016). Recommended Amount of Sleep for Pediatric Populations: A Consensus Statement of the American Academy of Sleep Medicine. J Clin Sleep Med 12(6):785–786. https://pubmed.ncbi.nlm.nih.gov/27250809/ | Hirshkowitz M, Whiton K, Albert SM, et al. (2015). National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health 1(1):40–43. https://doi.org/10.1016/j.sleh.2014.12.010 | Watson NF, Badr MS, Belenky G, et al. (2015). Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement of the AASM and Sleep Research Society. Sleep 38(6):843–844 / J Clin Sleep Med 11(6):591–592. https://pubmed.ncbi.nlm.nih.gov/26039963/"
+  },
+  {
+   "id": "optimal",
+   "rule": "min <= duration <= max",
+   "range": {
+    "from": {
+     "ref": "min",
+     "h": 0
+    },
+    "to": {
+     "ref": "max",
+     "h": 0
+    },
+    "toInclusive": true
+   },
+   "label": "Genau richtig",
+   "tone": "good",
+   "text": "Du liegst im empfohlenen Bereich. Gute Basis für Konzentration in der Schule, Regeneration nach dem Training und stabile Laune.",
+   "tips": [
+    "Halte die Aufstehzeit möglichst ähnlich, dann bleibt es so leicht.",
+    "Wenn du dich trotzdem müde fühlst, schau auf Regelmäßigkeit und Schlafqualität."
+   ],
+   "src": "Paruthi S, Brooks LJ, D'Ambrosio C, et al. (2016). Recommended Amount of Sleep for Pediatric Populations: A Consensus Statement of the American Academy of Sleep Medicine. J Clin Sleep Med 12(6):785–786. https://pubmed.ncbi.nlm.nih.gov/27250809/ | Watson NF, Badr MS, Belenky G, et al. (2015). Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement of the AASM and Sleep Research Society. Sleep 38(6):843–844 / J Clin Sleep Med 11(6):591–592. https://pubmed.ncbi.nlm.nih.gov/26039963/ | Mah CD, Mah KE, Kezirian EJ, Dement WC (2011). The effects of sleep extension on the athletic performance of collegiate basketball players. Sleep 34(7):943–950. https://pmc.ncbi.nlm.nih.gov/articles/PMC3119836/"
+  },
+  {
+   "id": "viel",
+   "rule": "max < duration <= max+1h",
+   "range": {
+    "from": {
+     "ref": "max",
+     "h": 0
+    },
+    "fromExclusive": true,
+    "to": {
+     "ref": "max",
+     "h": 1
+    },
+    "toInclusive": true
+   },
+   "label": "Ausgiebig",
+   "tone": "ok",
+   "text": "Etwas mehr als das Ziel, das ist meistens Nachholschlaf nach kurzen Nächten oder viel Training. Fühlst du dich danach fit, passt das.",
+   "tips": [
+    "Wenn das ein Ausschlaf-Wochenende war: morgen nicht viel später aufstehen als unter der Woche.",
+    "Nach langem Schlaf hilft Licht und Bewegung gegen die Morgen-Trägheit."
+   ],
+   "src": "Hirshkowitz M, Whiton K, Albert SM, et al. (2015). National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health 1(1):40–43. https://doi.org/10.1016/j.sleh.2014.12.010 | Watson NF, Badr MS, Belenky G, et al. (2015). Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement of the AASM and Sleep Research Society. Sleep 38(6):843–844 / J Clin Sleep Med 11(6):591–592. https://pubmed.ncbi.nlm.nih.gov/26039963/ | Tassi P, Muzet A (2000). Sleep inertia. Sleep Med Rev 4(4):341–353. https://pubmed.ncbi.nlm.nih.gov/12531174/"
+  },
+  {
+   "id": "zu_viel",
+   "rule": "duration > max+1h",
+   "range": {
+    "from": {
+     "ref": "max",
+     "h": 1
+    },
+    "fromExclusive": true,
+    "to": null
+   },
+   "label": "Sehr lang",
+   "tone": "info",
+   "text": "Sehr lang geschlafen, oft ist das Nachholschlaf nach einer stressigen oder kurzen Woche, oder dein Körper kämpft gegen einen Infekt. Wenn du regelmäßig so lange schläfst und trotzdem müde bist, lohnt sich ein Blick auf die Schlafqualität oder ein Arztbesuch.",
+   "tips": [
+    "Schau, ob die Nächte davor zu kurz waren, das erklärt es meistens.",
+    "Aufstehzeit stabil halten, sonst verschiebt sich deine innere Uhr nach hinten.",
+    "Dauerhaft über 11 Stunden und trotzdem müde: mal ärztlich abklären lassen."
+   ],
+   "src": "Hirshkowitz M, Whiton K, Albert SM, et al. (2015). National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health 1(1):40–43. https://doi.org/10.1016/j.sleh.2014.12.010 | Watson NF, Badr MS, Belenky G, et al. (2015). Recommended Amount of Sleep for a Healthy Adult: A Joint Consensus Statement of the AASM and Sleep Research Society. Sleep 38(6):843–844 / J Clin Sleep Med 11(6):591–592. https://pubmed.ncbi.nlm.nih.gov/26039963/ | Crowley SJ, Carskadon MA (2010). Modifications to weekend recovery sleep delay circadian phase in older adolescents. Chronobiol Int 27(7):1469–1492. https://pubmed.ncbi.nlm.nih.gov/20795887/"
+  }
+ ],
+ "effects": {
+  "konzentration": {
+   "text": "Schon nach 17–19 Stunden ohne Schlaf waren Reaktion und Aufmerksamkeit in Tests so schlecht wie bei 0,5 Promille. Jugendliche mit einer Woche à 5 Stunden konnten sich danach selbst nach mehreren Erholungsnächten noch nicht wieder voll konzentrieren.",
+   "src": "Williamson AM, Feyer AM (2000). Moderate sleep deprivation produces impairments in cognitive and motor performance equivalent to legally prescribed levels of alcohol intoxication. Occup Environ Med 57(10):649–655. https://pubmed.ncbi.nlm.nih.gov/10984335/ | Lo JC, Ong JL, Leong RLF, Gooley JJ, Chee MWL (2016). Cognitive Performance, Sleepiness, and Mood in Partially Sleep Deprived Adolescents: The Need for Sleep Study. Sleep 39(3):687–698. https://pubmed.ncbi.nlm.nih.gov/26612392/"
+  },
+  "lernen": {
+   "text": "Im Schlaf festigt dein Gehirn, was du tagsüber gelernt hast. Schüler, die für zusätzliches Lernen Schlaf geopfert haben, hatten am nächsten Tag eher mehr Probleme in der Schule als weniger.",
+   "src": "Diekelmann S, Born J (2010). The memory function of sleep. Nat Rev Neurosci 11(2):114–126. https://pubmed.ncbi.nlm.nih.gov/20046194/ | Gillen-O'Neel C, Huynh VW, Fuligni AJ (2013). To study or to sleep? The academic costs of extra studying at the expense of sleep. Child Dev 84(1):133–142. https://pubmed.ncbi.nlm.nih.gov/22906052/"
+  },
+  "training": {
+   "text": "Basketballer, die ihren Schlaf über mehrere Wochen verlängert haben, sprinteten schneller und trafen rund 9 % mehr Freiwürfe, dazu wurden Reaktionszeit und Laune besser. Zu wenig Schlaf trifft vor allem Ausdauer, Technik und Entscheidungen im Spiel.",
+   "src": "Mah CD, Mah KE, Kezirian EJ, Dement WC (2011). The effects of sleep extension on the athletic performance of collegiate basketball players. Sleep 34(7):943–950. https://pmc.ncbi.nlm.nih.gov/articles/PMC3119836/ | Fullagar HHK, Skorski S, Duffield R, et al. (2015). Sleep and athletic performance: the effects of sleep loss on exercise performance, and physiological and cognitive responses to exercise. Sports Med 45(2):161–186. https://pubmed.ncbi.nlm.nih.gov/25315456/"
+  },
+  "verletzung": {
+   "text": "Jugendliche Sportler, die im Schnitt weniger als 8 Stunden schliefen, hatten in einer Studie ein etwa 1,7-fach höheres Verletzungsrisiko. Das ist ein Zusammenhang und kein Beweis, passt aber zu weiteren Studien mit Nachwuchs-Leistungssportlern.",
+   "src": "Milewski MD, Skaggs DL, Bishop GA, et al. (2014). Chronic lack of sleep is associated with increased sports injuries in adolescent athletes. J Pediatr Orthop 34(2):129–133. https://pubmed.ncbi.nlm.nih.gov/25028798/ | von Rosen P, Frohm A, Kottorp A, Fridén C, Heijne A (2017). Too little sleep and an unhealthy diet could increase the risk of sustaining a new injury in adolescent elite athletes. Scand J Med Sci Sports 27(11):1364–1371. https://pubmed.ncbi.nlm.nih.gov/27539373/"
+  },
+  "regeneration": {
+   "text": "Eine komplett durchwachte Nacht senkte in einer Studie die Muskelproteinsynthese um 18 %, Cortisol stieg und Testosteron sank. Guter Schlaf ist also ein echter Teil deines Muskelaufbaus.",
+   "src": "Lamon S, Morabito A, Arentson-Lantz E, et al. (2021). The effect of acute sleep deprivation on skeletal muscle protein synthesis and the hormonal environment. Physiol Rep 9(1):e14660. https://pmc.ncbi.nlm.nih.gov/articles/PMC7785053/"
+  },
+  "appetit": {
+   "text": "Nach zwei Nächten mit nur 4 Stunden stieg das Hungerhormon Ghrelin um rund 28 %, das Sättigungshormon Leptin sank um rund 18 %, und der Appetit auf kalorienreiches Essen nahm zu. Wenn du nach kurzen Nächten ständig snacken willst, ist das also kein Zufall.",
+   "src": "Spiegel K, Tasali E, Penev P, Van Cauter E (2004). Brief communication: Sleep curtailment in healthy young men is associated with decreased leptin levels, elevated ghrelin levels, and increased hunger and appetite. Ann Intern Med 141(11):846–850. https://pubmed.ncbi.nlm.nih.gov/15583226/"
+  },
+  "stimmung": {
+   "text": "Schon eine durchwachte Nacht machte gesunde Jugendliche in einer Studie gereizter, müder und schlechter gelaunt, und eine Woche mit nur 5 Stunden pro Nacht drückte ebenfalls die Stimmung. Wenn du nach wenig Schlaf schneller genervt bist, liegt das nicht nur an dir.",
+   "src": "Short MA, Louca M (2015). Sleep deprivation leads to mood deficits in healthy adolescents. Sleep Med 16(8):987–993. https://pubmed.ncbi.nlm.nih.gov/26141007/ | Lo JC, Ong JL, Leong RLF, Gooley JJ, Chee MWL (2016). Cognitive Performance, Sleepiness, and Mood in Partially Sleep Deprived Adolescents: The Need for Sleep Study. Sleep 39(3):687–698. https://pubmed.ncbi.nlm.nih.gov/26612392/"
+  },
+  "immunsystem": {
+   "text": "Erwachsene, die über eine Woche gemessen unter 6 Stunden pro Nacht schliefen, hatten nach Kontakt mit einem Schnupfenvirus ein mehrfach höheres Erkältungsrisiko als Leute mit über 7 Stunden. Schlaf ist also auch Infektschutz in der Handballsaison.",
+   "src": "Prather AA, Janicki-Deverts D, Hall MH, Cohen S (2015). Behaviorally Assessed Sleep and Susceptibility to the Common Cold. Sleep 38(9):1353–1359. https://pmc.ncbi.nlm.nih.gov/articles/PMC4531403/ | Besedovsky L, Lange T, Haack M (2019). The Sleep-Immune Crosstalk in Health and Disease. Physiol Rev 99(3):1325–1380. https://pubmed.ncbi.nlm.nih.gov/30920354/"
+  },
+  "wachstum": {
+   "text": "Ein großer Teil des Wachstumshormons wird im Tiefschlaf in der ersten Nachthälfte ausgeschüttet. Es unterstützt Wachstum, Gewebereparatur und Regeneration.",
+   "src": "Takahashi Y, Kipnis DM, Daughaday WH (1968). Growth hormone secretion during sleep. J Clin Invest 47(9):2079–2090. https://pubmed.ncbi.nlm.nih.gov/5675428/ | Van Cauter E, Plat L (1996). Physiology of growth hormone secretion during sleep. J Pediatr 128(5 Pt 2):S32–S37. https://pubmed.ncbi.nlm.nih.gov/8627466/"
+  },
+  "innere_uhr": {
+   "text": "In der Pubertät verschiebt sich die innere Uhr nach hinten, Jugendliche werden abends also biologisch später müde; am spätesten ist das um das 20. Lebensjahr. Morgenlicht und feste Aufstehzeiten helfen, sie wieder etwas nach vorne zu ziehen.",
+   "src": "Roenneberg T, Kuehnle T, Pramstaller PP, et al. (2004). A marker for the end of adolescence. Curr Biol 14(24):R1038–R1039. https://pubmed.ncbi.nlm.nih.gov/15620633/ | Crowley SJ, Acebo C, Carskadon MA (2007). Sleep, circadian rhythms, and delayed phase in adolescence. Sleep Med 8(6):602–612. https://pubmed.ncbi.nlm.nih.gov/17383934/ | Phillips AJK, Clerx WM, O'Brien CS, et al. (2017). Irregular sleep/wake patterns are associated with poorer academic performance and delayed circadian and sleep/wake timing. Sci Rep 7:3216. https://pmc.ncbi.nlm.nih.gov/articles/PMC5468315/"
+  },
+  "schlafzyklen": {
+   "text": "Ein Schlafzyklus dauert ungefähr 90 Minuten, schwankt aber je nach Person und Nacht deutlich. Den Wecker exakt auf „Zyklusende“ zu stellen, klappt deshalb nur grob; wichtiger ist genug Gesamtschlaf.",
+   "src": "Carskadon MA, Dement WC. Normal Human Sleep: An Overview. In: Kryger MH, Roth T, Dement WC (Hrsg.), Principles and Practice of Sleep Medicine (Schlafzyklen ca. 90–110 min, individuell und über die Nacht variabel). https://www.sciencedirect.com/science/article/pii/B9781416066453000029 | Tassi P, Muzet A (2000). Sleep inertia. Sleep Med Rev 4(4):341–353. https://pubmed.ncbi.nlm.nih.gov/12531174/"
+  }
+ },
+ "debt": {
+  "windowNights": 7,
+  "targetRef": "min",
+  "calc": "Summe über die letzten 7 Nächte von max(0, min − Dauer); Nächte über dem Ziel verrechnen höchstens teilweise (Empfehlung: Überschuss nur zu 50 % gegenrechnen, heuristic).",
+  "levels": [
+   {
+    "id": "gering",
+    "maxH": 2,
+    "label": "Kaum Schlafschuld",
+    "tone": "good",
+    "heuristic": true
+   },
+   {
+    "id": "mittel",
+    "maxH": 5,
+    "label": "Etwas Schlafschuld",
+    "tone": "warn",
+    "heuristic": true
+   },
+   {
+    "id": "hoch",
+    "maxH": null,
+    "label": "Deutliche Schlafschuld",
+    "tone": "bad",
+    "heuristic": true
+   }
+  ],
+  "text": "Fehlender Schlaf summiert sich über die Woche, und man selbst merkt oft nicht, wie stark die Leistung schon gesunken ist. Ausschlafen am Wochenende hilft teilweise, holt aber nicht alles zurück: In Studien blieben Konzentration und Stoffwechsel trotz Nachholschlaf beeinträchtigt, und schon 1 Stunde Schlafschuld brauchte mehrere Tage, bis sie ausgeglichen war.",
+  "tip": "Besser als ein langer Ausschlaftag: ein paar Abende hintereinander 30–60 Minuten früher ins Bett.",
+  "src": "Van Dongen HPA, Maislin G, Mullington JM, Dinges DF (2003). The cumulative cost of additional wakefulness: dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restriction and total sleep deprivation. Sleep 26(2):117–126. https://pubmed.ncbi.nlm.nih.gov/12683469/ | Lo JC, Ong JL, Leong RLF, Gooley JJ, Chee MWL (2016). Cognitive Performance, Sleepiness, and Mood in Partially Sleep Deprived Adolescents: The Need for Sleep Study. Sleep 39(3):687–698. https://pubmed.ncbi.nlm.nih.gov/26612392/ | Depner CM, Melanson EL, Eckel RH, et al. (2019). Ad libitum Weekend Recovery Sleep Fails to Prevent Metabolic Dysregulation during a Repeating Pattern of Insufficient Sleep and Weekend Recovery Sleep. Curr Biol 29(6):957–967. https://pubmed.ncbi.nlm.nih.gov/30827911/ | Kitamura S, Katayose Y, Nakazaki K, et al. (2016). Estimating individual optimal sleep duration and potential sleep debt. Sci Rep 6:35812. https://doi.org/10.1038/srep35812 | Sletten TL, Weaver MD, Foster RG, et al. (2023). The importance of sleep regularity: a consensus statement of the National Sleep Foundation sleep timing and variability panel. Sleep Health 9(6):801–820. https://pubmed.ncbi.nlm.nih.gov/37684151/"
+ },
+ "regularity": {
+  "goodMaxSdMin": 30,
+  "warnSdMin": 60,
+  "metric": "Standardabweichung der Einschlaf- und Aufstehzeit über die letzten 7–14 Nächte (Minuten). Grenzwerte sind App-Heuristiken; es gibt keinen offiziellen Schwellenwert.",
+  "text": "Regelmäßige Schlafzeiten sind fast so wichtig wie die Dauer: Studierende mit unregelmäßigem Rhythmus hatten schlechtere Noten und eine nach hinten verschobene innere Uhr, auch bei gleicher Schlafdauer. Am meisten bringt eine feste Aufstehzeit.",
+  "socialJetlagText": "Wenn du am Wochenende deutlich später schläfst und aufstehst als unter der Woche, lebt dein Körper quasi in zwei Zeitzonen („sozialer Jetlag“). Der Montag fühlt sich dann an wie nach einem Flug.",
+  "socialJetlagCalc": "Differenz der Schlafmitte (Mitte zwischen Einschlafen und Aufwachen) zwischen freien Tagen und Schultagen; ab > 2 h Hinweis anzeigen.",
+  "src": "Phillips AJK, Clerx WM, O'Brien CS, et al. (2017). Irregular sleep/wake patterns are associated with poorer academic performance and delayed circadian and sleep/wake timing. Sci Rep 7:3216. https://pmc.ncbi.nlm.nih.gov/articles/PMC5468315/ | Sletten TL, Weaver MD, Foster RG, et al. (2023). The importance of sleep regularity: a consensus statement of the National Sleep Foundation sleep timing and variability panel. Sleep Health 9(6):801–820. https://pubmed.ncbi.nlm.nih.gov/37684151/ | Wittmann M, Dinich J, Merrow M, Roenneberg T (2006). Social jetlag: misalignment of biological and social time. Chronobiol Int 23(1–2):497–509. https://pubmed.ncbi.nlm.nih.gov/16687322/ | Crowley SJ, Carskadon MA (2010). Modifications to weekend recovery sleep delay circadian phase in older adolescents. Chronobiol Int 27(7):1469–1492. https://pubmed.ncbi.nlm.nih.gov/20795887/"
+ },
+ "rules": [
+  {
+   "if": "caffeine_late",
+   "condition": "Notiz 'Koffein spät' gesetzt",
+   "text": "Koffein wirkt lange nach: Die Halbwertszeit liegt bei rund 5 Stunden, und laut einer Meta-Analyse sollte ein Kaffee etwa 9 Stunden vor dem Schlafen getrunken sein, ein Pre-Workout-Booster sogar rund 13 Stunden. Das kann die Nacht erklären, oft ohne dass man es selbst merkt.",
+   "src": "EFSA Panel on Dietetic Products, Nutrition and Allergies (2015). Scientific Opinion on the safety of caffeine. EFSA Journal 13(5):4102 (Halbwertszeit bei Erwachsenen im Mittel ca. 4–5 h; Einzeldosen um 100 mg können nah an der Schlafenszeit Einschlafzeit und Schlafdauer beeinträchtigen). https://doi.org/10.2903/j.efsa.2015.4102 | Gardiner C, Weakley J, Burke LM, et al. (2023). The effect of caffeine on subsequent sleep: A systematic review and meta-analysis. Sleep Med Rev 69:101764. https://pubmed.ncbi.nlm.nih.gov/36870101/ | Drake C, Roehrs T, Shambroom J, Roth T (2013). Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. J Clin Sleep Med 9(11):1195–1200. https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807/"
+  },
+  {
+   "if": "screen_late",
+   "condition": "Notiz 'Bildschirm spät' gesetzt",
+   "text": "Beim Handy im Bett ist meist weniger das blaue Licht das Problem, sondern dass du länger wach bleibst und der Kopf auf Hochtouren läuft. Leg es, wenn's geht, eine Weile vor dem Schlafen weg oder zumindest außer Reichweite des Bettes.",
+   "src": "Hale L, Guan S (2015). Screen time and sleep among school-aged children and adolescents: a systematic literature review. Sleep Med Rev 21:50–58. https://pubmed.ncbi.nlm.nih.gov/25193149/ | Hale L, Kirschen GW, LeBourgeois MK, et al. (2018). Youth Screen Media Habits and Sleep: Sleep-Friendly Screen Behavior Recommendations for Clinicians, Educators, and Parents. Child Adolesc Psychiatr Clin N Am 27(2):229–245. https://pubmed.ncbi.nlm.nih.gov/29502749/ | Chang AM, Aeschbach D, Duffy JF, Czeisler CA (2015). Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness. PNAS 112(4):1232–1237. https://pubmed.ncbi.nlm.nih.gov/25535358/"
+  },
+  {
+   "if": "nap_long",
+   "condition": "Notiz 'Nickerchen' mit Dauer > 30 min oder nach ca. 16 Uhr",
+   "text": "Lange oder späte Nickerchen machen oft erst benommen und können das Einschlafen abends erschweren. Am besten wirkt ein Powernap von etwa 10–20 Minuten am frühen Nachmittag.",
+   "src": "Brooks A, Lack L (2006). A brief afternoon nap following nocturnal sleep restriction: which nap duration is most recuperative? Sleep 29(6):831–840. https://pubmed.ncbi.nlm.nih.gov/16796222/ | Tassi P, Muzet A (2000). Sleep inertia. Sleep Med Rev 4(4):341–353. https://pubmed.ncbi.nlm.nih.gov/12531174/"
+  },
+  {
+   "if": "bed_after_midnight_on_school_night",
+   "condition": "Einschlafen ≥ 00:00 in einer Nacht vor einem Schultag (So–Do)",
+   "text": "Nach Mitternacht ins Bett und früh raus, da sind 8 Stunden kaum drin. Dass du abends spät müde wirst, ist in deinem Alter biologisch normal; Licht direkt nach dem Aufstehen und eine feste Weckzeit ziehen deine innere Uhr nach vorne.",
+   "src": "Crowley SJ, Acebo C, Carskadon MA (2007). Sleep, circadian rhythms, and delayed phase in adolescence. Sleep Med 8(6):602–612. https://pubmed.ncbi.nlm.nih.gov/17383934/ | Roenneberg T, Kuehnle T, Pramstaller PP, et al. (2004). A marker for the end of adolescence. Curr Biol 14(24):R1038–R1039. https://pubmed.ncbi.nlm.nih.gov/15620633/ | Phillips AJK, Clerx WM, O'Brien CS, et al. (2017). Irregular sleep/wake patterns are associated with poorer academic performance and delayed circadian and sleep/wake timing. Sci Rep 7:3216. https://pmc.ncbi.nlm.nih.gov/articles/PMC5468315/"
+  },
+  {
+   "if": "game_tomorrow",
+   "condition": "Spiel oder Wettkampf am nächsten Tag (Kalender/Eintrag)",
+   "text": "Vor Spielen schlafen viele Sportler schlechter, meist wegen Nervosität; das ist normal, und eine einzelne unruhige Nacht wirkt sich auf Kraft und Sprints oft nur wenig aus. Mehr bringen die Nächte davor, also schon zwei, drei Abende vorher etwas früher ins Bett.",
+   "src": "Juliff LE, Halson SL, Peiffer JJ (2015). Understanding sleep disturbance in athletes prior to important competitions. J Sci Med Sport 18(1):13–18. https://pubmed.ncbi.nlm.nih.gov/24629327/ | Fullagar HHK, Skorski S, Duffield R, et al. (2015). Sleep and athletic performance: the effects of sleep loss on exercise performance, and physiological and cognitive responses to exercise. Sports Med 45(2):161–186. https://pubmed.ncbi.nlm.nih.gov/25315456/ | Rupp TL, Wesensten NJ, Bliese PD, Balkin TJ (2009). Banking sleep: realization of benefits during subsequent sleep restriction and recovery. Sleep 32(3):311–321. https://pubmed.ncbi.nlm.nih.gov/19294951/"
+  },
+  {
+   "if": "exam_soon",
+   "condition": "Klausur/Prüfung in den nächsten 1–3 Tagen",
+   "text": "Vor Klausuren bringt Schlaf mehr als eine Extra-Lernstunde in der Nacht, weil das Gelernte im Schlaf gefestigt wird. Lieber über mehrere Tage verteilt lernen und normal schlafen.",
+   "src": "Gillen-O'Neel C, Huynh VW, Fuligni AJ (2013). To study or to sleep? The academic costs of extra studying at the expense of sleep. Child Dev 84(1):133–142. https://pubmed.ncbi.nlm.nih.gov/22906052/ | Diekelmann S, Born J (2010). The memory function of sleep. Nat Rev Neurosci 11(2):114–126. https://pubmed.ncbi.nlm.nih.gov/20046194/"
+  },
+  {
+   "if": "weekend_shift_gt_2h",
+   "condition": "Schlafmitte am Wochenende > 2 h später als unter der Woche",
+   "text": "Am Wochenende über 2 Stunden später im Rhythmus verschiebt deine innere Uhr, deshalb fühlt sich der Montag wie Jetlag an. Ausschlafen ist okay, aber steh möglichst nicht viel später auf als unter der Woche und geh lieber abends etwas früher schlafen.",
+   "src": "Wittmann M, Dinich J, Merrow M, Roenneberg T (2006). Social jetlag: misalignment of biological and social time. Chronobiol Int 23(1–2):497–509. https://pubmed.ncbi.nlm.nih.gov/16687322/ | Crowley SJ, Carskadon MA (2010). Modifications to weekend recovery sleep delay circadian phase in older adolescents. Chronobiol Int 27(7):1469–1492. https://pubmed.ncbi.nlm.nih.gov/20795887/ | Sletten TL, Weaver MD, Foster RG, et al. (2023). The importance of sleep regularity: a consensus statement of the National Sleep Foundation sleep timing and variability panel. Sleep Health 9(6):801–820. https://pubmed.ncbi.nlm.nih.gov/37684151/"
+  },
+  {
+   "if": "quality_low_but_duration_ok",
+   "condition": "Dauer im Band 'optimal' oder darüber, Qualität ≤ 2",
+   "text": "Die Dauer passt, aber erholt hast du dich nicht. Das kommt mal vor (Stress, Lärm, spätes Essen, Koffein); bleibt es über Wochen so, sprich es bei deinem Arzt an.",
+   "src": "IQWiG – Gesundheitsinformation.de: Was tun bei Schlafproblemen? / Schlafstörungen. https://www.gesundheitsinformation.de/was-tun-bei-schlafproblemen.html | Deutsche Gesellschaft für Schlafforschung und Schlafmedizin (DGSM): Patientenratgeber „Schlafstörungen bei Kindern und Jugendlichen“ / S3-Leitlinie Nicht erholsamer Schlaf/Schlafstörungen (AWMF 063-001, 063-003). https://www.dgsm.de/"
+  },
+  {
+   "if": "short_streak_3",
+   "condition": "3 oder mehr Nächte in Folge unter 'min'",
+   "text": "Mehrere kurze Nächte am Stück summieren sich, und man merkt selbst kaum, wie sehr die Leistung sinkt. Plane heute bewusst eine längere Nacht ein.",
+   "src": "Van Dongen HPA, Maislin G, Mullington JM, Dinges DF (2003). The cumulative cost of additional wakefulness: dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restriction and total sleep deprivation. Sleep 26(2):117–126. https://pubmed.ncbi.nlm.nih.gov/12683469/ | Lo JC, Ong JL, Leong RLF, Gooley JJ, Chee MWL (2016). Cognitive Performance, Sleepiness, and Mood in Partially Sleep Deprived Adolescents: The Need for Sleep Study. Sleep 39(3):687–698. https://pubmed.ncbi.nlm.nih.gov/26612392/"
+  },
+  {
+   "if": "training_late",
+   "condition": "Training endet weniger als ca. 2 h vor dem Einschlafen",
+   "text": "Abendtraining stört den Schlaf meist nicht; nur sehr hartes Training in der letzten Stunde vor dem Schlafen kann das Einschlafen verzögern. Danach hilft Runterkommen: duschen, essen, Licht dimmen.",
+   "src": "Stutz J, Eiholzer R, Spengler CM (2019). Effects of Evening Exercise on Sleep in Healthy Participants: A Systematic Review and Meta-Analysis. Sports Med 49(2):269–287. https://pubmed.ncbi.nlm.nih.gov/30374942/"
+  }
+ ],
+ "tips": [
+  "Steh jeden Tag ungefähr zur gleichen Zeit auf, auch am Wochenende. Das stabilisiert deinen Rhythmus am stärksten.",
+  "Hol dir morgens direkt Tageslicht, zum Beispiel auf dem Schulweg. Das macht wach und zieht deine innere Uhr nach vorne.",
+  "Koffein (Kaffee, Energy, Cola, Mate) am besten bis ca. 14 Uhr, koffeinhaltige Pre-Workout-Booster nur am Vormittag.",
+  "Schlafzimmer kühl, dunkel und ruhig halten; Rollladen runter oder Schlafmaske hilft.",
+  "Handy nicht im Bett benutzen und als Wecker lieber einen echten Wecker nehmen.",
+  "Eine kurze, gleiche Abendroutine (Zähne, Licht dimmen, lesen) signalisiert deinem Körper: jetzt Schlafenszeit.",
+  "Powernap nur 10–20 Minuten und am frühen Nachmittag, nicht nach dem Abendtraining.",
+  "Wenn du lange wach liegst, steh kurz auf und mach etwas Ruhiges bei wenig Licht, bis du müde bist.",
+  "Nach spätem Training: duschen, eine normale Mahlzeit, dann runterfahren statt direkt zocken oder scrollen.",
+  "Vor Spieltagen und Klausuren den Schlaf schon ein paar Nächte vorher hochfahren, nicht erst in der letzten Nacht.",
+  "Lernstoff auf mehrere Tage verteilen statt Nachtschichten einzulegen."
+ ],
+ "tipsSrc": "Sletten TL, Weaver MD, Foster RG, et al. (2023). The importance of sleep regularity: a consensus statement of the National Sleep Foundation sleep timing and variability panel. Sleep Health 9(6):801–820. https://pubmed.ncbi.nlm.nih.gov/37684151/ | Phillips AJK, Clerx WM, O'Brien CS, et al. (2017). Irregular sleep/wake patterns are associated with poorer academic performance and delayed circadian and sleep/wake timing. Sci Rep 7:3216. https://pmc.ncbi.nlm.nih.gov/articles/PMC5468315/ | Gardiner C, Weakley J, Burke LM, et al. (2023). The effect of caffeine on subsequent sleep: A systematic review and meta-analysis. Sleep Med Rev 69:101764. https://pubmed.ncbi.nlm.nih.gov/36870101/ | Hale L, Kirschen GW, LeBourgeois MK, et al. (2018). Youth Screen Media Habits and Sleep: Sleep-Friendly Screen Behavior Recommendations for Clinicians, Educators, and Parents. Child Adolesc Psychiatr Clin N Am 27(2):229–245. https://pubmed.ncbi.nlm.nih.gov/29502749/ | Brooks A, Lack L (2006). A brief afternoon nap following nocturnal sleep restriction: which nap duration is most recuperative? Sleep 29(6):831–840. https://pubmed.ncbi.nlm.nih.gov/16796222/ | Stutz J, Eiholzer R, Spengler CM (2019). Effects of Evening Exercise on Sleep in Healthy Participants: A Systematic Review and Meta-Analysis. Sports Med 49(2):269–287. https://pubmed.ncbi.nlm.nih.gov/30374942/ | Rupp TL, Wesensten NJ, Bliese PD, Balkin TJ (2009). Banking sleep: realization of benefits during subsequent sleep restriction and recovery. Sleep 32(3):311–321. https://pubmed.ncbi.nlm.nih.gov/19294951/ | Gillen-O'Neel C, Huynh VW, Fuligni AJ (2013). To study or to sleep? The academic costs of extra studying at the expense of sleep. Child Dev 84(1):133–142. https://pubmed.ncbi.nlm.nih.gov/22906052/ | IQWiG – Gesundheitsinformation.de: Was tun bei Schlafproblemen? / Schlafstörungen. https://www.gesundheitsinformation.de/was-tun-bei-schlafproblemen.html",
+ "disclaimer": "Die Hinweise basieren auf Studien und Empfehlungen von Fachgesellschaften und ersetzen keinen ärztlichen Rat. Wenn du dauerhaft schlecht schläfst, laut schnarchst mit Atemaussetzern oder trotz genug Schlaf tagsüber ständig müde bist, sprich mit deinem Hausarzt."
+}

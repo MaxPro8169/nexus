@@ -1,0 +1,792 @@
+{
+"Ab_Crunch_Machine": [
+"Polster so einstellen, dass die Bewegung aus dem Bauch kommt",
+"Rücken einrollen, nicht mit den Armen ziehen",
+"Oben kurz anspannen, langsam zurück"
+],
+"Ab_Roller": [
+"Start im Kniestand, Bauch fest, Becken leicht gekippt",
+"Nur so weit ausrollen, wie der untere Rücken nicht durchhängt",
+"Mit dem Bauch zurückziehen, nicht mit der Hüfte"
+],
+"Arnold_Dumbbell_Press": [
+"Start vor der Brust, Handflächen zeigen zu dir",
+"Beim Hochdrücken Hände nach außen drehen",
+"Oben nicht überstrecken, kontrolliert zurückdrehen"
+],
+"Band_Pull_Apart": [
+"Arme gestreckt auf Schulterhöhe, Band schulterbreit greifen",
+"Band bis zur Brust auseinanderziehen, Schulterblätter zusammen",
+"Schultern unten lassen, langsam zurück"
+],
+"Barbell_Bench_Press_-_Medium_Grip": [
+"Schulterblätter zusammen und nach unten, Füße fest am Boden",
+"Stange kontrolliert zur unteren Brust, Ellbogen ca. 45–70° vom Körper",
+"Vom Brustkorb kraftvoll hochdrücken, Po bleibt auf der Bank",
+"Ohne Spotter Sicherheitsablagen nutzen"
+],
+"Barbell_Curl": [
+"Ellbogen eng am Körper, Oberkörper ruhig",
+"Stange ohne Schwung hochcurlen",
+"Langsam ablassen, unten Arme fast ganz strecken"
+],
+"Barbell_Deadlift": [
+"Stange über Fußmitte, schienbeinnah",
+"Rücken neutral, Brust raus, Lat anspannen („Achseln in die Hosentaschen“)",
+"Boden wegdrücken, Stange am Körper entlang führen",
+"Oben Hüfte strecken, nicht ins Hohlkreuz lehnen"
+],
+"Barbell_Glute_Bridge": [
+"Rücken am Boden, Stange auf der Hüfte (mit Polster)",
+"Fersen in den Boden drücken, Hüfte hochschieben",
+"Oben Po anspannen, Rippen unten lassen"
+],
+"Barbell_Hip_Thrust": [
+"Schulterblätter an der Bankkante, Stange gepolstert auf der Hüfte",
+"Füße so stellen, dass die Schienbeine oben senkrecht sind",
+"Kinn leicht zur Brust, Hüfte strecken bis der Oberkörper waagerecht ist",
+"Oben 1 s Po anspannen, kein Hohlkreuz"
+],
+"Barbell_Incline_Bench_Press_-_Medium_Grip": [
+"Bank auf ca. 30–45° einstellen",
+"Schulterblätter zurück und unten",
+"Stange zur oberen Brust absenken, Unterarme senkrecht",
+"Kontrolliert hochdrücken"
+],
+"Barbell_Lunge": [
+"Großer Schritt nach vorn, Oberkörper aufrecht",
+"Hinteres Knie Richtung Boden, vorderes Knie über dem Fuß",
+"Über die vordere Ferse zurückdrücken"
+],
+"Barbell_Shoulder_Press": [
+"Rücken an der Lehne, Bauch fest",
+"Stange vor dem Gesicht nach oben drücken, Kopf durch die Arme schieben",
+"Kontrolliert bis Kinn/obere Brust ablassen"
+],
+"Barbell_Shrug": [
+"Arme gestreckt, Stange schulterbreit",
+"Schultern gerade Richtung Ohren ziehen, nicht kreisen",
+"Oben kurz halten, langsam ablassen"
+],
+"Barbell_Squat": [
+"Stange auf dem oberen Rücken, Füße schulterbreit, Zehen leicht nach außen",
+"Bauch fest (tief einatmen), Knie in Richtung Zehen schieben",
+"So tief wie mit neutralem Rücken möglich (mind. Oberschenkel parallel)",
+"Aus der Mitte des Fußes hochdrücken, Brust bleibt oben"
+],
+"Barbell_Walking_Lunge": [
+"Aufrechter Oberkörper, Blick nach vorn",
+"Abwechselnd große Schritte, hinteres Knie fast zum Boden",
+"Knie bleibt über dem Fuß, nicht nach innen"
+],
+"Bench_Dips": [
+"Hände schulterbreit an der Bankkante, Rücken nah an der Bank",
+"Bis ca. 90° im Ellbogen absenken",
+"Über die Trizeps hochdrücken, Schultern nicht nach vorn kippen"
+],
+"Bent_Over_Barbell_Row": [
+"Hüfte nach hinten, Oberkörper ca. 45° oder flacher, Rücken neutral",
+"Stange zum Bauchnabel ziehen, Ellbogen nah am Körper",
+"Schulterblätter zusammen, ohne Schwung ablassen"
+],
+"Bent_Over_Two-Dumbbell_Row": [
+"Oberkörper vorgeneigt, Rücken gerade",
+"Hanteln Richtung Hüfte ziehen",
+"Oben Schulterblätter zusammen, kontrolliert ablassen"
+],
+"Bodyweight_Walking_Lunge": [
+"Aufrecht bleiben, Bauch anspannen",
+"Große Schritte, hinteres Knie fast zum Boden",
+"Über die vordere Ferse nach vorn drücken"
+],
+"Box_Jump_Multiple_Response": [
+"Aus leichter Hocke mit Armschwung abspringen",
+"Leise und weich mit beiden Füßen landen, Knie über den Zehen",
+"Herunter steigen statt springen, Qualität vor Höhe"
+],
+"Butterfly": [
+"Sitz so einstellen, dass die Griffe auf Brusthöhe sind",
+"Leicht gebeugte Arme vor der Brust zusammenführen",
+"Langsam öffnen bis zur Dehnung, Schultern bleiben hinten"
+],
+"Cable_Crossover": [
+"Schritt nach vorn, leichte Vorlage, Ellbogen leicht gebeugt",
+"Griffe im Bogen vor der Brust zusammenführen",
+"Kontrolliert zurück in die Dehnung"
+],
+"Cable_Crunch": [
+"Seil am oberen Kabel, kniend, Hände neben dem Kopf",
+"Rücken einrollen, Ellbogen Richtung Knie",
+"Hüfte bleibt fast still, Bewegung aus dem Bauch"
+],
+"Cable_Seated_Lateral_Raise": [
+"Aufrecht sitzen, Kabel kreuzen",
+"Arme seitlich bis Schulterhöhe heben, Ellbogen führen",
+"Langsam ablassen, nicht schwingen"
+],
+"Chin-Up": [
+"Untergriff schulterbreit, Arme gestreckt hängen",
+"Brust zur Stange ziehen, Ellbogen nach unten",
+"Kontrolliert bis zur vollen Streckung ablassen"
+],
+"Close-Grip_Barbell_Bench_Press": [
+"Griff etwa schulterbreit (nicht enger)",
+"Ellbogen nah am Körper, Stange zur unteren Brust",
+"Mit Trizeps hochdrücken"
+],
+"Close-Grip_Front_Lat_Pulldown": [
+"Enger Griff, Oberkörper leicht zurückgelehnt",
+"Stange zur oberen Brust ziehen, Ellbogen nach unten",
+"Oben Arme ganz strecken"
+],
+"Concentration_Curls": [
+"Sitzend, Ellbogen innen am Oberschenkel abstützen",
+"Hantel ohne Schwung zur Schulter curlen",
+"Langsam ablassen, Oberarm bleibt fix"
+],
+"Crunches": [
+"Rückenlage, Knie gebeugt, Hände an den Schläfen",
+"Schulterblätter vom Boden lösen, nicht am Kopf ziehen",
+"Langsam zurück, unterer Rücken bleibt am Boden"
+],
+"Dead_Bug": [
+"Rückenlage, Arme hoch, Knie 90°",
+"Unteren Rücken in den Boden drücken",
+"Gegengleich Arm und Bein langsam strecken, ausatmen"
+],
+"Decline_Barbell_Bench_Press": [
+"Füße sicher einhaken, Schulterblätter zurück",
+"Stange zur unteren Brust absenken",
+"Kontrolliert hochdrücken, am besten mit Spotter"
+],
+"Dips_-_Chest_Version": [
+"Oberkörper nach vorn neigen, Ellbogen leicht ausgestellt",
+"Absenken bis leichte Dehnung in der Brust (ca. Oberarm parallel)",
+"Hochdrücken, Schultern nicht hochziehen"
+],
+"Dips_-_Triceps_Version": [
+"Oberkörper aufrecht, Ellbogen nah am Körper",
+"Bis ca. 90° im Ellbogen absenken",
+"Arme oben strecken, Schultern unten lassen"
+],
+"Dumbbell_Bench_Press": [
+"Hanteln über der Brust, Schulterblätter zusammen",
+"Seitlich zur Brust absenken, Ellbogen ca. 45°",
+"In leichtem Bogen hochdrücken"
+],
+"Dumbbell_Bicep_Curl": [
+"Aufrecht stehen, Ellbogen am Körper",
+"Hanteln hochcurlen, Handflächen nach oben drehen",
+"Langsam ablassen, nicht schwingen"
+],
+"Dumbbell_Flyes": [
+"Leicht gebeugte, fixierte Ellbogen",
+"Arme in weitem Bogen öffnen bis zur Dehnung",
+"Wie eine Umarmung wieder zusammenführen"
+],
+"Dumbbell_Lunges": [
+"Hanteln seitlich, Oberkörper aufrecht",
+"Schritt nach vorn, beide Knie ca. 90°",
+"Über die vordere Ferse zurückdrücken"
+],
+"Dumbbell_Shoulder_Press": [
+"Hanteln auf Schulterhöhe, Bauch fest",
+"Senkrecht nach oben drücken, nicht ins Hohlkreuz",
+"Kontrolliert bis Ohrhöhe ablassen"
+],
+"Dumbbell_Shrug": [
+"Arme gestreckt seitlich",
+"Schultern gerade nach oben ziehen",
+"Oben halten, langsam ablassen"
+],
+"Dumbbell_Step_Ups": [
+"Ganzen Fuß auf die Box setzen",
+"Über das obere Bein hochdrücken, nicht mit dem unteren abstoßen",
+"Kontrolliert wieder absteigen"
+],
+"EZ-Bar_Curl": [
+"SZ-Stange am inneren Knick greifen",
+"Ellbogen fix, Stange hochcurlen",
+"Langsam ablassen"
+],
+"EZ-Bar_Skullcrusher": [
+"Oberarme senkrecht oder leicht nach hinten geneigt",
+"Nur im Ellbogen beugen, Stange zur Stirn/hinter den Kopf",
+"Mit dem Trizeps strecken, Ellbogen nicht ausstellen"
+],
+"Elliptical_Trainer": [
+"Aufrecht stehen, ganze Fußsohle auf den Pedalen",
+"Arme aktiv mitarbeiten lassen",
+"Gleichmäßiges Tempo, Widerstand anpassen"
+],
+"External_Rotation": [
+"Seitlich liegen, Handtuch zwischen Ellbogen und Rumpf",
+"Ellbogen 90°, Unterarm nach oben drehen",
+"Leichtes Gewicht, langsam und kontrolliert"
+],
+"External_Rotation_with_Band": [
+"Ellbogen 90° am Körper fixieren",
+"Unterarm nach außen drehen, Schulter bleibt unten",
+"Langsam zurück, leichtes Band"
+],
+"External_Rotation_with_Cable": [
+"Kabel auf Ellbogenhöhe, Ellbogen am Körper",
+"Unterarm vom Bauch nach außen drehen",
+"Langsam zurück, kein Schwung"
+],
+"Face_Pull": [
+"Seil auf Augenhöhe, Daumen zeigen nach hinten",
+"Seil Richtung Stirn ziehen und Hände auseinander",
+"Oben Arme nach außen drehen, Schulterblätter zusammen"
+],
+"Farmers_Walk": [
+"Schwere Gewichte, aufrecht stehen",
+"Schultern zurück, Bauch fest",
+"Kurze, kontrollierte Schritte"
+],
+"Floor_Glute-Ham_Raise": [
+"Kniend, Füße fest fixiert (Partner oder Polster)",
+"Körper von Knie bis Kopf gerade halten",
+"So langsam wie möglich nach vorn absinken, mit Händen abfangen",
+"Mit Händen abdrücken und zurück, Hüfte bleibt gestreckt"
+],
+"Freehand_Jump_Squat": [
+"Hüftbreit stehen, in die Hocke gehen",
+"Explosiv hochspringen, Arme schwingen mit",
+"Weich landen, Knie nicht nach innen"
+],
+"Front_Barbell_Squat": [
+"Stange auf vorderer Schulter, Ellbogen hoch",
+"Oberkörper aufrecht, Knie nach vorn-außen",
+"Tief gehen, über die Mitte des Fußes hochdrücken"
+],
+"Front_Cable_Raise": [
+"Rücken zum Kabel, Griff zwischen den Beinen",
+"Arm gestreckt nach vorn bis Schulterhöhe",
+"Langsam ablassen"
+],
+"Front_Dumbbell_Raise": [
+"Hanteln vor den Oberschenkeln",
+"Gestreckte Arme bis Schulterhöhe heben",
+"Ohne Schwung ablassen"
+],
+"Goblet_Squat": [
+"Kurzhantel/Kettlebell vor der Brust halten",
+"Zwischen die Knie absitzen, Rücken aufrecht",
+"Knie folgen den Zehen, aus den Fersen hochdrücken"
+],
+"Good_Morning": [
+"Stange auf dem oberen Rücken, Knie leicht gebeugt",
+"Hüfte nach hinten schieben, Rücken neutral",
+"Bis Dehnung im Beinbeuger, dann Hüfte nach vorn strecken"
+],
+"Hack_Squat": [
+"Rücken fest an der Lehne, Füße schulterbreit",
+"Tief absenken, Knie über den Zehen",
+"Hochdrücken ohne Knie ganz durchzustrecken"
+],
+"Hammer_Curls": [
+"Neutraler Griff (Daumen oben)",
+"Ellbogen am Körper, Hantel hochcurlen",
+"Langsam ablassen"
+],
+"Hanging_Leg_Raise": [
+"An der Stange hängen, Schultern aktiv",
+"Beine kontrolliert anheben, Becken einrollen",
+"Ohne Schwung ablassen"
+],
+"Hyperextensions_Back_Extensions": [
+"Polster an der Hüftbeuge, Füße fixiert",
+"Mit neutralem Rücken nach vorn beugen",
+"Hoch bis Körper gerade, nicht überstrecken"
+],
+"Incline_Dumbbell_Curl": [
+"Bank ca. 45–60°, Arme hängen hinter dem Körper",
+"Curlen ohne die Ellbogen nach vorn zu bringen",
+"Unten volle Dehnung"
+],
+"Incline_Dumbbell_Flyes": [
+"Schrägbank ca. 30°, Ellbogen leicht gebeugt",
+"Arme im Bogen öffnen bis Dehnung",
+"Über der oberen Brust zusammenführen"
+],
+"Incline_Dumbbell_Press": [
+"Bank 30–45°, Schulterblätter zurück",
+"Hanteln zur oberen Brust absenken",
+"In leichtem Bogen hochdrücken"
+],
+"Inverted_Row": [
+"Stange auf Hüfthöhe, Körper gestreckt wie ein Brett",
+"Brust zur Stange ziehen",
+"Kontrolliert ablassen, Po nicht hängen lassen"
+],
+"Kettlebell_One-Legged_Deadlift": [
+"Auf einem Bein stehen, Knie leicht gebeugt",
+"Hüfte nach hinten, freies Bein streckt sich nach hinten",
+"Becken gerade halten, zurück in den Stand"
+],
+"Knee_Tuck_Jump": [
+"Aus dem Stand explosiv hochspringen",
+"Knie Richtung Brust ziehen",
+"Weich und stabil landen, kurz stabilisieren"
+],
+"Lateral_Bound": [
+"Seitlich von einem Bein auf das andere springen",
+"Auf dem Außenbein weich landen, Knie über dem Fuß",
+"Landung 1–2 s halten, dann weiter"
+],
+"Leg_Extensions": [
+"Knie auf Höhe der Maschinenachse, Polster über dem Knöchel",
+"Beine strecken, oben kurz halten",
+"Langsam ablassen"
+],
+"Leg_Press": [
+"Rücken und Po fest am Polster, Füße schulterbreit",
+"Absenken, bis der Po sich gerade noch nicht löst",
+"Hochdrücken, Knie nicht durchstrecken, nicht nach innen"
+],
+"Leverage_Iso_Row": [
+"Brust an das Polster, Rücken gerade",
+"Griffe Richtung Rumpf ziehen, Schulterblätter zusammen",
+"Langsam strecken bis zur Dehnung"
+],
+"Lying_Leg_Curls": [
+"Knie knapp über der Polsterkante, Hüfte am Polster",
+"Fersen zum Po ziehen",
+"Langsam ablassen, ohne Schwung"
+],
+"Lying_T-Bar_Row": [
+"Brust auf dem Polster, Rücken neutral",
+"Griffe zum Bauch ziehen, Ellbogen nach hinten",
+"Kontrolliert zurück"
+],
+"Lying_Triceps_Press": [
+"Oberarme senkrecht, Ellbogen schulterbreit",
+"Stange zur Stirn absenken, nur Ellbogen bewegen",
+"Mit dem Trizeps strecken"
+],
+"Machine_Bench_Press": [
+"Sitz so einstellen, dass die Griffe auf Brusthöhe sind",
+"Schulterblätter an der Lehne, Griffe nach vorn drücken",
+"Langsam zurück bis zur Dehnung"
+],
+"Machine_Preacher_Curls": [
+"Oberarme flach auf dem Polster",
+"Ohne Schwung hochcurlen",
+"Unten fast ganz strecken, langsam ablassen"
+],
+"Machine_Shoulder_Military_Press": [
+"Griffe auf Schulterhöhe, Rücken an der Lehne",
+"Nach oben drücken, Schultern unten lassen",
+"Kontrolliert ablassen"
+],
+"Machine_Triceps_Extension": [
+"Ellbogen auf Höhe der Drehachse",
+"Arme strecken, Oberarme bleiben ruhig",
+"Langsam zurück"
+],
+"Medicine_Ball_Chest_Pass": [
+"Ball vor der Brust, leichter Ausfallschritt",
+"Explosiv nach vorn stoßen (an die Wand oder zum Partner)",
+"Arme ganz strecken, Ball fangen und wiederholen"
+],
+"Monster_Walk": [
+"Miniband über den Knien oder Knöcheln",
+"Leichte Hocke, seitlich/diagonal gehen",
+"Knie bleiben nach außen, Band immer gespannt"
+],
+"Mountain_Climbers": [
+"Liegestützposition, Hände unter den Schultern",
+"Knie abwechselnd zügig zur Brust",
+"Hüfte stabil, nicht hochstrecken"
+],
+"Natural_Glute_Ham_Raise": [
+"Knöchel unter dem Polster, Knie auf dem Sitz",
+"Körper gerade von Knie bis Kopf",
+"Langsam nach vorn absinken, mit den Beinbeugern bremsen",
+"Mit Händen abfangen und zurückdrücken"
+],
+"One-Arm_Dumbbell_Row": [
+"Hand und Knie auf der Bank, Rücken flach",
+"Hantel Richtung Hüfte ziehen, Ellbogen nah am Körper",
+"Unten volle Dehnung, Oberkörper nicht verdrehen"
+],
+"One-Arm_Kettlebell_Swings": [
+"Hüftbreit stehen, Bewegung aus der Hüfte (kein Squat)",
+"Kettlebell durch explosive Hüftstreckung auf Brusthöhe schwingen",
+"Rücken neutral, Bauch und Po oben anspannen"
+],
+"One-Legged_Cable_Kickback": [
+"Manschette am Knöchel, leicht vorgebeugt",
+"Bein nach hinten strecken, Po anspannen",
+"Kein Hohlkreuz, langsam zurück"
+],
+"One_Arm_Lat_Pulldown": [
+"Einhändig greifen, Oberkörper stabil",
+"Ellbogen Richtung Hüfte ziehen",
+"Oben volle Dehnung"
+],
+"Overhead_Slam": [
+"Ball über den Kopf, auf die Zehenspitzen",
+"Mit Bauch und Armen kraftvoll auf den Boden schmettern",
+"In die Hocke mitgehen, Rücken neutral"
+],
+"Pallof_Press": [
+"Seitlich zum Kabel, Griff vor der Brust",
+"Arme nach vorn strecken ohne sich zu verdrehen",
+"2 s halten, zurück, Bauch fest"
+],
+"Palms-Up_Barbell_Wrist_Curl_Over_A_Bench": [
+"Unterarme auf der Bank, Handgelenke über der Kante",
+"Stange nur mit den Handgelenken hochrollen",
+"Langsam ablassen, Finger dürfen leicht öffnen"
+],
+"Plank": [
+"Ellbogen unter den Schultern, Körper gerade",
+"Bauch und Po anspannen, Becken leicht einrollen",
+"Ruhig atmen, nicht durchhängen"
+],
+"Power_Clean": [
+"Startposition wie Kreuzheben, Rücken neutral",
+"Explosiv Hüfte strecken, Schultern hochziehen",
+"Unter die Stange schnell in die Frontposition ziehen",
+"Nur mit Trainer/Technikanleitung lernen, erst leichte Gewichte"
+],
+"Preacher_Curl": [
+"Oberarme flach auf dem Polster",
+"Stange ohne Schwung hochcurlen",
+"Unten kontrolliert fast strecken"
+],
+"Pull_Through": [
+"Rücken zum Kabel, Seil zwischen den Beinen",
+"Hüfte nach hinten schieben, Rücken neutral",
+"Hüfte nach vorn strecken, Po anspannen"
+],
+"Pullups": [
+"Obergriff etwas breiter als schulterbreit",
+"Schulterblätter nach unten ziehen, Brust zur Stange",
+"Kontrolliert ganz ablassen, kein Schwung"
+],
+"Push_Press": [
+"Stange auf der vorderen Schulter",
+"Kurz in die Knie (Dip), dann explosiv strecken",
+"Schwung nutzen und Stange über Kopf drücken"
+],
+"Pushups": [
+"Hände etwas breiter als schulterbreit, Körper gerade",
+"Brust kontrolliert zum Boden, Ellbogen ca. 45°",
+"Kraftvoll hochdrücken, Bauch fest"
+],
+"Reverse_Barbell_Curl": [
+"Obergriff (Handflächen nach unten)",
+"Ellbogen am Körper, Stange hochcurlen",
+"Langsam ablassen"
+],
+"Reverse_Crunch": [
+"Rückenlage, Knie 90°",
+"Becken einrollen und Po leicht anheben",
+"Langsam ablassen, kein Schwung"
+],
+"Reverse_Flyes": [
+"Vorgebeugt, Rücken gerade, Ellbogen leicht gebeugt",
+"Arme seitlich heben bis Schulterhöhe",
+"Langsam ablassen, nicht mit dem Nacken ziehen"
+],
+"Reverse_Machine_Flyes": [
+"Brust ans Polster, Griffe auf Schulterhöhe",
+"Arme in weitem Bogen nach hinten führen",
+"Langsam zurück"
+],
+"Romanian_Deadlift": [
+"Leicht gebeugte, fixierte Knie",
+"Hüfte weit nach hinten schieben, Stange am Bein entlang",
+"Bis deutliche Dehnung im Beinbeuger (meist knapp unter Knie)",
+"Mit Hüftstreckung aufrichten, Rücken neutral"
+],
+"Rope_Jumping": [
+"Locker auf den Fußballen springen",
+"Seil aus den Handgelenken drehen",
+"Kleine, schnelle Sprünge"
+],
+"Rowing_Stationary": [
+"Reihenfolge: Beine – Oberkörper – Arme",
+"Rücken gerade, Griff zum unteren Brustbein",
+"Zurück in umgekehrter Reihenfolge"
+],
+"Running_Treadmill": [
+"Aufrecht laufen, entspannte Schultern",
+"Kurze Schritte unter dem Körperschwerpunkt",
+"Tempo und Steigung schrittweise steigern"
+],
+"Russian_Twist": [
+"Sitzen, Oberkörper leicht zurückgelehnt, Rücken gerade",
+"Oberkörper von Seite zu Seite drehen",
+"Bewegung aus dem Rumpf, nicht nur den Armen"
+],
+"Seated_Cable_Rows": [
+"Aufrecht sitzen, Knie leicht gebeugt",
+"Griff zum Bauch ziehen, Brust raus",
+"Schulterblätter zusammen, langsam zurück ohne Rundrücken"
+],
+"Seated_Calf_Raise": [
+"Polster auf den Oberschenkeln, Fußballen auf der Kante",
+"Fersen tief absenken (Dehnung)",
+"Ganz hoch auf die Zehen, kurz halten"
+],
+"Seated_Leg_Curl": [
+"Knie auf Höhe der Drehachse, Oberschenkelpolster fest",
+"Fersen nach unten/hinten ziehen",
+"Langsam zurück"
+],
+"Side_Bridge": [
+"Ellbogen unter der Schulter, Körper gerade",
+"Hüfte hochdrücken und halten",
+"Nicht nach vorn oder hinten kippen"
+],
+"Side_Lateral_Raise": [
+"Leicht gebeugte Ellbogen, Oberkörper ruhig",
+"Arme seitlich bis Schulterhöhe heben, Ellbogen führen",
+"Langsam ablassen, kein Schwung"
+],
+"Single-Leg_Hop_Progression": [
+"Auf einem Bein hüpfen, kurze Bodenkontakte",
+"Knie bleibt über dem Fuß, nicht nach innen",
+"Landung stabil halten, dann steigern"
+],
+"Single_Leg_Glute_Bridge": [
+"Ein Bein angewinkelt, anderes gestreckt",
+"Über die Ferse Hüfte hochdrücken",
+"Becken gerade halten, oben kurz halten"
+],
+"Smith_Machine_Squat": [
+"Füße etwas vor der Stange platzieren",
+"Tief absenken, Rücken neutral",
+"Hochdrücken, Sicherungen einstellen"
+],
+"Split_Squat_with_Dumbbells": [
+"Hinterer Fuß auf der Bank, vorderer Fuß weit genug vorn",
+"Senkrecht nach unten absenken, Oberkörper leicht vorgeneigt",
+"Über das vordere Bein hochdrücken"
+],
+"Standing_Biceps_Cable_Curl": [
+"Kabel unten, Ellbogen am Körper",
+"Griff hochcurlen",
+"Langsam ablassen, Spannung halten"
+],
+"Standing_Cable_Wood_Chop": [
+"Kabel oben, seitlich stehen",
+"Diagonal nach unten ziehen, Rumpf und Hüfte drehen mit",
+"Arme fast gestreckt, kontrolliert zurück"
+],
+"Standing_Calf_Raises": [
+"Fußballen auf der Kante, Knie fast gestreckt",
+"Fersen tief absenken, dann ganz hoch",
+"Oben 1 s halten, nicht wippen"
+],
+"Standing_Dumbbell_Calf_Raise": [
+"Hantel in einer Hand, Fußballen auf einer Erhöhung",
+"Volle Bewegung: tief runter, ganz hoch",
+"Langsam und kontrolliert"
+],
+"Standing_Dumbbell_Triceps_Extension": [
+"Hantel mit beiden Händen über Kopf",
+"Ellbogen zeigen nach vorn-oben, hinter den Kopf absenken",
+"Mit dem Trizeps strecken"
+],
+"Standing_Long_Jump": [
+"Hüftbreit stehen, mit Armschwung ausholen",
+"Explosiv nach vorn springen",
+"Weich und stabil landen, Knie nicht nach innen"
+],
+"Standing_Low-Pulley_Deltoid_Raise": [
+"Seitlich zum Kabel, Griff mit der äußeren Hand",
+"Arm seitlich bis Schulterhöhe heben",
+"Langsam ablassen, Spannung halten"
+],
+"Standing_Military_Press": [
+"Stange auf der vorderen Schulter, Bauch und Po fest",
+"Stange gerade nach oben drücken, Kopf durchschieben",
+"Kein Hohlkreuz, kontrolliert ablassen"
+],
+"Stiff-Legged_Dumbbell_Deadlift": [
+"Knie fast gestreckt, Rücken neutral",
+"Hanteln am Bein entlang absenken",
+"Mit Hüftstreckung aufrichten"
+],
+"Straight-Arm_Pulldown": [
+"Arme fast gestreckt, leicht vorgebeugt",
+"Stange/Seil im Bogen zu den Oberschenkeln ziehen",
+"Langsam zurück, Lat spüren"
+],
+"Sumo_Deadlift": [
+"Breiter Stand, Zehen nach außen, Griff zwischen den Beinen",
+"Knie nach außen drücken, Brust hoch",
+"Boden wegdrücken, Stange am Körper führen"
+],
+"Superman": [
+"Bauchlage, Arme nach vorn",
+"Arme und Beine gleichzeitig leicht anheben",
+"Blick zum Boden, 2 s halten"
+],
+"T-Bar_Row_with_Handle": [
+"Breiter Stand über der Stange, Rücken neutral",
+"Griff zur Brust/zum Bauch ziehen",
+"Kontrolliert ablassen"
+],
+"Thigh_Abductor": [
+"Rücken an der Lehne",
+"Beine gegen den Widerstand nach außen drücken",
+"Langsam zurück"
+],
+"Thigh_Adductor": [
+"Rücken an der Lehne, Polster innen an den Knien",
+"Beine zusammendrücken",
+"Langsam zurück bis leichte Dehnung"
+],
+"Trap_Bar_Deadlift": [
+"In der Mitte der Trap-Bar stehen, Griffe seitlich",
+"Hüfte etwas tiefer als beim normalen Kreuzheben, Rücken neutral",
+"Boden wegdrücken, aufrecht stehen"
+],
+"Tricep_Dumbbell_Kickback": [
+"Vorgebeugt, Oberarm parallel zum Boden",
+"Unterarm nach hinten strecken",
+"Oberarm bleibt fix, langsam zurück"
+],
+"Triceps_Overhead_Extension_with_Rope": [
+"Rücken zum Kabel, Seil hinter dem Kopf",
+"Arme nach vorn-oben strecken",
+"Ellbogen bleiben eng, volle Dehnung"
+],
+"Triceps_Pushdown": [
+"Ellbogen am Körper fixiert",
+"Stange nach unten drücken bis Arme gestreckt",
+"Langsam hoch bis ca. 90°"
+],
+"Triceps_Pushdown_-_Rope_Attachment": [
+"Ellbogen am Körper",
+"Seil nach unten drücken, unten auseinanderziehen",
+"Langsam zurück"
+],
+"Underhand_Cable_Pulldowns": [
+"Untergriff schulterbreit",
+"Stange zur oberen Brust ziehen",
+"Oben Arme ganz strecken"
+],
+"Upright_Barbell_Row": [
+"Griff etwa schulterbreit (nicht zu eng)",
+"Stange am Körper bis maximal Brusthöhe ziehen, Ellbogen führen",
+"Bei Schulterschmerzen weglassen oder breiter greifen"
+],
+"Weighted_Pull_Ups": [
+"Gewicht am Dip-Gürtel, erst sauber 8+ Klimmzüge können",
+"Volle Bewegung, Brust zur Stange",
+"Kontrolliert ablassen"
+],
+"Wide-Grip_Lat_Pulldown": [
+"Griff etwas breiter als schulterbreit, Oberschenkel fixiert",
+"Stange zur oberen Brust ziehen, Ellbogen nach unten",
+"Oben ganz strecken, nicht mit Schwung"
+],
+"Wrist_Roller": [
+"Arme vor dem Körper gestreckt",
+"Gewicht durch Drehen der Handgelenke aufrollen",
+"Langsam wieder abrollen"
+],
+"Zottman_Curl": [
+"Im Untergriff hochcurlen",
+"Oben in den Obergriff drehen",
+"Langsam im Obergriff ablassen"
+],
+"nx_assisted_pullup_machine": [
+"Gegengewicht so wählen, dass 6–12 saubere Wiederholungen möglich sind",
+"Brust zur Stange ziehen",
+"Unterstützung über die Wochen reduzieren"
+],
+"nx_band_er_90_90": [
+"Oberarm seitlich auf Schulterhöhe, Ellbogen 90°",
+"Unterarm gegen das Band nach oben-hinten drehen",
+"Langsam zurück, Schulter bleibt stabil",
+"Leichtes Band, 2–3×12–15"
+],
+"nx_bayesian_curl": [
+"Rücken zum unteren Kabel, Arm hinter dem Körper",
+"Curlen, Ellbogen bleibt hinten",
+"Unten volle Dehnung im Bizeps"
+],
+"nx_bird_dog": [
+"Vierfüßlerstand, Rücken neutral",
+"Gegengleich Arm und Bein strecken",
+"Becken nicht verdrehen, 2 s halten"
+],
+"nx_cable_triceps_kickback": [
+"Vorgebeugt, Oberarm parallel zum Boden",
+"Unterarm nach hinten strecken",
+"Oberarm bleibt fix"
+],
+"nx_copenhagen_plank": [
+"Seitstütz, oberes Bein auf einer Bank (Knie = leichter, Fuß = schwerer)",
+"Hüfte heben, Körper gerade",
+"Mit kurzen Zeiten starten (z. B. 3×15–20 s pro Seite)"
+],
+"nx_db_romanian_deadlift": [
+"Knie leicht gebeugt, Hanteln vor den Oberschenkeln",
+"Hüfte nach hinten, Hanteln am Bein entlang",
+"Bis Dehnung im Beinbeuger, dann Hüfte strecken"
+],
+"nx_glute_kickback_machine": [
+"Oberkörper auf dem Polster, Fuß an der Platte",
+"Bein nach hinten strecken, Po anspannen",
+"Kein Hohlkreuz, langsam zurück"
+],
+"nx_hanging_knee_raise": [
+"An der Stange hängen, Schultern aktiv",
+"Knie Richtung Brust ziehen, Becken einrollen",
+"Langsam ablassen, nicht schwingen"
+],
+"nx_hip_thrust_machine": [
+"Rücken am Polster, Gurt/Polster auf der Hüfte",
+"Füße so, dass oben die Schienbeine senkrecht sind",
+"Hüfte strecken, oben Po 1 s anspannen"
+],
+"nx_kettlebell_swing": [
+"Bewegung aus der Hüfte, nicht aus den Armen",
+"Kettlebell zwischen den Beinen nach hinten, dann explosiv Hüfte strecken",
+"Oben Po und Bauch anspannen, Brusthöhe reicht"
+],
+"nx_landmine_press": [
+"Stangenende vor der Schulter, leichter Ausfallschritt",
+"Schräg nach vorn-oben drücken",
+"Rumpf stabil, nicht verdrehen"
+],
+"nx_lateral_lunge": [
+"Weiter Schritt zur Seite",
+"Hüfte nach hinten, gestrecktes Bein bleibt am Boden",
+"Über das gebeugte Bein zurückdrücken"
+],
+"nx_med_ball_rotational_throw": [
+"Seitlich zur Wand, Ball auf Hüfthöhe",
+"Kraft aus den Beinen und der Hüftdrehung holen",
+"Ball explosiv gegen die Wand werfen, fangen, wiederholen"
+],
+"nx_pendulum_squat": [
+"Schultern unter die Polster, Füße mittig",
+"Tief absenken, Rücken an der Lehne",
+"Über die ganze Fußsohle hochdrücken"
+],
+"nx_prone_ytw": [
+"Bäuchlings auf der Schrägbank, leichte Hanteln",
+"Arme als Y, T und W heben, Daumen oben",
+"Schulterblätter nach hinten-unten, langsam"
+],
+"nx_seated_cable_row_wide": [
+"Breiter Griff, aufrecht sitzen",
+"Ellbogen seitlich nach hinten ziehen",
+"Schulterblätter zusammen, langsam zurück"
+],
+"nx_single_leg_rdl_db": [
+"Hantel in der Gegenhand, Standbein leicht gebeugt",
+"Hüfte nach hinten, freies Bein streckt sich nach hinten",
+"Becken gerade, zurück in den Stand"
+]
+}

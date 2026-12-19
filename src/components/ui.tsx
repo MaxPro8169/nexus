@@ -30,6 +30,11 @@ const P: Record<string, string> = {
   cloud: 'M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18z', rain: 'M7 15a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 8 3.5 3.5 0 0 1 18 15zM8 18l-1 3M12 18l-1 3M16 18l-1 3',
   dl: 'M12 4v12M6 11l6 6 6-6M4 20h16', up: 'M12 20V8M6 13l6-6 6 6M4 4h16', today: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 14h.01',
   bolt: 'M13 2L4 14h7l-1 8 9-12h-7z', chevron: 'M9 6l6 6-6 6', dice: 'M5 5h14v14H5zM9 9h.01M15 15h.01M15 9h.01M9 15h.01',
+  moon: 'M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z',
+  food: 'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2 1.5-3 4-3 7v4h3',
+  gym: 'M3 10v4M6 7v10M9 12h6M18 7v10M21 10v4M6 12h3M15 12h3',
+  timer: 'M12 8v5l3 2M9 2h6M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
+  trophy: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6v4H9z',
   refresh: 'M20 11a8 8 0 0 0-14.9-3.5M4 4v4h4M4 13a8 8 0 0 0 14.9 3.5M20 20v-4h-4',
 };
 export function Icon({ n, s = 20, className }: { n: string; s?: number; className?: string }) {

@@ -19,6 +19,9 @@ const Jarvis = lazy(() => import('./views/Jarvis'));
 const Schule = lazy(() => import('./views/Schule'));
 const Handball = lazy(() => import('./views/Handball'));
 const System = lazy(() => import('./views/System'));
+const Ernaehrung = lazy(() => import('./views/Ernaehrung'));
+const Schlaf = lazy(() => import('./views/Schlaf'));
+const Gym = lazy(() => import('./views/Gym'));
 const K = () => import('./views/Karriere');
 const Ziele = lazy(() => K().then(m => ({ default: m.Ziele })));
 const Bewerbungen = lazy(() => K().then(m => ({ default: m.Bewerbungen })));
@@ -55,6 +58,9 @@ export default function App() {
       case 'chancen': return <Chancen />;
       case 'news': return <News />;
       case 'system': return <System />;
+      case 'ernaehrung': return <Ernaehrung />;
+      case 'schlaf': return <Schlaf />;
+      case 'gym': return <Gym />;
       default: return <Cockpit />;
     }
   })();

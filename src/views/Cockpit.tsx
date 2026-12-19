@@ -10,6 +10,8 @@ import { createNote, dailyNote } from '../vault/ops';
 import { QUICK_LINKS } from '../data/drills';
 import type { Task, Brief } from '../lib/types';
 import { useWeather, wxText, WeatherCard } from './weather';
+import { sum, goals, ageOf } from '../lib/food';
+import { nextDay, setsDone } from '../lib/gym';
 
 function Clock() {
   const [n, setN] = useState(new Date());
@@ -91,6 +93,7 @@ export default function Cockpit() {
       <Card title="Geburtstage" className="s4" extra={<button className="ib xs" onClick={() => openDialog('bday')} aria-label="Geburtstag hinzufügen"><Icon n="plus" s={15} /></button>}>
         {bd.length ? bd.map(b => <div key={b.id} className="li click" onClick={() => openDialog('bday', b.id)}><div className="t">{b.name}<small className={cls(b.in <= 7 && 'gold')}>{fmtD(b.next)} · {rel(b.in)}{b.age ? ' · wird ' + b.age : ''}</small></div></div>) : <Empty>Noch keine Geburtstage.</Empty>}
       </Card>
+      <BodyCard />
       <Card title="Nachrichten" className="s6" extra={<a href="#/news">mehr</a>}>
         {nw.length ? nw.map((it, i) => <div key={i} className="li news"><div className="t"><a href={it.u} target="_blank" rel="noopener"><b className="fw6">{it.t}</b></a><small>{it.s}</small></div></div>) : <Empty>Öffne „Nachrichten“, um Schlagzeilen zu laden.</Empty>}
       </Card>
@@ -106,4 +109,30 @@ export default function Cockpit() {
       </Card>
     </div>
   </div>;
+}
+
+/** Körper: heute gegessen, letzte Nacht geschlafen, Training */
+function BodyCard() {
+  const d = useData(), t = today();
+  const age = ageOf(d.settings.profile?.geb);
+  const g = goals(d.settings.body, age, d.settings.foodGoals);
+  const meals = d.meal.filter(m => m.date === t);
+  const tot = sum(meals.flatMap(m => m.items));
+  const sl = d.sleep.find(x => x.date === t);
+  const min = age != null && age >= 18 ? 7 : 8;
+  const wo = d.workout.find(w => w.date === t);
+  const plan = d.settings.gym;
+  const nd = plan?.days.length ? plan.days[nextDay(d.workout, plan)] : null;
+  const h = (m: number) => `${Math.floor(m / 60)}:${pad(Math.round(m % 60))} h`;
+  return <Card title="Körper" className="s12">
+    <div className="body3">
+      <a href="#/ernaehrung" className="body-t"><span className="body-i"><Icon n="food" s={18} /></span><div><small>Ernährung heute</small>
+        <b>{tot.kcal} <em>/ {g.kcal} kcal</em></b><span>{meals.length ? `${Math.round(tot.p)} g Eiweiß von ${g.p} g` : 'Noch nichts eingetragen'}</span></div>
+        <i className="body-bar"><i style={{ width: Math.min(100, tot.kcal / g.kcal * 100) + '%' }} /></i></a>
+      <a href="#/schlaf" className="body-t"><span className="body-i b"><Icon n="moon" s={18} /></span><div><small>Letzte Nacht</small>
+        {sl ? <><b className={sl.min >= min * 60 ? 'green' : sl.min >= (min - 1) * 60 ? 'gold' : 'red'}>{h(sl.min)}</b><span>{sl.bed}–{sl.wake} · {sl.min >= min * 60 ? 'genug geschlafen' : 'zu wenig'}</span></> : <><b className="dim">–</b><span>Tippen und Schlaf eintragen</span></>}</div></a>
+      <a href="#/gym" className="body-t"><span className="body-i g"><Icon n="gym" s={18} /></span><div><small>Gym</small>
+        {wo ? <><b>{wo.name}</b><span>{wo.done ? `erledigt · ${setsDone(wo)} Sätze` : 'läuft gerade'}</span></> : nd ? <><b>{nd.name}</b><span>als Nächstes dran</span></> : <><b className="dim">Kein Plan</b><span>Split auswählen</span></>}</div></a>
+    </div>
+  </Card>;
 }

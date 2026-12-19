@@ -1,0 +1,890 @@
+{
+ "_doc": "g = Fallback-Gramm (bzw. ml bei kind=volume) pro Einheit; nur verwenden, wenn das Lebensmittel keinen eigenen Wert in foods.json/units hat. Zahlen wie '200g' / '0,5 l' / '1,5' direkt parsen (Komma = Dezimaltrenner). Bei Lebensmitteln mit ml=true sind g-Angaben ≈ ml (Dichte 1).",
+ "units": {
+  "g": {
+   "names": [
+    "g",
+    "gr",
+    "gramm",
+    "grm"
+   ],
+   "g": 1,
+   "kind": "mass"
+  },
+  "kg": {
+   "names": [
+    "kg",
+    "kilo",
+    "kilogramm"
+   ],
+   "g": 1000,
+   "kind": "mass"
+  },
+  "ml": {
+   "names": [
+    "ml",
+    "milliliter"
+   ],
+   "g": 1,
+   "kind": "volume"
+  },
+  "cl": {
+   "names": [
+    "cl",
+    "zentiliter"
+   ],
+   "g": 10,
+   "kind": "volume"
+  },
+  "liter": {
+   "names": [
+    "l",
+    "liter",
+    "ltr",
+    "litern"
+   ],
+   "g": 1000,
+   "kind": "volume"
+  },
+  "el": {
+   "names": [
+    "el",
+    "esslöffel",
+    "essloeffel",
+    "essl",
+    "löffel",
+    "loeffel"
+   ],
+   "g": 12,
+   "kind": "volume"
+  },
+  "tl": {
+   "names": [
+    "tl",
+    "teelöffel",
+    "teeloeffel",
+    "teel"
+   ],
+   "g": 5,
+   "kind": "volume"
+  },
+  "prise": {
+   "names": [
+    "prise",
+    "prisen"
+   ],
+   "g": 1,
+   "kind": "mass"
+  },
+  "tasse": {
+   "names": [
+    "tasse",
+    "tassen"
+   ],
+   "g": 150,
+   "kind": "volume"
+  },
+  "glas": {
+   "names": [
+    "glas",
+    "gläser",
+    "glaeser",
+    "glaesern",
+    "gläsern"
+   ],
+   "g": 200,
+   "kind": "volume"
+  },
+  "kleines glas": {
+   "names": [
+    "kleines glas",
+    "kleine gläser"
+   ],
+   "g": 100,
+   "kind": "volume"
+  },
+  "großes glas": {
+   "names": [
+    "großes glas",
+    "grosses glas",
+    "große gläser"
+   ],
+   "g": 300,
+   "kind": "volume"
+  },
+  "becher": {
+   "names": [
+    "becher",
+    "bechern",
+    "pott"
+   ],
+   "g": 150,
+   "kind": "volume"
+  },
+  "flasche": {
+   "names": [
+    "flasche",
+    "flaschen",
+    "pulle",
+    "buddel"
+   ],
+   "g": 500,
+   "kind": "volume"
+  },
+  "kleine flasche": {
+   "names": [
+    "kleine flasche",
+    "kleine flaschen",
+    "fläschchen"
+   ],
+   "g": 330,
+   "kind": "volume"
+  },
+  "dose": {
+   "names": [
+    "dose",
+    "dosen",
+    "büchse",
+    "buechse",
+    "can"
+   ],
+   "g": 330,
+   "kind": "volume"
+  },
+  "große dose": {
+   "names": [
+    "große dose",
+    "grosse dose",
+    "große dosen"
+   ],
+   "g": 500,
+   "kind": "volume"
+  },
+  "kanne": {
+   "names": [
+    "kanne",
+    "kannen"
+   ],
+   "g": 1000,
+   "kind": "volume"
+  },
+  "schuss": {
+   "names": [
+    "schuss",
+    "spritzer",
+    "schluck",
+    "schlucke"
+   ],
+   "g": 15,
+   "kind": "volume"
+  },
+  "shot": {
+   "names": [
+    "shot",
+    "shots",
+    "kurzer"
+   ],
+   "g": 20,
+   "kind": "volume"
+  },
+  "schnapsglas": {
+   "names": [
+    "schnapsglas",
+    "schnapsgläser",
+    "pinnchen",
+    "stamperl"
+   ],
+   "g": 20,
+   "kind": "volume"
+  },
+  "halbe": {
+   "names": [
+    "halbe",
+    "halben"
+   ],
+   "g": 500,
+   "kind": "volume"
+  },
+  "maß": {
+   "names": [
+    "maß",
+    "mass",
+    "maßkrug",
+    "masskrug"
+   ],
+   "g": 1000,
+   "kind": "volume"
+  },
+  "pint": {
+   "names": [
+    "pint",
+    "pints"
+   ],
+   "g": 500,
+   "kind": "volume"
+  },
+  "kölschglas": {
+   "names": [
+    "kölschglas",
+    "koelschglas",
+    "stange kölsch"
+   ],
+   "g": 200,
+   "kind": "volume"
+  },
+  "dubbeglas": {
+   "names": [
+    "dubbeglas",
+    "schoppen"
+   ],
+   "g": 500,
+   "kind": "volume"
+  },
+  "piccolo": {
+   "names": [
+    "piccolo",
+    "piccolos"
+   ],
+   "g": 200,
+   "kind": "volume"
+  },
+  "viertel": {
+   "names": [
+    "viertel",
+    "viertele",
+    "vierterl"
+   ],
+   "g": 250,
+   "kind": "volume"
+  },
+  "trinkpäckchen": {
+   "names": [
+    "trinkpäckchen",
+    "trinkpaeckchen",
+    "tetrapack klein"
+   ],
+   "g": 200,
+   "kind": "volume"
+  },
+  "shaker": {
+   "names": [
+    "shaker"
+   ],
+   "g": 330,
+   "kind": "volume"
+  },
+  "kelle": {
+   "names": [
+    "kelle",
+    "kellen",
+    "schöpfer",
+    "schoepfer"
+   ],
+   "g": 80,
+   "kind": "volume"
+  },
+  "stück": {
+   "names": [
+    "stück",
+    "stueck",
+    "stk",
+    "stck",
+    "stücke",
+    "stuecke",
+    "stücken",
+    "teil",
+    "teile",
+    "mal"
+   ],
+   "g": 100,
+   "kind": "count"
+  },
+  "scheibe": {
+   "names": [
+    "scheibe",
+    "scheiben",
+    "scheibchen",
+    "schnitte",
+    "schnitten"
+   ],
+   "g": 25,
+   "kind": "count"
+  },
+  "portion": {
+   "names": [
+    "portion",
+    "portionen",
+    "port",
+    "ration",
+    "mahlzeit"
+   ],
+   "g": 150,
+   "kind": "count"
+  },
+  "teller": {
+   "names": [
+    "teller",
+    "tellern"
+   ],
+   "g": 350,
+   "kind": "count"
+  },
+  "schüssel": {
+   "names": [
+    "schüssel",
+    "schuessel",
+    "schüsseln",
+    "schale müsli"
+   ],
+   "g": 300,
+   "kind": "count"
+  },
+  "schale": {
+   "names": [
+    "schale",
+    "schalen",
+    "schälchen",
+    "schaelchen"
+   ],
+   "g": 250,
+   "kind": "count"
+  },
+  "handvoll": {
+   "names": [
+    "handvoll",
+    "hand voll",
+    "hände voll"
+   ],
+   "g": 30,
+   "kind": "count"
+  },
+  "packung": {
+   "names": [
+    "packung",
+    "packungen",
+    "pckg",
+    "pack",
+    "päckchen",
+    "paeckchen",
+    "pkg"
+   ],
+   "g": 250,
+   "kind": "count"
+  },
+  "tüte": {
+   "names": [
+    "tüte",
+    "tuete",
+    "tüten",
+    "tueten"
+   ],
+   "g": 150,
+   "kind": "count"
+  },
+  "minitüte": {
+   "names": [
+    "minitüte",
+    "mini tüte",
+    "minitueten",
+    "kleine tüte"
+   ],
+   "g": 10,
+   "kind": "count"
+  },
+  "beutel": {
+   "names": [
+    "beutel",
+    "kochbeutel",
+    "sachet"
+   ],
+   "g": 125,
+   "kind": "count"
+  },
+  "riegel": {
+   "names": [
+    "riegel",
+    "riegeln"
+   ],
+   "g": 40,
+   "kind": "count"
+  },
+  "reihe": {
+   "names": [
+    "reihe",
+    "reihen",
+    "rippe",
+    "rippen"
+   ],
+   "g": 25,
+   "kind": "count"
+  },
+  "tafel": {
+   "names": [
+    "tafel",
+    "tafeln"
+   ],
+   "g": 100,
+   "kind": "count"
+  },
+  "kugel": {
+   "names": [
+    "kugel",
+    "kugeln",
+    "bällchen"
+   ],
+   "g": 55,
+   "kind": "count"
+  },
+  "würfel": {
+   "names": [
+    "würfel",
+    "wuerfel",
+    "stückchen"
+   ],
+   "g": 10,
+   "kind": "count"
+  },
+  "messlöffel": {
+   "names": [
+    "messlöffel",
+    "messloeffel",
+    "messlöffeln",
+    "ml-löffel"
+   ],
+   "g": 30,
+   "kind": "count"
+  },
+  "scoop": {
+   "names": [
+    "scoop",
+    "scoops",
+    "dosierlöffel"
+   ],
+   "g": 30,
+   "kind": "count"
+  },
+  "kapsel": {
+   "names": [
+    "kapsel",
+    "kapseln",
+    "tablette",
+    "tabletten"
+   ],
+   "g": 1,
+   "kind": "count"
+  },
+  "hälfte": {
+   "names": [
+    "hälfte",
+    "haelfte",
+    "hälften",
+    "haelften"
+   ],
+   "g": 50,
+   "kind": "count"
+  },
+  "halbes": {
+   "names": [
+    "halbes",
+    "halber"
+   ],
+   "g": 300,
+   "kind": "count"
+  },
+  "filet": {
+   "names": [
+    "filet",
+    "filets"
+   ],
+   "g": 125,
+   "kind": "count"
+  },
+  "stange": {
+   "names": [
+    "stange",
+    "stangen"
+   ],
+   "g": 30,
+   "kind": "count"
+  },
+  "streifen": {
+   "names": [
+    "streifen"
+   ],
+   "g": 8,
+   "kind": "count"
+  },
+  "zehe": {
+   "names": [
+    "zehe",
+    "zehen"
+   ],
+   "g": 4,
+   "kind": "count"
+  },
+  "bund": {
+   "names": [
+    "bund",
+    "bündel"
+   ],
+   "g": 150,
+   "kind": "count"
+  },
+  "blatt": {
+   "names": [
+    "blatt",
+    "blätter",
+    "blaetter"
+   ],
+   "g": 10,
+   "kind": "count"
+  },
+  "röschen": {
+   "names": [
+    "röschen",
+    "roeschen"
+   ],
+   "g": 15,
+   "kind": "count"
+  },
+  "ecke": {
+   "names": [
+    "ecke",
+    "ecken",
+    "spalte",
+    "spalten"
+   ],
+   "g": 30,
+   "kind": "count"
+  },
+  "rolle": {
+   "names": [
+    "rolle",
+    "rollen"
+   ],
+   "g": 200,
+   "kind": "count"
+  },
+  "paar": {
+   "names": [
+    "paar"
+   ],
+   "g": 100,
+   "kind": "count"
+  },
+  "box": {
+   "names": [
+    "box",
+    "boxen",
+    "menübox"
+   ],
+   "g": 400,
+   "kind": "count"
+  },
+  "pizza": {
+   "names": [
+    "pizza ganze",
+    "ganze pizza",
+    "ganzen pizza"
+   ],
+   "g": 380,
+   "kind": "count"
+  },
+  "bun": {
+   "names": [
+    "bun",
+    "buns"
+   ],
+   "g": 60,
+   "kind": "count"
+  },
+  "finger": {
+   "names": [
+    "finger"
+   ],
+   "g": 10,
+   "kind": "count"
+  },
+  "mini": {
+   "names": [
+    "mini",
+    "minis"
+   ],
+   "g": 20,
+   "kind": "count"
+  },
+  "tube": {
+   "names": [
+    "tube",
+    "tuben"
+   ],
+   "g": 200,
+   "kind": "count"
+  }
+ },
+ "numbers": {
+  "ein": 1,
+  "eine": 1,
+  "einen": 1,
+  "einem": 1,
+  "einer": 1,
+  "eins": 1,
+  "1x": 1,
+  "zwei": 2,
+  "zwo": 2,
+  "drei": 3,
+  "vier": 4,
+  "fünf": 5,
+  "fuenf": 5,
+  "sechs": 6,
+  "sieben": 7,
+  "acht": 8,
+  "neun": 9,
+  "zehn": 10,
+  "elf": 11,
+  "zwölf": 12,
+  "zwoelf": 12,
+  "dreizehn": 13,
+  "vierzehn": 14,
+  "fünfzehn": 15,
+  "fuenfzehn": 15,
+  "zwanzig": 20,
+  "dreißig": 30,
+  "dreissig": 30,
+  "fünfzig": 50,
+  "hundert": 100,
+  "halb": 0.5,
+  "halbe": 0.5,
+  "halben": 0.5,
+  "halbes": 0.5,
+  "halber": 0.5,
+  "1/2": 0.5,
+  "viertel": 0.25,
+  "1/4": 0.25,
+  "dreiviertel": 0.75,
+  "3/4": 0.75,
+  "drittel": 0.33,
+  "1/3": 0.33,
+  "anderthalb": 1.5,
+  "eineinhalb": 1.5,
+  "einhalb": 1.5,
+  "zweieinhalb": 2.5,
+  "dreieinhalb": 3.5,
+  "paar": 2,
+  "ein paar": 3,
+  "einige": 3,
+  "mehrere": 3,
+  "ein dutzend": 12,
+  "dutzend": 12,
+  "bisschen": 0.5,
+  "ein bisschen": 0.5,
+  "etwas": 0.75,
+  "wenig": 0.5,
+  "ein wenig": 0.5,
+  "doppelt": 2,
+  "doppelte": 2,
+  "doppelten": 2,
+  "dreifach": 3
+ },
+ "sizes": {
+  "mini": 0.5,
+  "winzig": 0.5,
+  "winzige": 0.5,
+  "klein": 0.7,
+  "kleine": 0.7,
+  "kleinen": 0.7,
+  "kleines": 0.7,
+  "kleiner": 0.7,
+  "kleinem": 0.7,
+  "mittel": 1.0,
+  "mittlere": 1.0,
+  "mittleren": 1.0,
+  "mittleres": 1.0,
+  "mittelgroß": 1.0,
+  "normal": 1.0,
+  "normale": 1.0,
+  "groß": 1.4,
+  "große": 1.4,
+  "großen": 1.4,
+  "großes": 1.4,
+  "großer": 1.4,
+  "gross": 1.4,
+  "grosse": 1.4,
+  "grossen": 1.4,
+  "grosses": 1.4,
+  "grosser": 1.4,
+  "riesig": 1.8,
+  "riesige": 1.8,
+  "riesigen": 1.8,
+  "riesiges": 1.8,
+  "xxl": 1.8,
+  "xl": 1.5,
+  "maxi": 1.6,
+  "ordentlich": 1.3,
+  "ordentliche": 1.3,
+  "gehäuft": 1.5,
+  "gehäufte": 1.5,
+  "gehäuften": 1.5,
+  "gestrichen": 0.8,
+  "gestrichene": 0.8,
+  "doppelt": 2.0,
+  "doppelte": 2.0,
+  "doppelter": 2.0,
+  "doppeltes": 2.0,
+  "dünn": 0.7,
+  "dünne": 0.7,
+  "duenne": 0.7,
+  "dick": 1.4,
+  "dicke": 1.4,
+  "dicken": 1.4
+ },
+ "stopwords": [
+  "mit",
+  "und",
+  "dazu",
+  "bisschen",
+  "etwas",
+  "noch",
+  "sowie",
+  "plus",
+  "auf",
+  "in",
+  "im",
+  "vom",
+  "von",
+  "zum",
+  "zu",
+  "zur",
+  "habe",
+  "hab",
+  "hatte",
+  "gegessen",
+  "getrunken",
+  "gefrühstückt",
+  "ich",
+  "heute",
+  "morgens",
+  "mittags",
+  "abends",
+  "nachts",
+  "zum frühstück",
+  "frühstück",
+  "mittagessen",
+  "abendessen",
+  "snack",
+  "der",
+  "die",
+  "das",
+  "den",
+  "dem",
+  "des",
+  "ca",
+  "ca.",
+  "circa",
+  "ungefähr",
+  "etwa",
+  "so",
+  "rund",
+  "oder",
+  "aus",
+  "an",
+  "am",
+  "als",
+  "also",
+  "gerade",
+  "eben",
+  "gestern",
+  "nach",
+  "vor",
+  "dem training",
+  "training",
+  "beim",
+  "bei",
+  "drauf",
+  "drin",
+  "obendrauf",
+  "belegt",
+  "jeweils",
+  "je",
+  "pro",
+  "einfach",
+  "lecker",
+  "danach",
+  "dann",
+  "zusätzlich",
+  "außerdem"
+ ],
+ "fillers_cooking": {
+  "gebraten": {
+   "addFatG": 5,
+   "note": "~5 g Öl je Portion"
+  },
+  "angebraten": {
+   "addFatG": 4
+  },
+  "angebratene": {
+   "addFatG": 4
+  },
+  "gebratene": {
+   "addFatG": 5
+  },
+  "gebratenen": {
+   "addFatG": 5
+  },
+  "in öl": {
+   "addFatG": 8
+  },
+  "in butter": {
+   "addFatG": 8,
+   "fatFood": "butter"
+  },
+  "frittiert": {
+   "addFatG": 12,
+   "factor": 1.0,
+   "note": "frittiert: +~12 g Fett/100 g, wenn das Lebensmittel nicht schon frittiert ist"
+  },
+  "frittierte": {
+   "addFatG": 12
+  },
+  "paniert": {
+   "addCarbsG": 10,
+   "addFatG": 8,
+   "addProteinG": 2
+  },
+  "panierte": {
+   "addCarbsG": 10,
+   "addFatG": 8,
+   "addProteinG": 2
+  },
+  "gegrillt": {
+   "addFatG": 1
+  },
+  "gegrillte": {
+   "addFatG": 1
+  },
+  "gedünstet": {
+   "addFatG": 0
+  },
+  "gekocht": {
+   "addFatG": 0
+  },
+  "gekochte": {
+   "addFatG": 0
+  },
+  "roh": {
+   "addFatG": 0
+  },
+  "überbacken": {
+   "addCheeseG": 30
+  },
+  "mit käse überbacken": {
+   "addCheeseG": 30
+  },
+  "airfryer": {
+   "addFatG": 1
+  },
+  "heißluftfritteuse": {
+   "addFatG": 1
+  }
+ }
+}

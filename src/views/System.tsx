@@ -37,7 +37,7 @@ export default function System() {
             : <><button className="btn sm" onClick={async () => toast(await testPush())}>Test senden</button><button className="btn sm" onClick={async () => { await disablePush(); setPs(await pushState()); }}>Ausschalten</button></>}
         </div>
         <h4 className="sub">Was du bekommst</h4>
-        <label className="row nowrap"><input type="checkbox" checked={s.morningPush !== false} onChange={e => patchSettings({ morningPush: e.target.checked })} /> Morgen-Überblick um <input type="time" className="auto" value={s.morningTime || '06:40'} onChange={e => patchSettings({ morningTime: e.target.value })} /> (Wochenende 09:00, wenn nichts eingestellt)</label>
+        <div className="row"><label className="row nowrap"><input type="checkbox" checked={s.morningPush !== false} onChange={e => patchSettings({ morningPush: e.target.checked })} /> Morgen-Überblick um</label> <input type="time" className="auto" value={s.morningTime || '06:40'} onChange={e => patchSettings({ morningTime: e.target.value })} aria-label="Uhrzeit Morgen-Überblick" /> <span className="small dim">(Wochenende 09:00, wenn nichts eingestellt)</span></div>
         <label className="row nowrap"><input type="checkbox" checked={s.notifyTraining !== false} onChange={e => patchSettings({ notifyTraining: e.target.checked })} /> 1 Stunde vor dem Training</label>
         <p className="small dim">Immer: deine Erinnerungen, 15 Min. vor eigenen Terminen, Geburtstage (8 Uhr), Fristen (9 Uhr), dein Morgenbriefing.</p>
       </Card>
