@@ -5,7 +5,7 @@ Offline-Lebensmitteldatenbank für den lokalen Freitext-Parser (Eingaben wie „
 ## Dateien
 | Datei | Inhalt |
 |---|---|
-| `foods.json` | 467 Lebensmittel / Gerichte in 16 Kategorien, 4 210 eindeutige Synonyme |
+| `foods.json` | 838 Lebensmittel / Gerichte (inkl. Markenartikel mit Stückgewicht wie Ü-Ei, Knoppers, Barebells), 6 392 eindeutige Synonyme |
 | `food-units.json` | 68 generische Einheiten (Aliasse, Fallback-Gramm, Art), Zahlwörter, Größenwörter, Stoppwörter, Zubereitungs-Zuschläge |
 | `build_foods.py` | Quelle der Daten (eine Zeile `F(...)` je Lebensmittel); erzeugt `foods.json` und hängt automatisch Umlaut-freie Schreibweisen an (ä→ae, ö→oe, ü→ue, ß→ss) |
 | `build_units.py` | erzeugt `food-units.json` |
@@ -55,7 +55,7 @@ Neu bauen: `python3 build_units.py && python3 build_foods.py && python3 validate
 - dass jede verwendete Einheit in `food-units.json` steht;
 - dass es keine Alias-Kollisionen zwischen Einheiten gibt.
 
-**Ergebnis: PASS. 467/467 Einträge geprüft, maximale Energieabweichung 9,8 % (Balsamico, organische Säuren).** Fast alle Einträge liegen unter 5 %.
+**Ergebnis: PASS. 838/838 Einträge geprüft, maximale Energieabweichung 11,1 % (Sternfrucht).** Fast alle Einträge liegen unter 5 %.
 
 Bei einigen USDA-Einträgen wurde kcal auf EU-Faktoren umgerechnet, weil USDA artspezifische Atwater-Faktoren verwendet: Himbeeren, Paprika, Zitrone, Chiasamen, Champignons, Gurke, Sauerkraut. In `src` steht dann „kcal nach EU-Faktoren“ bzw. „angepasst“.
 

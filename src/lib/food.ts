@@ -80,7 +80,8 @@ function grams(db: FoodDB, f: Food, q: number | null, unit: string | null, size:
     // „3 Eier“: Stück, sonst die Standard-Einheit des Lebensmittels
     // Bruchteile („halbe Pizza“) beziehen sich auf das Ganze, also die Standard-Einheit
     const whole = q < 1 && f.def.u !== 'g' && f.def.u !== 'ml' && f.units[f.def.u] != null;
-    const u = whole ? f.def.u : f.units['stück'] != null ? 'stück' : f.def.u;
+    // „eine Pizza“ = ganze Pizza (Stück wäre nur ein Pizzastück)
+    const u = whole || f.def.u === 'pizza' ? f.def.u : f.units['stück'] != null ? 'stück' : f.def.u;
     g = q * (f.units[u] ?? (u === 'g' || u === 'ml' ? 1 : 100));
     if (u === 'g' || u === 'ml') g = q > 20 ? q : q * 100; // „2 Nudeln“ ergibt keinen Sinn → 2 Portionen à 100 g
   } else {
