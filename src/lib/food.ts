@@ -30,10 +30,23 @@ export function loadFoods(): Promise<FoodDB> {
   return dbP;
 }
 
+const phraseKey = (s: string) => fold(s).replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** Eigene Produkte (gescannt/gespeichert) zusätzlich im Freitext erkennen – sie haben Vorrang vor allgemeinen Einträgen */
+export function extendDB(db: FoodDB, extra: Food[]): FoodDB {
+  if (!extra.length) return db;
+  const phrases = new Map(db.phrases), byId = new Map(db.byId); let maxWords = db.maxWords;
+  for (const f of extra) {
+    byId.set(f.id, f);
+    for (const s of [f.n, ...f.syn]) { const k = phraseKey(s); if (k.length < 3) continue; phrases.set(k, f); maxWords = Math.max(maxWords, k.split(' ').length); }
+  }
+  return { ...db, phrases, byId, maxWords };
+}
+
 export function buildDB(foods: Food[], u: UnitsFile): FoodDB {
   const phrases = new Map<string, Food>(); let maxWords = 1;
   for (const f of foods) for (const s of [f.n, ...f.syn]) {
-    const k = fold(s).replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const k = phraseKey(s);
     if (!k || phrases.has(k)) continue;
     phrases.set(k, f); maxWords = Math.max(maxWords, k.split(' ').length);
   }

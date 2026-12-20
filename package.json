@@ -23,6 +23,7 @@
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@lezer/highlight": "^1.2.5",
     "@supabase/supabase-js": "^2.120.0",
+    "barcode-detector": "^3.2.6",
     "codemirror": "^6.0.2",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",

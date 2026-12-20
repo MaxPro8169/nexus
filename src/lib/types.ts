@@ -21,6 +21,8 @@ export interface Settings extends Base {
 /* ---------- Körper: Ernährung, Schlaf, Gym ---------- */
 export interface FoodLine { fid?: string; n: string; g: number; kcal: number; p: number; c: number; f: number; fib?: number; src?: string; unk?: boolean }
 export type MealType = 'frueh' | 'mittag' | 'abend' | 'snack';
+/** Markenprodukt (Open Food Facts oder selbst eingetragen), Werte je 100 g bzw. 100 ml */
+export interface Product extends Base { k: 'product'; code: string; n: string; b?: string; qty?: string; pkg?: number; srv?: number; ml?: boolean; per100: { kcal: number; p: number; c: number; f: number; fib?: number; sug?: number; salt?: number }; src: 'off' | 'eigen'; img?: string; used?: number }
 export interface Meal extends Base { k: 'meal'; date: string; time: string; type?: MealType; text: string; items: FoodLine[] }
 export interface Sleep extends Base { k: 'sleep'; date: string; bed: string; wake: string; min: number; q?: number; caf?: boolean; screen?: boolean; nap?: boolean; note?: string }
 export interface SetLog { kg?: number | null; reps?: number | null; done?: boolean }
@@ -33,7 +35,7 @@ export interface FoodGoals { kcal?: number; p?: number; c?: number; f?: number }
 export interface Profile { name?: string; ort?: string; lat?: number; lon?: number; schule?: string; geb?: string }
 /** Persönliche Stammdaten (Abi, Studien, Jobs, Handball …) – liegen NICHT im Code, sondern als k:'ref'-Eintrag in deiner privaten Datenbank. */
 export interface Ref extends Base { k: 'ref'; key: string; val: unknown }
-export type Item = Task | Rem | Ev | Bday | Note | App | Goal | Deadline | Training | Chat | Settings | Ref | Meal | Sleep | Workout | (Base & Record<string, unknown>);
+export type Item = Task | Rem | Ev | Bday | Note | App | Goal | Deadline | Training | Chat | Settings | Ref | Meal | Sleep | Workout | Product | (Base & Record<string, unknown>);
 export interface Milestone extends Base { k: 'ms'; m: string; title: string; done?: boolean }
 /** Morgenbriefing (von der geplanten Claude-Aufgabe erstellt, kommt über die Edge Function "push") */
 export interface Brief extends Base { k: 'brief'; date: string; html: string; points?: string[]; title?: string; at?: number }
