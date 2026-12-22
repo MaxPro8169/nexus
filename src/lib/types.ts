@@ -17,6 +17,8 @@ export interface Settings extends Base {
   links?: { t: string; u: string }[]; untisUrl?: string; schulmailUrl?: string; icalUrl?: string; profile?: Profile;
   notifyTraining?: boolean; voiceOut?: boolean; jarvisEffort?: 'low' | 'medium' | 'high'; jarvisMode?: 'lokal' | 'claude'; morningPush?: boolean; morningTime?: string; theme?: 'dark' | 'light' | 'auto'; dailyFolder?: string; templFolder?: string;
   body?: Body; foodGoals?: FoodGoals; gym?: GymPlan;
+  /** Änderungszeit je Feld – damit der Sync Felder einzeln zusammenführen kann */
+  fu?: Record<string, number>;
 }
 /* ---------- Körper: Ernährung, Schlaf, Gym ---------- */
 export interface FoodLine { fid?: string; n: string; g: number; kcal: number; p: number; c: number; f: number; fib?: number; src?: string; unk?: boolean }

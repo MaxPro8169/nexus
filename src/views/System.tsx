@@ -1,11 +1,12 @@
 // Einstellungen: Anmeldung, Sync, Mitteilungen, Tabs, Profil, Links, Datenimport/-export
 import { useEffect, useState } from 'react';
 import { useData } from '../lib/data';
-import { db, patchSettings, putMany } from '../lib/db';
+import { db, getSettings, patchSettings, putMany } from '../lib/db';
+import { missingSettings } from '../lib/mergeSettings';
 import { supa, supaConfig, setSupaConfig, useSession, useSyncState, syncNow } from '../lib/supa';
 import { pushState, enablePush, disablePush, testPush, isIOS, isStandalone, briefKey } from '../lib/push';
 import { VIEWS, TABS0 } from '../lib/nav';
-import type { Item } from '../lib/types';
+import type { Item, Settings } from '../lib/types';
 import { cls, today } from '../lib/util';
 import { Card, Icon, Field, toast } from '../components/ui';
 
@@ -99,9 +100,13 @@ export async function importBackup(j: { items?: Item[] }) {
   if (!Array.isArray(j.items)) throw new Error('Keine Nexus-Datei');
   const items = j.items.filter(x => x && typeof x.id === 'string' && typeof x.k === 'string');
   const out: Item[] = [];
-  for (const x of items) { const cur = await db.items.get(x.id); if (!cur || cur.del || (x.upd || 0) >= (cur.upd || 0)) out.push(x); }
+  let n = 0;
+  for (const x of items) {
+    if (x.k === 'settings') { const miss = missingSettings(await getSettings(), x as Settings); if (Object.keys(miss).length) { await patchSettings(miss); n++; } continue; }
+    const cur = await db.items.get(x.id); if (!cur || cur.del || (x.upd || 0) >= (cur.upd || 0)) out.push(x);
+  }
   await putMany(out);
-  return out.length;
+  return out.length + n;
 }
 
 function SupaSetup() {

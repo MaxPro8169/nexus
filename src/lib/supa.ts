@@ -1,7 +1,8 @@
 // Supabase: Anmeldung + Sync aller Einträge zwischen Handy, iPad und PC.
 import { createClient, type SupabaseClient, type Session } from '@supabase/supabase-js';
 import { db, onLocalChange, kvGet, kvSet } from './db';
-import type { Item } from './types';
+import { mergeSettings } from './mergeSettings';
+import type { Item, Settings } from './types';
 import { useEffect, useState } from 'react';
 
 const LS = 'nexus.supa';
@@ -65,7 +66,19 @@ export async function syncNow(): Promise<void> {
   if (running) { again = true; return; }
   running = true; setState('sync');
   try {
-    // 1) Lokale Änderungen hochladen
+    // 1) Erst Änderungen von anderen Geräten holen, damit ein leeres/älteres Gerät nichts überschreibt
+    const since = await kvGet<string>('srv', '1970-01-01T00:00:00Z');
+    let last = since;
+    for (let page = 0; page < 50; page++) {
+      const { data, error } = await c.from('items').select('id,k,data,upd,del,srv').gt('srv', last).order('srv').limit(500);
+      if (error) throw error;
+      if (!data?.length) break;
+      await merge(data as Row[]);
+      last = (data[data.length - 1] as Row).srv!;
+      if (data.length < 500) break;
+    }
+    if (last !== since) await kvSet('srv', last);
+    // 2) Lokale Änderungen hochladen
     const dirty = await db.items.where('dirty').equals(1).toArray();
     for (let i = 0; i < dirty.length; i += 200) {
       const chunk = dirty.slice(i, i + 200);
@@ -79,18 +92,6 @@ export async function syncNow(): Promise<void> {
         }
       });
     }
-    // 2) Änderungen von anderen Geräten holen
-    const since = await kvGet<string>('srv', '1970-01-01T00:00:00Z');
-    let last = since;
-    for (let page = 0; page < 50; page++) {
-      const { data, error } = await c.from('items').select('id,k,data,upd,del,srv').gt('srv', last).order('srv').limit(500);
-      if (error) throw error;
-      if (!data?.length) break;
-      await merge(data as Row[]);
-      last = (data[data.length - 1] as Row).srv!;
-      if (data.length < 500) break;
-    }
-    if (last !== since) await kvSet('srv', last);
     setState('ok');
   } catch (e) {
     console.warn('Sync-Fehler', e);
@@ -105,6 +106,11 @@ async function merge(rows: Row[]) {
   await db.transaction('rw', db.items, async () => {
     for (const r of rows) {
       const cur = await db.items.get(r.id);
+      if (r.k === 'settings' && cur?.dirty && !cur.del && !r.del) {
+        const m = mergeSettings(cur as Settings, { ...(r.data as object), id: r.id, k: r.k } as Settings);
+        await db.items.put({ ...m.val, id: r.id, k: 'settings', upd: Math.max(cur.upd || 0, r.upd), dirty: m.push ? 1 : 0 });
+        continue;
+      }
       if (cur?.dirty && (cur.upd || 0) > r.upd) continue; // lokale Änderung ist neuer
       if (r.del) await db.items.put({ id: r.id, k: r.k, del: true, upd: r.upd, dirty: 0 });
       else await db.items.put({ ...(r.data as object), id: r.id, k: r.k, upd: r.upd, dirty: 0 } as Item);

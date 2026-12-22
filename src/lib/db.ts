@@ -57,8 +57,13 @@ export async function getSettings(): Promise<Settings> {
   return s && !s.del ? s : { id: SETTINGS_ID, k: 'settings' };
 }
 export async function patchSettings(p: Partial<Settings>) {
-  const s = await getSettings();
-  await put({ ...s, ...p, id: SETTINGS_ID, k: 'settings' });
+  const t = Date.now();
+  await db.transaction('rw', db.items, async () => {
+    const s = await getSettings();
+    const fu = { ...s.fu }; for (const key of Object.keys(p)) fu[key] = t;
+    await db.items.put({ ...s, ...p, fu, id: SETTINGS_ID, k: 'settings', upd: t, dirty: 1 });
+  });
+  notify();
 }
 
 /** Persönliche Stammdaten (Abi-Themen, Studienplätze, Jobs, Handball-Teams …) */
