@@ -1,0 +1,655 @@
+{
+ "stand": "2026-12-23",
+ "studien": [
+  {
+   "id": "finanz",
+   "t": "Diplom-Finanzwirt/in (FH)",
+   "o": "Finanzämter Brandenburg",
+   "ort": "Eins der 13 Finanzämter nach Wahl, Theorie in Königs Wusterhausen",
+   "start": "01.09.2027",
+   "pay": "ca. 1.571 € brutto",
+   "open": "2026-08-01",
+   "dl": "2026-12-31",
+   "req": [
+    "Abitur oder Fachhochschulreife, Schnitt 3,4 oder besser (als Schüler zählt das letzte Zeugnis)",
+    "Deutsche oder EU-Staatsangehörigkeit",
+    "Höchstens 39 Jahre alt",
+    "Auswahltest bestehen, gesundheitlich geeignet, keine Vorstrafen"
+   ],
+   "skills": [
+    "Motiviert, das Studium durchzuziehen",
+    "Kommunikativ und konfliktfähig",
+    "Arbeitet gern mit moderner Software",
+    "Interesse an wirtschaftlichen Zusammenhängen"
+   ],
+   "sel": "PC-Test, ca. 2 Stunden: Logik, Konzentration, Merkfähigkeit, Sprachverständnis, Mathe. Die Einladung kommt kurzfristig per E-Mail.",
+   "docs": [
+    "Letztes Zeugnis"
+   ],
+   "how": "Nur über das Online-Formular, nicht per Post oder E-Mail.",
+   "u": "https://steuer-deine-zukunft.de/",
+   "src": "https://fhf.brandenburg.de/fhf/de/studium/vor-dem-studium/bewerbungsverfahren/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "stberlin",
+   "t": "Diplom-Finanzwirt/in (FH)",
+   "o": "Finanzämter Berlin",
+   "ort": "Berlin, Theorie in Königs Wusterhausen",
+   "start": "01.09.2027",
+   "pay": "1.617,45 € brutto + Hauptstadtzulage",
+   "opent": "läuft, Startdatum nicht genannt",
+   "dl": "2026-12-31",
+   "req": [
+    "Mindestens Fachhochschulreife",
+    "Deutsche oder EU-Staatsangehörigkeit",
+    "Unter 47 Jahre alt"
+   ],
+   "skills": [
+    "Interesse an Recht und Wirtschaft",
+    "Ausgeprägtes Verantwortungsbewusstsein",
+    "Kommunikationsgeschick",
+    "Gute Lese- und Rechtschreibkenntnisse"
+   ],
+   "docs": [
+    "Lebenslauf",
+    "Letztes Zeugnis",
+    "Kein Foto nötig"
+   ],
+   "how": "Nur online. 180 Plätze.",
+   "u": "https://www.karriereportal-stellen.berlin.de/Duales-Studium-zur-Diplom-Finanzwirtin-beziehungsweise-zum-de-j68137.html",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "oevbb",
+   "t": "Öffentliche Verwaltung Brandenburg (LL.B.)",
+   "o": "Land Brandenburg (Innenministerium)",
+   "ort": "TH Wildau + Landesbehörden",
+   "start": "01.09.2027",
+   "pay": "Anwärterbezüge, Betrag nicht genannt",
+   "opent": "läuft, Startdatum nicht genannt",
+   "dl": "2026-12-31",
+   "req": [
+    "Abitur mit Schnitt 3,0 oder besser (vorher reicht das letzte Zeugnis)",
+    "EU- oder EWR-Staatsangehörigkeit",
+    "Höchstens 40 Jahre alt",
+    "Amtsärztliche Untersuchung am Ende"
+   ],
+   "skills": [
+    "Politisch interessiert",
+    "Gutes Allgemeinwissen",
+    "Lust auf viel Recht: ca. 50 % des Studiums"
+   ],
+   "sel": "1. Online: Intelligenztest und Persönlichkeitsfragebogen. 2. Die besten 150: ca. 1 Stunde mit Kurzvortrag, Vorstellung und Interview.",
+   "docs": [
+    "Letztes Zeugnis als Scan",
+    "Kein Anschreiben nötig"
+   ],
+   "how": "Nur online. 40 Plätze.",
+   "u": "https://afm.brandenburg.de/intelliform/forms/peris/mik/mikAusbildung/index",
+   "src": "https://mik.brandenburg.de/mik/de/ministerium/beruf-und-karriere/studium-oevbb/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "ohv",
+   "t": "Öffentliche Verwaltung Brandenburg (LL.B.)",
+   "o": "Landkreis Oberhavel",
+   "ort": "Oranienburg, Theorie an der TH Wildau",
+   "start": "01.08.2027",
+   "pay": "1.550 € brutto + Jahressonderzahlung",
+   "opent": "läuft, Startdatum nicht genannt",
+   "dl": "2026-12-31",
+   "req": [
+    "Gute allgemeine Hochschulreife, Abschluss im Sommer 2027 reicht",
+    "Sehr gutes Deutsch (vergleichbar C2)"
+   ],
+   "skills": [
+    "Interesse an Politik und Gesellschaft",
+    "Einsatzbereitschaft und Sorgfalt",
+    "Kunden- und Serviceorientierung",
+    "Zuverlässig und kontaktfreudig",
+    "Verantwortungsbewusst und entscheidungsfähig"
+   ],
+   "docs": [
+    "Motivationsschreiben",
+    "Lebenslauf",
+    "Letzte zwei Schulzeugnisse",
+    "Nachweise bisheriger Tätigkeiten"
+   ],
+   "how": "Per E-Mail als PDF (max. 10 MB) an bewerbung@oberhavel.de, Kennwort „Bewerbung Studium ÖVB“. 2 Plätze.",
+   "u": "https://www.oberhavel.de/media/custom/2242_75135_1.PDF?1789627254",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "rpfl",
+   "t": "Rechtspflege (Diplom, FH)",
+   "o": "Brandenburgisches Oberlandesgericht",
+   "ort": "Gerichte im Land Brandenburg (Bezirk Neuruppin mit Oberhavel: bis zu 7 Plätze), Theorie an der HWR Berlin",
+   "start": "01.10.2027",
+   "pay": "1.571,43 € brutto (Stand der Anzeige: 07/2024)",
+   "opent": "läuft, Startdatum nicht genannt",
+   "dl": "2026-12-31",
+   "req": [
+    "Abitur oder Fachhochschulreife",
+    "Deutsch und Mathe auf dem letzten Zeugnis nicht schlechter als 3",
+    "Deutsche Staatsangehörigkeit",
+    "Höchstens 39 Jahre alt"
+   ],
+   "skills": [
+    "Ausgeprägte Entscheidungsfreude",
+    "Sehr gute Auffassungsgabe",
+    "Hohes Verantwortungsbewusstsein",
+    "Belastbar und flexibel",
+    "Kritik- und konfliktfähig"
+   ],
+   "docs": [
+    "Tabellarischer Lebenslauf",
+    "Letztes Schulzeugnis"
+   ],
+   "how": "Über das Online-Formular des Gerichts.",
+   "u": "https://afm.brandenburg.de/intelliform/forms/olg/ausbildung/rechtspfleger/index",
+   "src": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1207522447-S",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "ba",
+   "t": "Arbeitsmarktmanagement (B.A.)",
+   "o": "Bundesagentur für Arbeit",
+   "ort": "Neuruppin; Theorie an der HdBA (Mannheim oder Schwerin)",
+   "start": "01.09.2027",
+   "pay": "ca. 1.925 € brutto",
+   "opent": "läuft, Startdatum nicht genannt",
+   "dl": "2027-01-31",
+   "req": [
+    "Abitur mit Schnitt 2,9 oder besser (Fachhochschulreife: 2,4)",
+    "Deutsch auf Niveau C1"
+   ],
+   "skills": [
+    "Offen und empathisch, geht gern auf Menschen zu",
+    "Steht für Chancengleichheit und Vielfalt ein",
+    "Interesse an Wirtschaft, Sozialem, Arbeit und Bildung",
+    "Freude an rechtlichen Themen",
+    "Sehr gute Ausdrucksweise"
+   ],
+   "docs": [
+    "Lebenslauf",
+    "Motivationsschreiben",
+    "Letzte zwei Halbjahreszeugnisse",
+    "Praktikums- und Ehrenamtsnachweise, falls vorhanden"
+   ],
+   "how": "Online über das Bewerbungsportal. Die Frist gilt für Neuruppin. Für Berlin Nord nennt die Anzeige keine Frist, andere Standorte enden schon am 31.12.2026.",
+   "u": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1207298892-S",
+   "src": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1207345439-S",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "bpol",
+   "t": "Gehobener Polizeivollzugsdienst",
+   "o": "Bundespolizei",
+   "ort": "Brühl und Lübeck, danach bundesweit",
+   "start": "01.09.2027",
+   "pay": "Anwärterbezüge, Betrag nicht genannt",
+   "opent": "läuft, Startdatum nicht genannt",
+   "dl": "2027-01-31",
+   "req": [
+    "Abitur oder bundesweit gültige Fachhochschulreife, auch kurz davor",
+    "Deutsch und Englisch mindestens Note 4, Sport mindestens Note 3",
+    "Führerschein B (kann aus Altersgründen bis Ende Grundstudium nachgereicht werden)",
+    "Schwimmpass Bronze",
+    "Polizeidiensttauglich, nicht vorbestraft",
+    "Höchstens 33 Jahre alt"
+   ],
+   "skills": [
+    "Leistungsbereit und belastbar",
+    "Teamfähig, soziale Kompetenz",
+    "Flexibel und bundesweit mobil",
+    "Geistig und körperlich fit",
+    "Zivilcourage und Entscheidungsvermögen",
+    "Demokratieverständnis"
+   ],
+   "how": "Online über das Bewerbungsportal.",
+   "u": "https://www.komm-zur-bundespolizei.de/bewerbung/",
+   "src": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1207883376-S",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "polizei",
+   "t": "Gehobener Polizeivollzugsdienst (B.A.)",
+   "o": "Polizei Brandenburg",
+   "ort": "Hochschule der Polizei, Oranienburg",
+   "start": "01.10.2027",
+   "pay": "1.571 € / 1.671 € / 1.771 € brutto (1.–3. Jahr)",
+   "open": "2027-01-01",
+   "dl": "2027-05-31",
+   "soft": true,
+   "req": [
+    "Abitur oder Fachhochschulreife (den geplanten Abschluss angeben)",
+    "16 bis 35 Jahre alt",
+    "EU-Staatsangehörigkeit",
+    "Schwimmabzeichen Bronze, höchstens 3 Jahre alt",
+    "Führerschein B oder innerhalb von 8 Monaten nachholen",
+    "Gesundheitlich tauglich, Tattoos werden geprüft"
+   ],
+   "skills": [
+    "Gute Allgemeinbildung",
+    "Gute Deutsch- und Mathekenntnisse",
+    "Sportinteresse",
+    "Durchsetzungsvermögen",
+    "Freude an der Arbeit mit Menschen",
+    "Teamfähig und zuverlässig"
+   ],
+   "sel": "Tag 1: Diktat (ca. 200 Wörter, höchstens 11 Fehler), psychologischer Test, 12-Minuten-Lauf (bis 29 Jahre: Männer 2.400 m, Frauen 2.100 m). Tag 2: Gespräch mit Rollenspiel, ärztliche Untersuchung.",
+   "how": "Online. Noten sind laut Polizei nicht unbedingt entscheidend. Die Frist ist der übliche Zeitraum (01.01.–31.05.), das genaue Datum steht noch nicht fest. Für den Start im April 2027 läuft die Bewerbung bis 17.01.2027.",
+   "u": "https://polizei-brandenburg-karriere.de/laufbahn/gehobener-dienst",
+   "src": "https://polizei-brandenburg-karriere.de/faq",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "zoll",
+   "t": "Gehobener Zolldienst (LL.B.)",
+   "o": "Zoll",
+   "ort": "Dienststellen vor Ort, Theorie in Münster oder Rostock",
+   "start": "01.03.2028",
+   "pay": "ca. 1.846 € brutto (vorläufig)",
+   "opent": "Startdatum nicht genannt",
+   "dl": "2027-04-15",
+   "req": [
+    "Abitur oder gleichwertige Qualifikation",
+    "Deutsche oder EU-Staatsangehörigkeit",
+    "Nicht vorbestraft, geordnete Finanzen",
+    "Bereit zu Schichtdienst, Dienstkleidung und Waffe",
+    "Höchstens 49 Jahre alt"
+   ],
+   "skills": [
+    "Engagiert und teamfähig",
+    "Kontaktfreudig und durchsetzungsfähig",
+    "Übernimmt gern Verantwortung",
+    "Emotional stabil",
+    "Fit, flexibel, mobil und belastbar"
+   ],
+   "docs": [
+    "Anschreiben",
+    "Lebenslauf",
+    "Letzte zwei Schulzeugnisse",
+    "Unter 18: Datenschutz-Einverständnis der Eltern"
+   ],
+   "how": "Online. Der Start im September 2027 ist nicht mehr möglich (Frist war 15.10.2026). Für September 2028 gilt der 15.10.2027.",
+   "u": "https://www.zoll-karriere.de/Karriere/Nachwuchskraefte/Karriere-beim-Zoll/Duales-Studium/duales-studium_node.html",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "mbs",
+   "t": "BWL Bank – Kreditprozesse (B.A.)",
+   "o": "Mittelbrandenburgische Sparkasse",
+   "ort": "Potsdam, Theorie an der HWR Berlin",
+   "start": "01.08.2027",
+   "pay": "1.418 € / 1.464 € / 1.527 € (1.–3. Jahr)",
+   "opent": "läuft, Startdatum nicht genannt",
+   "dl": "2027-04-30",
+   "req": [
+    "Schulabschluss und Schnitt nennt die Anzeige nicht"
+   ],
+   "skills": [
+    "Ausgeprägte Analysefähigkeit",
+    "Interesse am Bank- und Kreditgeschäft",
+    "Hohe Eigenmotivation und Lernbereitschaft",
+    "Offen für Neues, von Digitalisierung bis Aufsichtsrecht"
+   ],
+   "how": "Online. Antworten kommen per E-Mail, auch den Spam-Ordner prüfen.",
+   "u": "https://www.sparkasse.de/jobboerse/jobangebot/2027-duales-studium-bwl-fachrichtung-bank-w-m-d-bereich-kreditprozesse-kreditsteuerung-mittelbrandenburgische-sparkasse-208084.html",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "bsk",
+   "t": "BWL Bank (B.A.)",
+   "o": "Berliner Sparkasse",
+   "ort": "Berlin, Theorie an der HWR Berlin",
+   "start": "01.08.2027",
+   "pay": "1.496 € / 1.558 € / 1.620 € (1.–3. Jahr), 13. Gehalt, dazu laut Anzeige 200 € Studienzulage",
+   "opent": "läuft, Startdatum nicht genannt",
+   "dl": "2027-07-15",
+   "req": [
+    "Abitur oder Fachhochschulreife mit guten Schulleistungen"
+   ],
+   "skills": [
+    "Kann Menschen für Ideen begeistern",
+    "Spaß am Verkaufen",
+    "Kommuniziert gern",
+    "Arbeitet eigeninitiativ und eigenverantwortlich",
+    "Kann sich auf Veränderungen einstellen",
+    "Freude an digitalen Medien"
+   ],
+   "docs": [
+    "Anschreiben",
+    "Lebenslauf",
+    "Letzte zwei Schulzeugnisse",
+    "Praktikumsnachweise"
+   ],
+   "how": "Online. Früh bewerben: Die Anzeige nennt 20 Plätze.",
+   "u": "https://www.sparkasse.de/jobboerse/jobangebot/duales-studium-bachelor-of-arts-fachrichtung-bank-m-w-d-zum-01-08-2027-berliner-sparkasse-225198.html",
+   "src": "https://www.aubi-plus.de/duales-studium/berliner-sparkasse-niederlassung-der-bsk-1818-ag-bwl-bank-berlin-455813/",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "ibb",
+   "t": "BWL Bank (B.A.)",
+   "o": "Investitionsbank Berlin (IBB)",
+   "ort": "Berlin, Theorie an der HWR Berlin",
+   "start": "2027, Tag nicht genannt",
+   "pay": "1.696 € / 1.758 € / 1.820 € (1.–3. Jahr), 13. Gehalt",
+   "opent": "pausiert, voraussichtlich wieder ab Anfang Januar 2027",
+   "dlt": "nicht genannt, nur solange Plätze frei sind",
+   "req": [
+    "Abitur oder Fachabitur mit Schnitt 2,0 oder besser",
+    "Deutsch mindestens C1 (deutsches Abitur reicht)"
+   ],
+   "skills": [
+    "Interesse an Bank und Wirtschaft",
+    "Teamfähig",
+    "Selbstständig",
+    "Hat die Interessen der Kunden im Blick"
+   ],
+   "sel": "Assessment-Center, die Entscheidung kommt direkt danach.",
+   "how": "Nur online über das Bewerbungsportal.",
+   "u": "https://www.ibb.de/de/karriere/duales-studium/bwl-bank-(b.a.).html",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "hvb",
+   "t": "BWL (B.A.)",
+   "o": "HypoVereinsbank (UniCredit)",
+   "ort": "Berlin",
+   "start": "28.08.2027",
+   "pay": "1.400 € / 1.470 € / 1.640 € (1.–3. Jahr)",
+   "opent": "läuft, Startdatum nicht genannt",
+   "dlt": "nicht genannt",
+   "req": [
+    "Abitur oder Fachabitur mit Schnitt 2,0 oder besser"
+   ],
+   "skills": [
+    "Interesse an wirtschaftlichen Zusammenhängen",
+    "Engagement und Eigeninitiative",
+    "Flexibel und offen für Veränderung",
+    "Kommunikations- und teamfähig",
+    "Hohe Leistungsbereitschaft, belastbar"
+   ],
+   "how": "Über die Anzeige.",
+   "u": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1207674435-S",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "dbank",
+   "t": "BWL Bank (B.A.)",
+   "o": "Deutsche Bank",
+   "ort": "Berlin",
+   "start": "01.09.2027",
+   "pay": "1.470 € / 1.550 € / 1.640 € (1.–3. Jahr), 13,5 Gehälter",
+   "opent": "läuft, Startdatum nicht genannt",
+   "dlt": "nicht genannt",
+   "req": [
+    "Abitur oder Fachabitur"
+   ],
+   "skills": [
+    "Neugier, Offenheit, strategisches Denken",
+    "Eigeninitiative",
+    "Kommunikativ und sprachlich stark",
+    "Hohe Lern- und Leistungsbereitschaft",
+    "Finanzwirtschaftliches Verständnis",
+    "Spaß am Umgang mit Menschen"
+   ],
+   "how": "Über die Anzeige.",
+   "u": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10000-1208358774-S",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "weber",
+   "t": "BWL Bank (B.A.)",
+   "o": "Weberbank",
+   "ort": "Berlin-Schmargendorf, Theorie an der HWR Berlin",
+   "start": "01.10.2027",
+   "pay": "nicht genannt",
+   "opent": "läuft, Startdatum nicht genannt",
+   "dlt": "nicht genannt",
+   "req": [
+    "Gute bis sehr gute Hochschul- oder Fachhochschulreife",
+    "Gute Englisch- und PC-Kenntnisse"
+   ],
+   "skills": [
+    "Kommunikativ und kontaktfreudig",
+    "Zuverlässig und gut organisiert",
+    "Teamfähig, flexibel, lernbereit"
+   ],
+   "how": "Online über das Bewerbungssystem.",
+   "u": "https://weberbank.helixjobs.com/_/jobad?prj=100268P18",
+   "checked": "2026-12-23"
+  }
+ ],
+ "zu": [
+  {
+   "id": "bvb",
+   "o": "Berliner Volksbank – BWL Bank",
+   "why": "Für 2027 sind laut AUBI-plus alle Plätze vergeben.",
+   "u": "https://www.aubi-plus.de/duales-studium/berliner-volksbank-eg-bwl-bank-berlin-57674/"
+  },
+  {
+   "id": "bzst",
+   "o": "Bundeszentralamt für Steuern",
+   "why": "Die Anzeige beim Bund ist als abgelaufen oder besetzt gekennzeichnet."
+  },
+  {
+   "id": "barnim",
+   "o": "Sparkasse Barnim – BWL Bank",
+   "why": "Die Anzeige ist gelöscht."
+  },
+  {
+   "id": "kfw",
+   "o": "KfW Berlin – BWL Bank",
+   "why": "Die Anzeige ist gelöscht."
+  },
+  {
+   "id": "deloitte",
+   "o": "Deloitte – BWL Bank",
+   "why": "Die Berliner Anzeige ist gelöscht. Die Karriereseite zeigt nur Stuttgart und meldet alle Plätze als vergeben.",
+   "u": "https://job.deloitte.com/job-duales-studium-bwlbank-ba-2027-_50235"
+  },
+  {
+   "id": "aldi",
+   "o": "ALDI Nord – Business Administration",
+   "why": "Es gibt nur eine allgemeine Infoseite ohne Frist. Eine offene Anzeige für Berlin oder Brandenburg war nicht zu bestätigen.",
+   "u": "https://www.aldi-nord.de/karriere/ausbildung/bachelor-business-administration.html"
+  },
+  {
+   "id": "ilb",
+   "o": "ILB Potsdam – BWL Bank",
+   "why": "Der Start der Bewerbung für 2027 war für November 2026 angekündigt, eine Anzeige war noch nicht zu finden.",
+   "u": "https://www.ilb-karriere.de/studium-and-praktikum/duales-studium-bwlbank.html"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "maerker-bw",
+   "t": "Zeitung „Märker“ austragen",
+   "o": "Märkische Pressevertriebs GmbH",
+   "ort": "Birkenwerder",
+   "cat": "fahren",
+   "pay": "9,27–13,90 €/Std.",
+   "zeit": "Samstag, frei einteilbar bis 18 Uhr",
+   "req": [
+    "Mindestens 14 Jahre alt",
+    "Wohnt im Zustellgebiet",
+    "Deutsch mindestens B1"
+   ],
+   "skills": [
+    "Motiviert und zuverlässig",
+    "Wetterfest",
+    "Fahrrad von Vorteil"
+   ],
+   "how": "Online auf fruehaufsteher.de oder kostenlos unter 0800 5345678.",
+   "u": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1001595143-S",
+   "checked": "2026-12-23",
+   "opent": "ab sofort",
+   "dlt": "nicht genannt"
+  },
+  {
+   "id": "maerker-bf",
+   "t": "Zeitung „Märker“ austragen",
+   "o": "Märkische Pressevertriebs GmbH",
+   "ort": "Hohen Neuendorf, OT Bergfelde",
+   "cat": "fahren",
+   "pay": "9,27–13,90 €/Std.",
+   "zeit": "Samstag, frei einteilbar bis 18 Uhr",
+   "req": [
+    "Mindestens 14 Jahre alt",
+    "Wohnt im Zustellgebiet",
+    "Deutsch mindestens B1"
+   ],
+   "skills": [
+    "Motiviert und zuverlässig",
+    "Wetterfest",
+    "Fahrrad von Vorteil"
+   ],
+   "how": "Online auf fruehaufsteher.de oder kostenlos unter 0800 5345678.",
+   "u": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003872753-S",
+   "checked": "2026-12-23",
+   "opent": "ab sofort",
+   "dlt": "nicht genannt"
+  },
+  {
+   "id": "maerker-gl",
+   "t": "Zeitung „Märker“ austragen",
+   "o": "Märkische Pressevertriebs GmbH",
+   "ort": "Glienicke/Nordbahn",
+   "cat": "fahren",
+   "pay": "9,27–13,90 €/Std.",
+   "zeit": "Samstag, freie Zeiteinteilung",
+   "req": [
+    "Mindestens 14 Jahre alt",
+    "Wohnt im Zustellgebiet",
+    "Deutsch mindestens B1"
+   ],
+   "skills": [
+    "Motiviert und zuverlässig",
+    "Wetterfest",
+    "Fahrrad von Vorteil"
+   ],
+   "how": "Online auf fruehaufsteher.de oder kostenlos unter 0800 5345678.",
+   "u": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1002764103-S",
+   "checked": "2026-12-23",
+   "opent": "ab sofort",
+   "dlt": "nicht genannt"
+  },
+  {
+   "id": "zeitung-hn",
+   "t": "Tageszeitung austragen",
+   "o": "Märkische Pressevertriebs GmbH",
+   "ort": "Hohen Neuendorf",
+   "cat": "fahren",
+   "pay": "13,90 €/Std.",
+   "zeit": "Mo–Sa, frühe Morgenstunden",
+   "req": [
+    "Mindestens 18 Jahre alt",
+    "Wohnt im Zustellgebiet",
+    "Deutsch mindestens B1"
+   ],
+   "skills": [
+    "Motiviert und zuverlässig",
+    "Wetterfest",
+    "Fahrrad von Vorteil"
+   ],
+   "how": "Online auf fruehaufsteher.de oder kostenlos unter 0800 5345678.",
+   "u": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003606448-S",
+   "checked": "2026-12-23",
+   "opent": "ab sofort",
+   "dlt": "nicht genannt"
+  },
+  {
+   "id": "dm-or",
+   "t": "Waren einräumen (6 Std./Woche)",
+   "o": "dm-drogerie markt",
+   "ort": "Oranienburg, Berliner Straße 115",
+   "cat": "handel",
+   "pay": "ab 15 €/Std.",
+   "zeit": "Mo, Mi, Fr zwischen 6 und 8 Uhr",
+   "opent": "läuft, Arbeitsbeginn ab 28.12.2026",
+   "req": [
+    "Mindestalter nicht genannt",
+    "Deutsch und Umgang mit dem Smartphone"
+   ],
+   "skills": [
+    "Ordnungsliebe",
+    "Teamgeist und Motivation",
+    "Zuverlässig und flexibel",
+    "Belastbar"
+   ],
+   "how": "Über die Anzeige.",
+   "u": "https://www.arbeitsagentur.de/jobsuche/jobdetail/12787-274020181226-S",
+   "checked": "2026-12-23",
+   "dlt": "nicht genannt"
+  },
+  {
+   "id": "kik-or",
+   "t": "Minijob im Verkauf",
+   "o": "KiK",
+   "ort": "Oranienburg, Berliner Straße 119–125",
+   "cat": "handel",
+   "pay": "nicht genannt",
+   "zeit": "nicht genannt",
+   "req": [
+    "Mindestalter nicht genannt"
+   ],
+   "skills": [
+    "Spaß am Verkauf und an Kunden",
+    "Einsatzbereit und flexibel",
+    "Teamfähig und hilfsbereit"
+   ],
+   "how": "Über die Anzeige.",
+   "u": "https://www.arbeitsagentur.de/jobsuche/jobdetail/10001-1003934345-S",
+   "checked": "2026-12-23",
+   "opent": "ab sofort",
+   "dlt": "nicht genannt"
+  },
+  {
+   "id": "ferrero-hd",
+   "t": "Regale einräumen für Ferrero",
+   "o": "TMS Trademarketing Service",
+   "ort": "Hennigsdorf",
+   "cat": "handel",
+   "pay": "nicht genannt",
+   "zeit": "Dienstag und Freitag, kein Wochenende",
+   "req": [
+    "Mindestalter nicht genannt",
+    "Smartphone mit Internet",
+    "Gutes Deutsch",
+    "Keine Vorkenntnisse nötig"
+   ],
+   "skills": [
+    "Zuverlässig",
+    "Körperlich belastbar",
+    "Freundliches Auftreten"
+   ],
+   "how": "Online über die Anzeige.",
+   "u": "https://www.arbeitsagentur.de/jobsuche/jobdetail/16287-tmstr721052_12-S",
+   "checked": "2026-12-23",
+   "opent": "ab sofort",
+   "dlt": "nicht genannt"
+  },
+  {
+   "id": "netto-hd",
+   "t": "Aushilfe (9 Std./Woche)",
+   "o": "Netto ApS & Co. KG",
+   "ort": "Hennigsdorf",
+   "cat": "handel",
+   "pay": "13,90 €/Std.",
+   "zeit": "Vormittag, Nachmittag oder Abend",
+   "req": [
+    "Voraussetzungen stehen nur in der verlinkten Anzeige, Quereinstieg möglich"
+   ],
+   "skills": [],
+   "how": "Über die Anzeige.",
+   "u": "https://www.arbeitsagentur.de/jobsuche/jobdetail/12951-04a7d58f-d9dc-443c--S",
+   "checked": "2026-12-23",
+   "opent": "ab sofort",
+   "dlt": "nicht genannt"
+  }
+ ]
+}

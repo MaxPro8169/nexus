@@ -1,6 +1,6 @@
 // Ziele & Plan, Bewerbungen, Chancen, Nachrichten
 import { useEffect, useState } from 'react';
-import { useData, agenda, games, STAGES, studies, jobs, portals, news, wdOf } from '../lib/data';
+import { useData, agenda, games, STAGES, studies, jobs, closed, chancenStand, portals, news, wdOf } from '../lib/data';
 import { put, patchSettings, setRef } from '../lib/db';
 import { ask, go, openDialog } from '../lib/nav';
 import { feeds } from '../lib/push';
@@ -8,7 +8,7 @@ import { today, addDays, fmtD, MON, WD, pD, dUntil, rel, pad, uid, cls } from '.
 import { Card, Empty, Icon, Ext, Ring, Chips, Check, toast } from '../components/ui';
 import { TaskLi } from '../components/items';
 import { createNote, findByTitle } from '../vault/ops';
-import type { App, NewsItem } from '../lib/types';
+import type { App, Job, NewsItem, Study } from '../lib/types';
 
 /* ---------- Ziele & Plan ---------- */
 export function Ziele() {
@@ -111,34 +111,49 @@ export function Bewerbungen() {
 }
 
 /* ---------- Chancen ---------- */
+const later = (s?: string) => !!s && dUntil(s) > 0;
+const gone = (s?: string) => !!s && dUntil(s) < 0;
+const Points = ({ t, l }: { t: string; l?: string[] }) => l?.length ? <><h4 className="sub">{t}</h4><ul className="pts">{l.map(x => <li key={x}>{x}</li>)}</ul></> : null;
+const Save = ({ x, type }: { x: Study | Job; type: 'dual' | 'minijob' }) => {
+  const app = useData().app.find(a => a.src === x.id);
+  const dl = 'dl' in x && !x.soft ? x.dl || '' : '';
+  if (!app) return <button className="btn sm pri" onClick={() => { put({ id: uid('a'), k: 'app', src: x.id, company: x.o, role: x.t, type, stage: 'merk', deadline: dl, link: x.u, notes: '' } as App); toast('Auf die Merkliste gesetzt'); }}>Merken</button>;
+  if (dl && app.deadline !== dl) return <button className="btn sm" onClick={() => { put({ ...app, deadline: dl, link: x.u }); toast('Frist aktualisiert'); }}>Gemerkt · Frist auf {fmtD(dl)} setzen</button>;
+  return <span className="tag y">Gemerkt</span>;
+};
+
 export function Chancen() {
   const d = useData();
   const [tab, setTab] = useState<'studium' | 'jobs'>('studium');
-  const [sort, setSort] = useState<'fit' | 'frist'>('fit');
   const [jf, setJf] = useState('alle');
-  const saved = new Set(d.app.map(a => a.src));
+  const tabs = <><div className="row mb"><Chips value={tab} onChange={setTab} opts={[['studium', 'Duales Studium'], ['jobs', 'Minijobs']]} /></div>
+    <p className="small mut">An den Originalanzeigen geprüft am {fmtD(chancenStand)}. „Nicht genannt“ heißt: Es steht nicht in der Anzeige.</p></>;
   if (tab === 'jobs') {
-    const L = jobs(d).filter(j => jf === 'alle' || j.cat === jf);
-    return <div>
-      <div className="row mb"><Chips value={tab} onChange={setTab} opts={[['studium', 'Duales Studium'], ['jobs', 'Minijobs']]} /></div>
-      <div className="chips mb">{[['alle', 'Alle'], ['handel', 'Einzelhandel'], ['gastro', 'Gastro'], ['fahren', 'Fahren'], ['buero', 'Büro & Nachhilfe']].map(([k, l]) => <button key={k} className={cls('chip', jf === k && 'on')} onClick={() => setJf(k)}>{l}</button>)}</div>
-      <div className="grid3">{L.map(j => <section key={j.id} className="card"><div className="row nowrap top"><div className="fl1"><h3 className="m0">{j.t}</h3><span className="mut">{j.o}</span></div><span className="tag r">{j.km}</span></div><p className="small">{j.note}</p><p className="small dim m0 mb">{j.ort}</p>
-        <div className="row">{saved.has(j.id) ? <span className="tag y">Gemerkt</span> : <button className="btn sm pri" onClick={() => { put({ id: uid('a'), k: 'app', src: j.id, company: j.o, role: j.t, type: 'minijob', stage: 'merk', deadline: '', link: j.u || '', notes: '' } as App); toast('Auf die Merkliste gesetzt'); }}>Merken</button>}<Ext u={j.u}>Anzeige</Ext></div></section>)}
-        {!L.length && <Empty>Noch keine Jobs gespeichert.</Empty>}</div>
+    const L = jobs.filter(j => jf === 'alle' || j.cat === jf);
+    return <div>{tabs}
+      <div className="chips mb">{[['alle', 'Alle'], ['handel', 'Einzelhandel'], ['fahren', 'Austragen']].map(([k, l]) => <button key={k} className={cls('chip', jf === k && 'on')} onClick={() => setJf(k)}>{l}</button>)}</div>
+      <div className="grid3">{L.map(j => <section key={j.id} className="card"><h3 className="m0">{j.t}</h3><span className="mut">{j.o}</span>
+        <dl className="facts"><dt>Ort</dt><dd>{j.ort}</dd><dt>Lohn</dt><dd>{j.pay}</dd><dt>Zeiten</dt><dd>{j.zeit}</dd><dt>Bewerben ab</dt><dd>{j.opent}</dd><dt>Bewerben bis</dt><dd>{j.dlt}</dd></dl>
+        <Points t="Voraussetzungen" l={j.req} /><Points t="Das solltest du mitbringen" l={j.skills} />
+        <p className="small mut">{j.how}</p>
+        <div className="row"><Save x={j} type="minijob" /><Ext u={j.u}>Anzeige</Ext></div></section>)}</div>
       {portals(d).length > 0 && <Card title="Selbst suchen" className="mt16"><div className="row">{portals(d).map(([n, u]) => <Ext key={u} u={u}>{n}</Ext>)}</div></Card>}
-      <button className="btn sm mt" onClick={() => ask('Such im Web nach aktuellen Minijob-Angeboten in meiner Nähe, die neben der Schule passen, und zeig mir die 5 besten mit Link.')}><Icon n="spark" s={15} /> Jarvis sucht neue Minijobs</button>
     </div>;
   }
-  const L = [...studies(d)].sort((a, b) => (sort === 'frist' ? ((a.dl || '9') + a.start).localeCompare((b.dl || '9') + b.start) : (b.fit || 0) - (a.fit || 0)));
-  return <div>
-    <div className="row mb"><Chips value={tab} onChange={setTab} opts={[['studium', 'Duales Studium'], ['jobs', 'Minijobs']]} /><span className="sp1" /><label className="f row nowrap">Sortieren <select value={sort} onChange={e => setSort(e.target.value as 'fit' | 'frist')} className="auto"><option value="fit">Passung</option><option value="frist">Frist</option></select></label></div>
+  const L = studies.filter(s => !gone(s.dl)).sort((a, b) => (a.dl || '9').localeCompare(b.dl || '9'));
+  const soon = L.filter(s => s.dl && dUntil(s.dl) <= 14);
+  const out = [...studies.filter(s => gone(s.dl)).map(s => ({ id: s.id, o: s.o + ' – ' + s.t, why: 'Die Frist endete am ' + fmtD(s.dl!) + '.', u: s.u })), ...closed];
+  return <div>{tabs}
+    {soon.length > 0 && <div className="banner"><b>{soon.length === 1 ? 'Eine Frist endet' : soon.length + ' Fristen enden'} in den nächsten 14 Tagen:</b> <span>{soon.map(s => s.o).join(', ')}</span></div>}
     <div className="grid3">{L.map(s => <section key={s.id} className="card"><h3 className="m0">{s.t}</h3><span className="mut">{s.o}</span>
-      <div className="fit mt"><span>Passt</span><div className="bar"><i style={{ width: (s.fit || 0) + '%' }} /></div><span>{s.fit || 0}%</span></div>
-      <dl className="facts"><dt>Ort</dt><dd>{s.ort}</dd><dt>Start</dt><dd>{s.start}</dd><dt>Geld</dt><dd>{s.pay}</dd><dt>Frist</dt><dd>{s.dl ? <span className={cls(dUntil(s.dl) <= 30 && 'gold')}>{fmtD(s.dl)} ({rel(dUntil(s.dl))})</span> : s.dlt}</dd></dl>
-      <p className="small m0 mb">{s.why}</p>
-      <div className="row">{saved.has(s.id) ? <span className="tag y">Gemerkt</span> : <button className="btn sm pri" onClick={() => { put({ id: uid('a'), k: 'app', src: s.id, company: s.o, role: s.t, type: 'dual', stage: 'merk', deadline: s.dl || '', link: s.u || '', notes: '' } as App); toast('Auf die Merkliste gesetzt'); }}>Merken</button>}<Ext u={s.u}>Infos</Ext></div>
-    </section>)}{!L.length && <Empty>Noch keine Studienangebote gespeichert.</Empty>}</div>
-    <button className="btn sm mt" onClick={() => ask('Such im Web nach weiteren dualen Studiengängen, die zu meinen gespeicherten Angeboten passen' + (d.settings.profile?.ort ? ' (in der Nähe von ' + d.settings.profile.ort + ')' : '') + ' und deren Bewerbungsfrist noch offen ist. Zeig mir die besten 5 mit Frist und Link.')}><Icon n="spark" s={15} /> Jarvis sucht weitere Angebote</button>
+      <dl className="facts"><dt>Bewerben ab</dt><dd>{s.open ? (s.soft ? 'üblich ab ' : later(s.open) ? 'ab ' : 'läuft seit ') + fmtD(s.open) : s.opent}</dd>
+        <dt>Bewerben bis</dt><dd>{s.dl ? <span className={cls(dUntil(s.dl) <= 30 && 'gold')}>{s.soft && 'üblich bis '}{fmtD(s.dl)} ({rel(dUntil(s.dl))})</span> : s.dlt}</dd>
+        <dt>Start</dt><dd>{s.start}</dd><dt>Ort</dt><dd>{s.ort}</dd><dt>Geld</dt><dd>{s.pay}</dd></dl>
+      <Points t="Voraussetzungen" l={s.req} /><Points t="Das solltest du mitbringen" l={s.skills} />
+      <details className="more"><summary>Bewerbung und Auswahl</summary><p className="small">{s.how}</p>{s.sel && <><h4 className="sub">Auswahlverfahren</h4><p className="small">{s.sel}</p></>}<Points t="Unterlagen" l={s.docs} /></details>
+      <div className="row mt"><Save x={s} type="dual" /><Ext u={s.u}>Zur Bewerbung</Ext>{s.src && <Ext u={s.src}>Quelle</Ext>}</div>
+    </section>)}</div>
+    <Card title="Zurzeit nicht offen" className="mt16">{out.map(c => <div key={c.id} className="li"><div className="t">{c.o}<small>{c.why}</small></div>{c.u && <Ext u={c.u}>Seite</Ext>}</div>)}</Card>
   </div>;
 }
 

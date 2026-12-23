@@ -48,7 +48,9 @@ export type HbTable = { team?: string; rows: (string | number)[][] };
 /** at = Datum der letzten Aktualisierung, atH = Uhrzeit; g = Link zur nuLiga-Staffelseite (falls u z. B. nur die Vereinsseite ist) */
 export interface Handball { at?: string; atH?: string; teams?: { id: string; n: string; l?: string; u?: string; g?: string }[]; games?: Game[]; table?: HbTable; tables?: HbTable[]; results?: { team?: string; d: string; home: string; away: string; r: string }[]; err?: string[] }
 export interface AbiSubject { id: string; n: string; k: string; d: string; min?: number; src?: string; topics: [string, string][]; note?: string }
-export interface Study { id: string; t: string; o: string; ort: string; start: string; pay: string; dl?: string; dlt?: string; fit?: number; tags?: string[]; why: string; u?: string }
-export interface Job { id: string; t: string; o: string; ort: string; km: string; cat: string; note: string; u?: string }
+/** Studienangebot aus der Originalanzeige (src/data/chancen.json). open/dl = Datum, opent/dlt = Text, wenn kein Datum genannt ist. soft = üblicher, noch nicht bestätigter Zeitraum. */
+export interface Study { id: string; t: string; o: string; ort: string; start: string; pay: string; open?: string; opent?: string; dl?: string; dlt?: string; soft?: boolean; req: string[]; skills: string[]; sel?: string; docs?: string[]; how: string; u: string; src?: string; checked: string }
+export interface Job { id: string; t: string; o: string; ort: string; cat: string; pay: string; zeit: string; opent: string; dlt: string; req: string[]; skills: string[]; how: string; u: string; checked: string }
+export interface Closed { id: string; o: string; why: string; u?: string }
 export interface NewsItem { t: string; u?: string; s?: string; sum?: string; c?: string; at?: string }
 export interface AgendaEntry { h: string; end?: string; t: string; p?: string; src: 'local' | 'ics' | 'train' | 'game' | 'dl' | 'bday' | 'rem' | 'school'; id?: string; coach?: boolean; d?: string }

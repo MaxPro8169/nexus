@@ -168,6 +168,8 @@ select.auto, input.auto { width: auto; } select.sm { padding: 5px 28px 5px 9px; 
 .bar { height: 6px; border-radius: 3px; background: var(--bg4); overflow: hidden; flex: 1; } .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff3b2f, #ff7a52); border-radius: 3px; transition: width .4s; }
 .fit { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--mut); }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13.5px; margin: 12px 0; } .facts dt { color: var(--dim); } .facts dd { margin: 0; color: var(--ink2); }
+.pts { margin: 0 0 12px; padding-left: 18px; font-size: 13.5px; color: var(--ink2); } .pts li { margin: 3px 0; }
+.more summary { cursor: pointer; padding: 10px 0; font-size: 13.5px; font-weight: 600; list-style: none; } .more summary::-webkit-details-marker { display: none; } .more summary::after { content: ' ▾'; color: var(--acc2); } .more[open] summary::after { content: ' ▴'; }
 .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .out { white-space: pre-wrap; background: rgba(0, 0, 0, .25); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font: 13.5px/1.6 var(--sans); max-height: 420px; overflow: auto; }
 .gap10 { gap: 10px; }

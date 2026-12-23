@@ -1,6 +1,7 @@
 // Alle Daten an einem Ort + Tagesübersicht aus allen Quellen (wie im alten Nexus).
 import { createContext, useContext } from 'react';
-import type { Item, Task, Rem, Ev, Bday, Note, App, Goal, Deadline, Training, Settings, Ref, Milestone, DrillPlan, Handball, AgendaEntry, Timetable, TTCell, AbiSubject, Study, Job, NewsItem, Chat, Meal, Sleep, Workout, Product } from './types';
+import type { Item, Task, Rem, Ev, Bday, Note, App, Goal, Deadline, Training, Settings, Ref, Milestone, DrillPlan, Handball, AgendaEntry, Timetable, TTCell, AbiSubject, Study, Job, Closed, NewsItem, Chat, Meal, Sleep, Workout, Product } from './types';
+import chancen from '../data/chancen.json';
 import { addDays, dkey, dUntil, pD, today } from './util';
 
 export interface Data {
@@ -33,8 +34,9 @@ export const useData = () => useContext(DataCtx);
 /* ---------- abgeleitete Daten ---------- */
 export const handball = (d: Data) => (d.ref.handball as Handball) || {};
 export const abi = (d: Data) => (d.ref.abi as AbiSubject[]) || [];
-export const studies = (d: Data) => (d.ref.studies as Study[]) || [];
-export const jobs = (d: Data) => (d.ref.jobs as Job[]) || [];
+// Öffentliche Fakten aus den Originalanzeigen, siehe docs/quellen/chancen.md
+const CH = chancen as { stand: string; studien: Study[]; zu: Closed[]; jobs: Job[] };
+export const chancenStand = CH.stand, studies = CH.studien, closed = CH.zu, jobs = CH.jobs;
 export const portals = (d: Data) => (d.ref.portals as [string, string][]) || [];
 export const news = (d: Data) => (d.ref.news as { at?: string; items: NewsItem[] }) || { items: [] };
 export const wdOf = (s: string) => { const w = pD(s).getDay(); return w === 0 ? 7 : w; };

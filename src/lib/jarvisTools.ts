@@ -1,6 +1,6 @@
 // Werkzeuge, die Jarvis in der App ausführt (Daten bleiben auf deinen Geräten / in deiner Datenbank)
 import { db, put, del, getSettings } from './db';
-import { group, agenda, tasksDue, deadlines, schoolDay, tt, ttWeek, ttCells, abi, handball, games, studies, jobs, news, bdays, STAGES, type Data } from './data';
+import { group, agenda, tasksDue, deadlines, schoolDay, tt, ttWeek, ttCells, abi, handball, games, studies, jobs, closed, chancenStand, news, bdays, STAGES, type Data } from './data';
 import type { Task, Rem, Ev, Note } from './types';
 import { uid, today, addDays, WD, pD, fmtD } from './util';
 import { buildIndex, snippet } from '../vault/vaultIndex';
@@ -132,8 +132,8 @@ export async function runTool(name: string, x: In): Promise<unknown> {
     case 'get_career': {
       const w = oneOf(x.what, ['bewerbungen', 'studium', 'jobs', 'ziele'] as const, 'what');
       if (w === 'bewerbungen') return d.app.map(a => ({ firma: a.company, stelle: a.role, status: STAGES.find(s => s[0] === a.stage)?.[1], frist: a.deadline, art: a.type }));
-      if (w === 'studium') return studies(d).map(s => ({ titel: s.t, anbieter: s.o, ort: s.ort, start: s.start, gehalt: s.pay, frist: s.dl, passung: s.fit, warum: s.why }));
-      if (w === 'jobs') return jobs(d).map(j => ({ titel: j.t, firma: j.o, ort: j.ort, entfernung: j.km, info: j.note }));
+      if (w === 'studium') return { geprueft_am: chancenStand, angebote: studies.map(s => ({ titel: s.t, anbieter: s.o, ort: s.ort, start: s.start, gehalt: s.pay, bewerbung_ab: s.open || s.opent, bewerbungsschluss: s.dl || s.dlt, frist_nur_ueblich: !!s.soft, voraussetzungen: s.req, eigenschaften: s.skills, auswahl: s.sel, unterlagen: s.docs, bewerbung: s.how, link: s.u })), nicht_offen: closed.map(c => c.o + ': ' + c.why) };
+      if (w === 'jobs') return { geprueft_am: chancenStand, jobs: jobs.map(j => ({ titel: j.t, firma: j.o, ort: j.ort, lohn: j.pay, zeiten: j.zeit, voraussetzungen: j.req, eigenschaften: j.skills, bewerbung: j.how, link: j.u })) };
       return d.goal.map(g => ({ ziel: g.title, bereich: g.area, bis: g.date, schritte: (g.krs || []).map(k => (k.d ? '✓ ' : '○ ') + k.t) }));
     }
     case 'get_news': {
