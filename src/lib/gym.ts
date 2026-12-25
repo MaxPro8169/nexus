@@ -64,10 +64,11 @@ export function searchEx(db: GymDB, q: string, f: { group?: string; eq?: string;
 
 /** geschätztes 1-Wiederholungs-Maximum nach Epley (nur bis ca. 12 Wdh. sinnvoll) */
 export const e1rm = (kg: number, reps: number) => reps <= 1 ? kg : kg * (1 + Math.min(reps, 12) / 30);
+export const MAX_SETS = 99;
 export const done = (s: SetLog) => !!s.done && (s.reps ?? 0) > 0;
 export const volume = (w: Workout) => w.ex.reduce((a, e) => a + e.sets.filter(done).reduce((b, s) => b + (s.kg || 0) * (s.reps || 0), 0), 0);
 export const setsDone = (w: Workout) => w.ex.reduce((a, e) => a + e.sets.filter(done).length, 0);
-export const fmtKg = (n: number) => (Math.round(n * 10) / 10).toLocaleString('de-DE');
+export const fmtKg = (n: number) => (Math.round(n * 100) / 100).toLocaleString('de-DE');
 export const fmtSet = (s: SetLog) => s.kg ? `${fmtKg(s.kg)} kg × ${s.reps ?? '–'}` : `${s.reps ?? '–'} Wdh.`;
 
 /** Letzte Einheit mit dieser Übung (vor dem Workout `skip`) */
@@ -114,13 +115,12 @@ export function restSec(r?: string): number {
   const v = Math.max(...nums);
   return /min/i.test(r) ? Math.round(v * 60) : Math.round(v);
 }
-/** Neues Workout aus einem Plantag, Gewichte vom letzten Mal vorgeschlagen */
-export function fromDay(db: GymDB | null, ws: Workout[], plan: GymPlan, i: number, id: string, date: string): Workout {
+/** Neues Workout aus einem Plantag. Gewicht nur, wenn es im Plan selbst eingetragen wurde. */
+export function fromDay(db: GymDB | null, plan: GymPlan, i: number, id: string, date: string): Workout {
   const day = plan.days[i];
   const ex: WoEx[] = day.ex.map(p => {
-    const last = lastFor(ws, p.id);
-    const n = Math.max(1, Math.min(10, p.sets || 3));
-    const sets: SetLog[] = Array.from({ length: n }, (_, j) => ({ kg: last?.sets[Math.min(j, last.sets.length - 1)]?.kg ?? null, reps: null, done: false }));
+    const n = Math.max(1, Math.min(MAX_SETS, p.sets || 3));
+    const sets: SetLog[] = Array.from({ length: n }, () => ({ kg: p.kg ?? null, reps: null, done: false }));
     return { ex: p.id, n: db?.byId.get(p.id)?.de || p.id, sets, target: `${n} × ${p.reps}`, ...(p.rest ? { note: p.rest } : {}) };
   });
   return { id, k: 'workout', date, name: day.name, day: i, ex, start: Date.now() };

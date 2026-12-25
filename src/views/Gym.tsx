@@ -6,12 +6,14 @@ import { today, addDays, fmtShort, uid, cls, pD } from '../lib/util';
 import { useRoute, go } from '../lib/nav';
 import {
   loadGym, searchEx, imgUrl, MUSCLE, EQ, LVL, CAT, MGROUPS, bestFor, lastFor, isPR, volume, setsDone, fmtKg, fmtSet, setsPerMuscle,
-  restSec, fromDay, nextDay, done as isDone, type GymDB, type Exercise, type Split,
+  restSec, MAX_SETS, fromDay, nextDay, done as isDone, type GymDB, type Exercise, type Split,
 } from '../lib/gym';
-import { Card, Empty, Icon, toast, Modal } from '../components/ui';
+import { Card, Empty, Icon, NumIn, toast, Modal } from '../components/ui';
 import { Bars, Stat } from '../components/viz';
 import type { Workout, WoEx, SetLog, GymPlan } from '../lib/types';
 
+/** Geräte, bei denen ein Satz ohne Gewicht nicht zählt */
+const WEIGHTED = ['langhantel', 'kurzhantel', 'kabelzug', 'maschine', 'kettlebell', 'sz-stange'];
 type Tab = 'training' | 'plan' | 'uebungen' | 'verlauf';
 const TABS: [Tab, string][] = [['training', 'Training'], ['plan', 'Plan'], ['uebungen', 'Übungen'], ['verlauf', 'Verlauf']];
 const exName = (db: GymDB | null, id: string, fb?: string) => db?.byId.get(id)?.de || fb || id;
@@ -43,7 +45,7 @@ function Training({ db, onInfo }: { db: GymDB | null; onInfo: (id: string) => vo
   const nd = nextDay(d.workout, plan);
   const start = async (i: number | null) => {
     const id = uid('wo');
-    const w: Workout = i == null || !plan ? { id, k: 'workout', date: today(), name: 'Freies Training', ex: [], start: Date.now() } : fromDay(db, d.workout, plan, i, id, today());
+    const w: Workout = i == null || !plan ? { id, k: 'workout', date: today(), name: 'Freies Training', ex: [], start: Date.now() } : fromDay(db, plan, i, id, today());
     await put(w);
   };
   if (active) return <ActiveWorkout key={active.id} db={db} w={active} onInfo={onInfo} />;
@@ -94,6 +96,7 @@ function ActiveWorkout({ db, w, onInfo }: { db: GymDB | null; w: Workout; onInfo
   const toggle = (i: number, j: number) => {
     const s = latest.current.ex[i].sets[j];
     if (!s.done && !(s.reps! > 0)) { toast('Trag erst die Wiederholungen ein'); return; }
+    if (!s.done && s.kg == null && WEIGHTED.includes(db?.byId.get(latest.current.ex[i].ex)?.eq || '')) { toast('Trag erst dein Gewicht ein'); return; }
     setSet(i, j, { done: !s.done }, true);
     if (!s.done) { const sec = restSec(planDay?.ex.find(p => p.id === cur.ex[i].ex)?.rest || cur.ex[i].note); setRest({ end: Date.now() + sec * 1000, total: sec }); }
   };
@@ -106,7 +109,7 @@ function ActiveWorkout({ db, w, onInfo }: { db: GymDB | null; w: Workout; onInfo
     toast(`Stark! ${n} Sätze · ${fmtKg(volume(cur))} kg bewegt`);
   };
   const cancel = async () => { if (confirm('Training verwerfen? Die Eingaben gehen verloren.')) { clearTimeout(t.current); pending.current = false; await del(cur.id); } };
-  const addEx = (x: Exercise) => { const last = lastFor(d.workout, x.id); { const c = latest.current; save({ ...c, ex: [...c.ex, { ex: x.id, n: x.de, sets: Array.from({ length: 3 }, (_, j) => ({ kg: last?.sets[Math.min(j, last.sets.length - 1)]?.kg ?? null, reps: null, done: false })), target: '3 × 8–12' }] }, true); } setAdding(false); };
+  const addEx = (x: Exercise) => { { const c = latest.current; save({ ...c, ex: [...c.ex, { ex: x.id, n: x.de, sets: Array.from({ length: 3 }, () => ({ kg: null, reps: null, done: false })), target: '3 × 8–12' }] }, true); } setAdding(false); };
   const mins = Math.max(0, Math.round((Date.now() - (cur.start || Date.now())) / 60000));
   const doneN = setsDone(cur), allN = cur.ex.reduce((a, e) => a + e.sets.length, 0);
 
@@ -155,8 +158,8 @@ function ExLog({ db, w, e, i, onInfo, setSet, toggle, add, removeSet, remove, mo
       <div className="gym-set hd"><span>Satz</span><span>{bw ? 'Zusatz kg' : 'kg'}</span><span>Wdh.</span><span /></div>
       {e.sets.map((s, j) => { const pr = isPR(d.workout, w, e.ex, s) && best.rm > 0; return <div key={j} className={cls('gym-set', s.done && 'ok')}>
         <span className="gym-sn">{j + 1}{pr && <em title="Neuer Rekord">PR</em>}</span>
-        <input type="number" inputMode="decimal" step="0.5" min={0} value={s.kg ?? ''} placeholder={last?.sets[j]?.kg != null ? fmtKg(last.sets[j].kg!) : '–'} onChange={ev => setSet(i, j, { kg: ev.target.value === '' ? null : +ev.target.value.replace(',', '.') })} aria-label={`Satz ${j + 1} Gewicht`} />
-        <input type="number" inputMode="numeric" min={0} value={s.reps ?? ''} placeholder={last?.sets[j]?.reps != null ? String(last.sets[j].reps) : '–'} onChange={ev => setSet(i, j, { reps: ev.target.value === '' ? null : Math.round(+ev.target.value) })} aria-label={`Satz ${j + 1} Wiederholungen`} />
+        <NumIn dec value={s.kg} placeholder={last?.sets[j]?.kg != null ? fmtKg(last.sets[j].kg!) : '–'} onValue={kg => setSet(i, j, { kg })} onClear={() => setSet(i, j, { kg: null })} aria-label={`Satz ${j + 1} Gewicht`} />
+        <NumIn value={s.reps} placeholder={last?.sets[j]?.reps != null ? String(last.sets[j].reps) : '–'} onValue={reps => setSet(i, j, { reps })} onClear={() => setSet(i, j, { reps: null })} aria-label={`Satz ${j + 1} Wiederholungen`} />
         <span className="gym-set-a">
           <button className={cls('gym-ck', s.done && 'on')} onClick={() => toggle(i, j)} aria-label={s.done ? 'Satz offen' : 'Satz erledigt'} aria-pressed={!!s.done}><Icon n="check" s={16} /></button>
           <button className="ib xs gym-rm" onClick={() => removeSet(j)} aria-label="Satz löschen"><Icon n="x" s={12} /></button>
@@ -206,9 +209,9 @@ function Plan({ db, onInfo }: { db: GymDB | null; onInfo: (id: string) => void }
           <button className="ib xs" onClick={() => { if (confirm(`Tag „${day.name}“ löschen?`)) setPlan({ ...plan, days: plan.days.filter((_, j) => j !== i) }); }} aria-label="Tag löschen"><Icon n="trash" s={14} /></button></div>
         {day.ex.map((p, k) => { const x = db?.byId.get(p.id); return <div key={k} className="plan-ex">
           <button className="fl1 plan-exn" onClick={() => onInfo(p.id)}>{exName(db, p.id)}{p.note && <small>{p.note}</small>}</button>
-          <input className="plan-in" type="number" min={1} max={10} value={p.sets} onChange={e => upd(i, x2 => ({ ...x2, ex: x2.ex.map((q, m) => m === k ? { ...q, sets: Math.max(1, Math.min(10, +e.target.value || 1)) } : q) }))} aria-label="Sätze" />
-          <span className="dim">×</span>
-          <input className="plan-in w" title={p.reps} value={p.reps} onChange={e => upd(i, x2 => ({ ...x2, ex: x2.ex.map((q, m) => m === k ? { ...q, reps: e.target.value } : q) }))} aria-label="Wiederholungen" />
+          <span className="plan-nums"><label><NumIn className="plan-in" min={1} max={MAX_SETS} value={p.sets} onValue={sets => upd(i, x2 => ({ ...x2, ex: x2.ex.map((q, m) => m === k ? { ...q, sets } : q) }))} aria-label="Sätze" />Sätze</label>
+            <label><input className="plan-in w" title={p.reps} value={p.reps} onChange={e => upd(i, x2 => ({ ...x2, ex: x2.ex.map((q, m) => m === k ? { ...q, reps: e.target.value } : q) }))} aria-label="Wiederholungen" />Wdh.</label>
+            <label><NumIn dec className="plan-in kg" value={p.kg} placeholder="–" onValue={kg => upd(i, x2 => ({ ...x2, ex: x2.ex.map((q, m) => m === k ? { ...q, kg } : q) }))} onClear={() => upd(i, x2 => ({ ...x2, ex: x2.ex.map((q, m) => m === k ? { ...q, kg: undefined } : q) }))} aria-label="Gewicht in kg" />kg</label></span>
           <span className="gym-ex-a">
             <button className="ib xs" disabled={k === 0} onClick={() => upd(i, x2 => { const ex = [...x2.ex]; [ex[k - 1], ex[k]] = [ex[k], ex[k - 1]]; return { ...x2, ex }; })} aria-label="Nach oben"><Icon n="up" s={13} /></button>
             <button className="ib xs" onClick={() => upd(i, x2 => ({ ...x2, ex: x2.ex.filter((_, m) => m !== k) }))} aria-label={'Entfernen ' + (x?.de || '')}><Icon n="x" s={13} /></button>

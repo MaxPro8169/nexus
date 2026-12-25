@@ -32,7 +32,7 @@ export interface Sleep extends Base { k: 'sleep'; date: string; bed: string; wak
 export interface SetLog { kg?: number | null; reps?: number | null; done?: boolean }
 export interface WoEx { ex: string; n: string; sets: SetLog[]; target?: string; note?: string }
 export interface Workout extends Base { k: 'workout'; date: string; name: string; day?: number; ex: WoEx[]; done?: boolean; start?: number; end?: number; note?: string }
-export interface PlanEx { id: string; sets: number; reps: string; rest?: string; note?: string }
+export interface PlanEx { id: string; sets: number; reps: string; kg?: number; rest?: string; note?: string }
 export interface GymPlan { split?: string; days: { name: string; focus?: string[]; ex: PlanEx[] }[] }
 export interface Body { kg?: number; cm?: number; sex?: 'm' | 'w'; pal?: number; goal?: 'aufbau' | 'halten' | 'definition' }
 export interface FoodGoals { kcal?: number; p?: number; c?: number; f?: number }

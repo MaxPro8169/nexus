@@ -45,6 +45,20 @@ export function Icon({ n, s = 20, className }: { n: string; s?: number; classNam
 export function Card({ title, extra, className, children, id }: { title?: ReactNode; extra?: ReactNode; className?: string; children: ReactNode; id?: string }) {
   return <section className={cls('card', className)} id={id}>{title != null && <h3>{title}{extra != null && <span className="x">{extra}</span>}</h3>}{children}</section>;
 }
+/** Zahlenfeld zum freien Tippen: Beim Löschen springt nichts um, Komma und Punkt gehen beide. Ohne onClear bleibt beim Verlassen der alte Wert. */
+export function NumIn({ value, onValue, onClear, dec, min = 0, max = 9999, ...rest }: { value?: number | null; onValue: (n: number) => void; onClear?: () => void; dec?: boolean; min?: number; max?: number; className?: string; placeholder?: string; 'aria-label': string }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return <input {...rest} type="text" inputMode={dec ? 'decimal' : 'numeric'} autoComplete="off" value={draft ?? (value == null ? '' : String(value).replace('.', ','))}
+    onFocus={e => e.target.select()} onBlur={() => setDraft(null)}
+    onChange={e => {
+      const s = e.target.value.replace('.', ',');
+      if (!(dec ? /^\d*(,\d{0,2})?$/ : /^\d*$/).test(s)) return;
+      const n = Number(s.replace(',', '.'));
+      if (n > max) return;
+      setDraft(s);
+      if (!/\d/.test(s)) onClear?.(); else if (n >= min) onValue(n);
+    }} />;
+}
 export const Empty = ({ children }: { children: ReactNode }) => <p className="empty">{children}</p>;
 export const Ext = ({ u, children, pri }: { u?: string; children: ReactNode; pri?: boolean }) =>
   u && /^https:\/\//.test(u) ? <a className={cls('btn sm', pri && 'pri')} href={u} target="_blank" rel="noopener">{children} <Icon n="ext" s={14} /></a> : null;
