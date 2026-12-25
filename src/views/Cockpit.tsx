@@ -1,11 +1,11 @@
 // Cockpit: der Tag auf einen Blick
 import { useEffect, useState } from 'react';
-import { useData, agenda, upcoming, deadlines, bdays, schoolDay, games, news, tasksDue } from '../lib/data';
+import { useData, agenda, upcoming, deadlines, bdays, schoolDay, freeDay, games, news, tasksDue } from '../lib/data';
 import { put } from '../lib/db';
 import { ask, go, openDialog } from '../lib/nav';
 import { today, addDays, WD, MON, pad, greet, dUntil, rel, fmtD, pD, uid, cls } from '../lib/util';
 import { Card, Empty, Icon, toast } from '../components/ui';
-import { AgendaLi, TaskLi } from '../components/items';
+import { AgendaLi, FreeLi, TaskLi } from '../components/items';
 import { createNote, dailyNote } from '../vault/ops';
 import { QUICK_LINKS } from '../data/drills';
 import type { Task, Brief } from '../lib/types';
@@ -24,10 +24,13 @@ export function TodaySchool({ compact }: { compact?: boolean }) {
   const t = today(), now = new Date(), hm = pad(now.getHours()) + ':' + pad(now.getMinutes());
   let day = t, sd = schoolDay(d, t), label = 'Heute';
   if (!sd || sd.empty || (sd.last && sd.last.e < hm)) {
-    for (let i = 1; i < 7; i++) { const x = addDays(t, i), s = schoolDay(d, x); if (s && !s.empty) { day = x; sd = s; label = i === 1 ? 'Morgen' : WD[pD(x).getDay()]; break; } }
+    // bis nach den Sommerferien suchen
+    for (let i = 1; i < 60; i++) { const x = addDays(t, i), s = schoolDay(d, x); if (s && !s.empty) { day = x; sd = s; label = i === 1 ? 'Morgen' : WD[pD(x).getDay()] + (i < 7 ? '' : ', ' + fmtD(x)); break; } }
   }
+  const free = freeDay(t);
   if (!sd || sd.empty) return <Card title="Stundenplan" className="tt-card"><Empty>Noch kein Stundenplan. <a href="#/schule">Jetzt eintragen</a></Empty></Card>;
   return <Card title={<>{label} in der Schule {sd.w && <span className="pill xs">{sd.w}-Woche</span>}</>} extra={<a href="#/schule">Woche</a>} className="tt-card">
+    {free && <p className="small m0 mb8"><span className="tag g">Schulfrei</span> Heute: {free.n}{free.bis > t ? ' bis ' + fmtD(free.bis) : ''}. Das ist dein nächster Schultag:</p>}
     <div className={cls('tt-strip', compact && 'compact')}>
       {sd.list.map(l => { const nowOn = day === t && l.s <= hm && hm <= l.e; const past = day === t && l.e < hm;
         return <div key={l.p} className={cls('tt-l', nowOn && 'now', past && 'past')}><span className="time">{l.s}<small>{l.e}</small></span><b>{l.f}</b><small>{[l.r, l.l].filter(Boolean).join(' · ')}</small></div>; })}
@@ -44,7 +47,7 @@ export default function Cockpit() {
   const dl = deadlines(d, 5), bd = bdays(d).slice(0, 4), hb = games(d).slice(0, 3), nw = news(d).items.slice(0, 5);
   const [qt, setQt] = useState(''), [qn, setQn] = useState('');
   const countdowns = [...d.deadline].filter(x => x.d >= t).sort((a, b) => a.d.localeCompare(b.d)).slice(0, 3);
-  const tom = addDays(t, 1), agT = agenda(d, tom), sdT = schoolDay(d, tom), tasksT = tasksDue(d, tom);
+  const tom = addDays(t, 1), agT = agenda(d, tom), sdT = schoolDay(d, tom), freeT = freeDay(tom), tasksT = tasksDue(d, tom);
 
   return <div className="cockpit">
     <section className="card hero">
@@ -69,9 +72,10 @@ export default function Cockpit() {
       </Card> : null; })()}
       {evening && <Card title="Morgen" extra="Abendvorschau" className="s5">
         {sdT && !sdT.empty && <div className="li"><span className="time">{sdT.first.s}</span><div className="t"><b className="fw6">Schule bis {sdT.last.e}</b><small>{sdT.subjects.join(', ')}</small></div><span className="tag">{sdT.w ? sdT.w + '-Woche' : 'Schule'}</span></div>}
+        {freeT && <FreeLi f={freeT} />}
         {agT.map((a, i) => <AgendaLi key={i} a={a} />)}
         {tasksT.map(x => <TaskLi key={x.id} t={x} />)}
-        {!agT.length && !tasksT.length && !(sdT && !sdT.empty) && <Empty>Morgen ist noch nichts geplant.</Empty>}
+        {!agT.length && !tasksT.length && !freeT && !(sdT && !sdT.empty) && <Empty>Morgen ist noch nichts geplant.</Empty>}
       </Card>}
       <Card title="Heute" extra={ag.length + ' Termine · ' + tasks.length + ' Aufgaben'} className="s7">
         {ag.map((a, i) => <AgendaLi key={i} a={a} />)}

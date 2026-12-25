@@ -2,7 +2,7 @@
 // Nutzt dieselben Werkzeuge wie der KI-Jarvis (jarvisTools), damit alles gleich geprüft und gespeichert wird.
 import { runTool } from './jarvisTools';
 import { db } from './db';
-import { group, bdays, deadlines, games, abi } from './data';
+import { group, bdays, deadlines, games, abi, freeNext } from './data';
 import { today, addDays, pD, dkey, WD, fmtD, pad } from './util';
 import type { Task, Meal } from './types';
 import { put } from './db';
@@ -105,10 +105,11 @@ const VIEW_WORDS: [RegExp, string][] = [
 ];
 
 async function overview(from: string, days: number): Promise<string> {
-  const r = await runTool('get_overview', { from, days }) as { tage: { datum: string; schule: { von: string; bis: string; faecher: string[] } | null; termine: { zeit: string; bis?: string; was: string; ort?: string }[]; aufgaben_faellig: { title: string }[] }[]; ueberfaellig: { title: string }[]; naechste_fristen: { d: string; t: string }[] };
+  const r = await runTool('get_overview', { from, days }) as { tage: { datum: string; schule: { von: string; bis: string; faecher: string[] } | null; schulfrei?: string; termine: { zeit: string; bis?: string; was: string; ort?: string }[]; aufgaben_faellig: { title: string }[] }[]; ueberfaellig: { title: string }[]; naechste_fristen: { d: string; t: string }[] };
   const out: string[] = [];
   for (const t of r.tage) {
     const lines: string[] = [];
+    if (t.schulfrei) lines.push(`- 🏖️ **Schulfrei:** ${t.schulfrei}`);
     if (t.schule) lines.push(`- 🏫 **Schule** ${t.schule.von}–${t.schule.bis}: ${t.schule.faecher.join(', ')}`);
     for (const a of t.termine) lines.push(`- **${a.zeit}${a.bis ? '–' + a.bis : ''}** ${a.was}${a.ort ? ' · ' + a.ort : ''}`);
     for (const a of t.aufgaben_faellig) lines.push(`- ☐ ${a.title}`);
@@ -246,6 +247,12 @@ export async function localAnswer(q: string): Promise<LocalAnswer> {
     if ((m = s.match(/^(öffne|geh (zu|zum|zur|in)|zeig( mir)?|wechsel (zu|zum|zur))\s+(den |die |das |meine |meinen )?(.+)$/)) && !/stundenplan|aufgaben (für|von)|was/.test(s)) {
       const v = VIEW_WORDS.find(([re]) => re.test(m![6]));
       if (v) { await tool('open_view', { view: v[1] }); return { text: `Geöffnet: **${v[1] === 'system' ? 'Einstellungen' : cap(v[1])}**`, tools }; }
+    }
+
+    // Ferien und Feiertage
+    if (/ferien|feiertag|schulfrei/.test(s)) {
+      const l = freeNext(today()).filter(f => !/feiertag/.test(s) || /ferien|schulfrei/.test(s) || f.art === 'feiertag').slice(0, 6);
+      return { text: l.length ? '🏖️ **Nächste schulfreie Zeiten in Brandenburg**\n\n' + l.map(f => `- **${f.n}:** ${fmtD(f.von)}${f.bis > f.von ? ' bis ' + fmtD(f.bis) : ''}`).join('\n') : 'Es sind keine weiteren Ferien oder Feiertage hinterlegt.', tools };
     }
 
     // Stundenplan

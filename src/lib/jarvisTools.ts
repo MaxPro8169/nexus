@@ -1,6 +1,6 @@
 // Werkzeuge, die Jarvis in der App ausführt (Daten bleiben auf deinen Geräten / in deiner Datenbank)
 import { db, put, del, getSettings } from './db';
-import { group, agenda, tasksDue, deadlines, schoolDay, tt, ttWeek, ttCells, abi, handball, games, studies, jobs, closed, chancenStand, news, bdays, STAGES, type Data } from './data';
+import { group, agenda, tasksDue, deadlines, schoolDay, freeDay, freeNext, tt, ttWeek, ttCells, abi, handball, games, studies, jobs, closed, chancenStand, news, bdays, STAGES, type Data } from './data';
 import type { Task, Rem, Ev, Note } from './types';
 import { uid, today, addDays, WD, pD, fmtD } from './util';
 import { buildIndex, snippet } from '../vault/vaultIndex';
@@ -37,6 +37,7 @@ export async function runTool(name: string, x: In): Promise<unknown> {
         out.push({
           datum: day, wochentag: WD[pD(day).getDay()],
           schule: sd && !sd.empty ? { woche: sd.w, von: sd.first.s, bis: sd.last.e, faecher: sd.subjects } : null,
+          schulfrei: freeDay(day)?.n,
           termine: agenda(d, day).map(a => ({ zeit: a.h || 'ganztägig', bis: a.end || undefined, was: a.t, ort: a.p || undefined, art: a.src, id: a.id })),
           aufgaben_faellig: tasksDue(d, day).map(fmtTask),
         });
@@ -118,8 +119,9 @@ export async function runTool(name: string, x: In): Promise<unknown> {
         const w = ttWeek(T, day), cells = ttCells(T, w);
         return { woche: w, bloecke: T.times.map((tm, i) => ({ block: i + 1, zeit: tm.s + '–' + tm.e, mo: cells['1-' + (i + 1)]?.f, di: cells['2-' + (i + 1)]?.f, mi: cells['3-' + (i + 1)]?.f, do: cells['4-' + (i + 1)]?.f, fr: cells['5-' + (i + 1)]?.f })) };
       }
-      const sd = schoolDay(d, day);
-      return sd ? { datum: day, woche: sd.w, stunden: sd.list.map(l => ({ block: l.p, von: l.s, bis: l.e, fach: l.f, raum: l.r, lehrer: l.l })) } : { datum: day, hinweis: 'Wochenende' };
+      const sd = schoolDay(d, day), free = freeDay(day);
+      if (free) return { datum: day, hinweis: 'schulfrei: ' + free.n + (free.bis > day ? ' bis ' + fmtD(free.bis) : ''), naechste_freie_zeiten: freeNext(day).slice(0, 5) };
+      return sd ? { datum: day, woche: sd.w, stunden: sd.list.map(l => ({ block: l.p, von: l.s, bis: l.e, fach: l.f, raum: l.r, lehrer: l.l })), naechste_freie_zeiten: freeNext(day).slice(0, 5) } : { datum: day, hinweis: 'Wochenende' };
     }
     case 'get_school': {
       const s = d.settings.abi || {};

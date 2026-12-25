@@ -47,6 +47,14 @@ function berlin(d = new Date()) {
   const wd = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'].indexOf(p.weekday.replace('.', ''));
   return { date: `${p.year}-${p.month}-${p.day}`, hm: `${p.hour}:${p.minute}`, min: +p.hour * 60 + +p.minute, wd: wd === 0 ? 7 : wd };
 }
+// Schulfreie Tage aus dem öffentlichen Repo; ohne Antwort gilt der normale Stundenplan.
+async function freeDay(day: string): Promise<string | undefined> {
+  try {
+    const l = await (await fetch('https://raw.githubusercontent.com/MaxPro8169/nexus/main/src/data/frei.json', { signal: AbortSignal.timeout(5000) })).json() as { n: string; von: string; bis: string; art: string }[];
+    const hit = l.filter(f => f.von <= day && day <= f.bis);
+    return (hit.find(f => f.art === 'feiertag') || hit[0])?.n;
+  } catch (e) { console.warn('Ferien nicht geladen', e); return undefined; }
+}
 const toMin = (hm: string) => { const [h, m] = hm.split(':').map(Number); return h * 60 + (m || 0); };
 
 type Row = { id: string; k: string; data: Record<string, any>; upd: number };
@@ -96,7 +104,9 @@ async function run() {
   if (settings.morningPush !== false && now.min >= toMin(mt) && now.min < toMin(mt) + 30 && !done.has('morning')) {
     const parts: string[] = [];
     const tt = settings.tt;
-    if (tt && now.wd <= 5) {
+    const free = await freeDay(now.date);
+    if (free) parts.push('Schulfrei: ' + free);
+    else if (tt && now.wd <= 5) {
       let cells = tt.cells || {};
       if (tt.ab && tt.anchor) {
         const mon = (s: string) => { const d = new Date(s + 'T12:00:00Z'); const w = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() - w + 1); return d.getTime(); };

@@ -1,5 +1,5 @@
 // Listeneinträge, die mehrere Bereiche nutzen
-import type { AgendaEntry, Task } from '../lib/types';
+import type { AgendaEntry, Frei, Task } from '../lib/types';
 import { put } from '../lib/db';
 import { openDialog } from '../lib/nav';
 import { dUntil, rel, fmtD, cls } from '../lib/util';
@@ -24,3 +24,6 @@ export function TaskLi({ t }: { t: Task }) {
     <div className="t click" onClick={() => openDialog('task', t.id)}>{t.title}<small className={cls(n != null && n < 0 && !t.done && 'red', n === 0 && 'gold')}>{[t.area, t.due ? (n != null && Math.abs(n) <= 7 ? rel(n) : fmtD(t.due)) : '', t.prio === 'hoch' ? '❗ wichtig' : ''].filter(Boolean).join(' · ')}</small></div>
   </div>;
 }
+
+/** Ferien oder Feiertag als Zeile in Tageslisten */
+export const FreeLi = ({ f }: { f: Frei }) => <div className="li"><div className="t"><b className="fw6">{f.n}</b><small>{f.von === f.bis ? 'Schulfrei' : 'Schulfrei bis ' + fmtD(f.bis)}{f.art === 'variabel' ? ' · die Schule kann den Tag verlegen' : ''}</small></div><span className="tag g">{f.art === 'feiertag' ? 'Feiertag' : 'Ferien'}</span></div>;

@@ -11,6 +11,8 @@ export interface Deadline extends Base { k: 'deadline'; d: string; t: string; c?
 export interface Training extends Base { k: 'training'; wd: number; from: string; to: string; t: string; where?: string; team?: string; coach?: boolean }
 export interface Chat extends Base { k: 'chat'; title: string; msgs: unknown[]; ts: number }
 export interface TTCell { f: string; r?: string; l?: string }
+/** Schulfreie Zeit in Brandenburg (src/data/frei.json). variabel = Vorschlag des Landes, die Schule kann den Tag verlegen. */
+export interface Frei { n: string; von: string; bis: string; art: 'ferien' | 'feiertag' | 'variabel' }
 export interface Timetable { ab?: boolean; anchor?: string; anchorW?: 'A' | 'B'; times: { s: string; e: string }[]; cells: Record<string, TTCell>; cellsB?: Record<string, TTCell> }
 export interface Settings extends Base {
   k: 'settings'; tabs?: string[]; tt?: Timetable | null; trainOff?: Record<string, boolean>; abi?: Record<string, boolean>; dplan?: string[]; check?: Record<string, boolean>;

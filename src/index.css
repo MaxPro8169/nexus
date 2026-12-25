@@ -253,6 +253,8 @@ select.auto, input.auto { width: auto; } select.sm { padding: 5px 28px 5px 9px; 
 .ev1 { display: flex; flex-direction: column; width: 100%; } .ev1 em { font-style: normal; font-size: 11px; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; } .legend span { display: inline-flex; align-items: center; gap: 5px; }
 .trl { width: 14px; height: 3px; border-radius: 2px; background: rgba(225,6,0,.55); display: inline-block; }
+.cal-grid .cd.free:not(.sel) { background: rgba(70, 211, 154, .09); } .cal-grid .cd.hol .n { color: var(--green); } .cal-grid .cd.today.hol .n { color: #fff; } .ev1 em.fr { color: var(--green); }
+.frl { width: 12px; height: 12px; border-radius: 4px; background: rgba(70, 211, 154, .3); display: inline-block; }
 @media (max-width: 760px) { .cal-grid { grid-template-columns: repeat(7, 1fr); gap: 3px; } .cal-grid .kw { display: none; } .cal-grid .cd { min-height: 48px; align-items: center; } .ev1 { display: none; } }
 
 /* ---------- Schule ---------- */
@@ -262,6 +264,8 @@ select.auto, input.auto { width: auto; } select.sm { padding: 5px 28px 5px 9px; 
 .ttm small { font: 10.5px var(--mono); color: var(--dim); font-weight: 400; } .ttm:hover { background: var(--bg3); }
 .ttc { width: 100%; min-height: 54px; border-radius: 10px; background: var(--bg3); border: 1px dashed var(--line2); color: var(--dim); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 600; padding: 6px; text-align: center; }
 .ttc.full { border-style: solid; border-color: var(--line); color: var(--ink); } .ttc small { color: var(--dim); font-weight: 400; font-size: 11px; }
+.tt th small { display: block; font-size: 10.5px; font-weight: 600; } .tt th.free { color: var(--green); } td.free .ttc { opacity: .35; }
+.frei { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); column-gap: 24px; }
 td.now .ttc.full { border-color: rgba(225,6,0,.5); background: var(--accbg); }
 .cnt { text-align: center; } .cnt b { display: block; font-size: 24px; color: var(--ink); line-height: 1; } .cnt span { font-size: 11px; color: var(--dim); }
 

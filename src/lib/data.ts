@@ -1,7 +1,8 @@
 // Alle Daten an einem Ort + Tagesübersicht aus allen Quellen (wie im alten Nexus).
 import { createContext, useContext } from 'react';
-import type { Item, Task, Rem, Ev, Bday, Note, App, Goal, Deadline, Training, Settings, Ref, Milestone, DrillPlan, Handball, AgendaEntry, Timetable, TTCell, AbiSubject, Study, Job, Closed, NewsItem, Chat, Meal, Sleep, Workout, Product } from './types';
+import type { Item, Task, Rem, Ev, Bday, Note, App, Goal, Deadline, Training, Settings, Ref, Milestone, DrillPlan, Handball, AgendaEntry, Timetable, Frei, TTCell, AbiSubject, Study, Job, Closed, NewsItem, Chat, Meal, Sleep, Workout, Product } from './types';
 import chancen from '../data/chancen.json';
+import frei from '../data/frei.json';
 import { addDays, dkey, dUntil, pD, today } from './util';
 
 export interface Data {
@@ -88,10 +89,17 @@ export function upcoming(d: Data, n: number) {
   return out.slice(0, n);
 }
 
+/* ---------- Ferien und Feiertage in Brandenburg (docs/quellen/frei.md) ---------- */
+const FREI = frei as Frei[];
+/** Schulfrei an diesem Tag? Ein Feiertag hat Vorrang vor den Ferien, in denen er liegt. */
+export const freeDay = (day: string): Frei | undefined => { const l = FREI.filter(f => f.von <= day && day <= f.bis); return l.find(f => f.art === 'feiertag') || l[0]; };
+/** Laufende und kommende freie Zeiten; Feiertage am Wochenende oder mitten in den Ferien fallen weg. */
+export const freeNext = (from: string) => FREI.filter(f => f.bis >= from && (f.art === 'ferien' || (wdOf(f.von) <= 5 && !FREI.some(x => x.art === 'ferien' && x.von <= f.von && f.von <= x.bis))));
+
 /* ---------- Stundenplan (A/B-Wochen) ---------- */
 export const DEFAULT_TT: Timetable = { ab: false, times: [{ s: '08:00', e: '09:30' }, { s: '09:50', e: '11:20' }, { s: '11:40', e: '13:10' }, { s: '13:30', e: '15:00' }, { s: '15:10', e: '16:40' }], cells: {} };
 export const tt = (d: Data): Timetable => d.settings.tt || DEFAULT_TT;
-const monOf = (s: string) => addDays(s, 1 - wdOf(s));
+export const monOf = (s: string) => addDays(s, 1 - wdOf(s));
 export function ttWeek(t: Timetable, day: string): 'A' | 'B' | null {
   if (!t.ab || !t.anchor) return null;
   const n = Math.round((pD(monOf(day)).getTime() - pD(monOf(t.anchor)).getTime()) / 864e5 / 7);
@@ -101,10 +109,11 @@ export const ttCells = (t: Timetable, w: 'A' | 'B' | null) => (w === 'B' ? t.cel
 export function schoolDay(d: Data, day: string) {
   const wd = wdOf(day);
   if (wd > 5) return null;
-  const T = tt(d), w = ttWeek(T, day), cells = ttCells(T, w);
+  const T = tt(d), w = ttWeek(T, day), cells = ttCells(T, w), free = freeDay(day);
   const list: (TTCell & { p: number; s: string; e: string })[] = [];
+  if (free) return { empty: true as const, w, list, free };
   for (let p = 1; p <= T.times.length; p++) { const c = cells[wd + '-' + p]; if (c?.f) list.push({ ...c, p, ...(T.times[p - 1] || { s: '', e: '' }) }); }
-  if (!list.length) return { empty: true as const, w, list };
+  if (!list.length) return { empty: true as const, w, list, free };
   return { empty: false as const, w, list, first: list[0], last: list[list.length - 1], subjects: [...new Set(list.map(x => x.f))] };
 }
 
